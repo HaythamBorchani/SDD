@@ -1,36 +1,36 @@
 # Roadmap
 
+> **TEMPLATE — not filled in yet.** Run the `constitution` skill to replace every `<…>` placeholder.
+> A filled-in example is in `examples/recipe-box/specs/roadmap.md`.
+
 > Part of the project constitution (with `mission.md` and `tech-stack.md`).
 > The WHEN: features in order. Only one feature is "current" at a time.
 > Revisited after every feature (see Replanning below).
 
-## Phase 1 — Foundations (MVP)
+## Phase 1 — <name> (MVP)
 
 Each row is one small phase of work: one branch, one spec folder, one merge.
 Spec folders are named `YYYY-MM-DD-<feature-name>` (the date the spec was started).
 
-| Order | Feature              | Status      | Spec folder                       |
-|-------|----------------------|-------------|-----------------------------------|
-| 1.1   | Recipe CRUD          | **current** | `specs/2026-10-13-recipe-crud/`   |
-| 1.2   | Tags and filtering   | planned     | —                                 |
-| 1.3   | Full-text search     | planned     | —                                 |
+| Order | Feature    | Status  | Spec folder |
+|-------|------------|---------|-------------|
+| 1.1   | <Feature>  | planned | —           |
+| 1.2   | <Feature>  | planned | —           |
 
-**MVP is done when** a user can create, read, update, delete, tag, filter and search
-recipes through the API, with every endpoint tested and visible in `/docs`.
+**MVP is done when** <a user can … , with every feature tested>.
 
-## Phase 2 — Convenience
+## Phase 2 — <name>
 
-| Order | Feature                  | Status | Notes                                        |
-|-------|--------------------------|--------|----------------------------------------------|
-| 2.1   | Import recipe from URL   | idea   | Needs an HTML-parsing dependency → ask first |
-| 2.2   | Export collection (JSON) | idea   |                                              |
+| Order | Feature    | Status | Notes |
+|-------|------------|--------|-------|
+| 2.1   | <Feature>  | idea   |       |
 
 ## Backlog / parking lot
 
 Ideas that are NOT planned. Moving one into a phase needs a change to `mission.md` scope first.
+Ideas that need research get a dated note in `backlog/`.
 
-- Multiple users and authentication
-- Shopping list from selected recipes
+- <Idea>
 
 ## Replanning (after every feature)
 

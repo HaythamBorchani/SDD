@@ -10,7 +10,7 @@ Use this when the user wants to start a new feature. You produce a spec; you do 
 ## Steps
 
 1. Read `specs/mission.md`, `specs/tech-stack.md`, `specs/roadmap.md`, the latest entries of `CHANGELOG.md`
-   and the most recent existing feature spec (for style). Find the next `planned` phase in the roadmap,
+   and the most recent existing feature spec for style (if there is none yet, the one in `examples/`). Find the next `planned` phase in the roadmap,
    unless the user named a feature. Check it fits the mission's scope; if not, say so and stop.
 2. Create and switch to the branch `feature/YYYY-MM-DD-<feature-name>` (today's date, short kebab-case name).
 3. Ask the user, in one message, only what you cannot infer. Wait for the answers before writing any file:

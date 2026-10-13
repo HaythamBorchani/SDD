@@ -19,11 +19,3 @@ Format for a new date (copy above the newest date):
 Omit any bold line that has nothing to say. Work not tied to a feature goes as plain bullets
 directly under the date heading.
 -->
-
-## 2026-10-13
-
-- Wrote the project constitution: `specs/mission.md`, `specs/tech-stack.md`, `specs/roadmap.md`.
-- Specified the Recipe CRUD feature (`specs/2026-10-13-recipe-crud/`) with requirement IDs,
-  non-functional requirements and a validation coverage table. Not yet implemented.
-- Added workflow skills (constitution, feature-spec, clarify-spec, changelog) and `prompts.md`.
-- Added `backlog/` for dated research notes on ideas not yet on the roadmap (as in the course's lesson 14).
