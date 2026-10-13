@@ -9,6 +9,11 @@ The constitution is the project-level layer of spec-driven development:
 `mission.md` (why), `tech-stack.md` (how), `roadmap.md` (when).
 You draft it; the human edits and approves it. Do not write application code.
 
+If the files in `specs/` still contain the **TEMPLATE** banner and `<…>` placeholders, replace them
+completely: keep the section structure, and keep the stack-neutral "Testing rules", "Git workflow"
+and "Replanning" sections unless the user wants different rules. Remove the TEMPLATE banner.
+`examples/` shows what finished files look like; never copy its project content.
+
 First, decide the mode:
 - **New project:** the repo has no application code yet → follow "Mode A".
 - **Existing codebase:** the repo already has code → follow "Mode B".

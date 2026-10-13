@@ -1,45 +1,40 @@
 # Tech Stack
 
+> **TEMPLATE — not filled in yet.** Run the `constitution` skill to replace every `<…>` placeholder.
+> The "Testing rules" and "Git workflow" sections are stack-neutral defaults: keep them unless you decide otherwise.
+> A filled-in example is in `examples/recipe-box/specs/tech-stack.md`.
+
 > Part of the project constitution (with `mission.md` and `roadmap.md`).
 > The HOW for the whole project: technologies, structure, rules every feature follows.
 > Change only deliberately, in its own commit, with the reason in the message.
 
 ## Technologies
 
-| Concern         | Choice                    | Version | Why                                   |
-|-----------------|---------------------------|---------|---------------------------------------|
-| Language        | Python                    | 3.12    | Readable, great typing support        |
-| Web framework   | FastAPI                   | 0.11x   | Auto `/docs`, Pydantic validation     |
-| Validation      | Pydantic                  | v2      | Comes with FastAPI                    |
-| Database        | SQLite via SQLModel       | latest  | Zero setup, enough for one user       |
-| Migrations      | Alembic                   | latest  | Versioned schema changes              |
-| Tests           | pytest + httpx TestClient | latest  | Standard, fast                        |
-| Lint / format   | ruff                      | latest  | One tool for both                     |
-| Dependencies    | uv (`pyproject.toml`)     | latest  | Fast, reproducible installs           |
+| Concern         | Choice        | Version   | Why                     |
+|-----------------|---------------|-----------|-------------------------|
+| Language        | <…>           | <…>       | <one-line reason>       |
+| Framework       | <…>           | <…>       | <…>                     |
+| Database        | <…>           | <…>       | <…>                     |
+| Migrations      | <…>           | <…>       | <…>                     |
+| Tests           | <…>           | <…>       | <…>                     |
+| Lint / format   | <…>           | <…>       | <…>                     |
+| Dependencies    | <…>           | <…>       | <…>                     |
 
 No other runtime dependency may be added without asking first and explaining why.
 
 ## Repository layout
 
 ```
-recipe-box/
+<project>/
 ├── AGENTS.md              ← entry point for agents (points to specs/)
 ├── CHANGELOG.md           ← what shipped, by date (updated before every merge)
 ├── prompts.md             ← cheat sheet of prompts for each step of the workflow
 ├── opencode.json          ← auto-loads the constitution into every OpenCode session
-├── .agents/skills/        ← reusable workflow skills (constitution, feature-spec, clarify-spec, changelog)
-├── README.md
-├── pyproject.toml
-├── app/
-│   ├── main.py            ← FastAPI app, router registration only
-│   ├── config.py          ← all env-var configuration
-│   ├── db.py              ← engine + session dependency
-│   ├── models/            ← SQLModel table models
-│   ├── schemas/           ← Pydantic request/response models
-│   ├── routers/           ← one file per resource
-│   └── services/          ← business logic, no HTTP concerns
-├── migrations/            ← Alembic
-├── tests/
+├── .agents/skills/        ← reusable workflow skills
+├── backlog/               ← dated research notes, not scheduled
+├── <source folder>/       ← <what lives where>
+├── <migrations folder>/   ← committed migrations are never edited
+├── <tests folder>/
 └── specs/
     ├── mission.md
     ├── tech-stack.md      ← this file
@@ -49,28 +44,21 @@ recipe-box/
 
 ## Architecture rules
 
-1. Routers handle HTTP only: parse input, call a service, return a schema. No SQL in routers.
-2. Services hold business logic and receive a `Session` argument. They never import FastAPI.
-3. Table models are never returned from endpoints; always map to a schema in `app/schemas`.
-4. All database changes go through an Alembic migration. `create_all()` only in tests.
-5. Configuration is read from environment variables in `app/config.py` only.
+1. <Rule an agent can check in a code review, e.g. "No SQL outside the data-access layer".>
+2. <…>
 
 ## Coding conventions
 
-- Type hints on every function signature; `ruff check` and `ruff format` must pass.
-- `snake_case` functions/variables, `PascalCase` classes, plural resource URLs (`/recipes`).
-- `HTTPException` only in routers; services raise domain errors from `app/services/errors.py`.
-- Timestamps in responses: ISO 8601, UTC.
-- No commented-out code, no `print()` (use `logging`).
+- <Naming, typing, formatting and error-handling rules.>
+- No commented-out code, no debug prints (use the logger).
 
 ## Testing rules
 
 - **Test-first.** Write the tests for a feature's `validation.md` checks before the implementation,
   run them, and confirm they fail for the right reason. Then implement until they pass.
-- Test names start with the check ID they cover: `test_v07_list_empty_db`.
-- Each endpoint: at least one happy-path, one validation-error and one not-found test.
-- Tests use in-memory SQLite set up in `tests/conftest.py`.
-- `uv run pytest` must pass before a feature is done.
+- Test names start with the check ID they cover (e.g. `v07_list_empty`).
+- <Minimum tests per endpoint / component, test database setup.>
+- `<test command>` must pass before a feature is done.
 - Never delete or weaken an existing test to make a change pass. If a test seems wrong, say so and stop.
 
 ## Git workflow
@@ -78,7 +66,7 @@ recipe-box/
 - `main` is always green (all tests pass). Nobody commits to it directly.
 - One branch per roadmap phase: `feature/YYYY-MM-DD-<feature-name>` (same name as the spec folder).
 - Commit after each task group in `plan.md`. Conventional Commits with the feature name as scope:
-  `feat(recipe-crud): add create endpoint`, `test(recipe-crud): add V01–V21`, `docs(recipe-crud): update plan`.
+  `feat(<feature>): …`, `test(<feature>): …`, `docs(<feature>): …`.
 - Spec files are committed in the same branch as the code they describe.
   A change to `requirements.md` gets its own commit with the reason in the message.
 - One pull request per feature. The PR description links the spec folder and pastes the validation report.
@@ -88,10 +76,9 @@ recipe-box/
 ## Commands
 
 ```bash
-uv sync                                              # install
-uv run fastapi dev app/main.py                       # run locally
-uv run pytest                                        # tests
-uv run ruff check . && uv run ruff format --check .  # lint
-uv run alembic revision --autogenerate -m "msg"      # new migration
-uv run alembic upgrade head                          # apply migrations
+<install command>
+<run locally>
+<run tests>
+<lint>
+<create / apply a migration>
 ```

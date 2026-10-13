@@ -19,7 +19,7 @@ the author's original prompts are in the course repo: https://github.com/ed-an/a
 
 **New project**
 
-> We are building <one-sentence description>. Stakeholder notes are in README.md.
+> We are building <one-sentence description>. <Optional: stakeholder notes are in <file>.>
 > Use the constitution skill to create specs/mission.md, specs/tech-stack.md and specs/roadmap.md.
 > The roadmap must be split into very small phases of work.
 > Ask me your questions about all three files in one message first, and wait for my answers before writing any file.

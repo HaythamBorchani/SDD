@@ -1,8 +1,20 @@
-# Recipe Box — a spec-driven development starter
+# Spec-driven development template (OpenCode)
 
-A small FastAPI project set up for spec-driven development with **OpenCode**
-(it also works with other agents that read `AGENTS.md` and `.agents/skills/`).
-The code doesn't exist yet: the specs are the starting point, and the agent builds from them.
+A starting point for building any project with a coding agent, following the DeepLearning.AI course
+*Spec-Driven Development with Coding Agents*. It is set up for **OpenCode**, and also works with
+other agents that read `AGENTS.md` and `.agents/skills/`.
+
+There is no application code and no stack: the `constitution` skill writes your project's specs,
+and the agent builds from them one small, tested feature at a time.
+
+## Start a new project from this template
+
+```bash
+gh repo create my-project --template HaythamBorchani/SDD --private --clone
+cd my-project
+```
+
+Or click **Use this template** on GitHub. Then follow "How to run it in OpenCode" below.
 
 ## What's in here
 
@@ -10,15 +22,14 @@ The code doesn't exist yet: the specs are the starting point, and the agent buil
 |------|----------------------|-------------|
 | `AGENTS.md` | Entry point: file map, skills, workflow, boundaries. OpenCode reads it every session. | Human |
 | `opencode.json` | Auto-loads `mission.md`, `tech-stack.md`, `roadmap.md` into every OpenCode session. | Human |
-| `specs/mission.md` | **Constitution — why**: purpose, users, principles, in/out of scope. | Human |
-| `specs/tech-stack.md` | **Constitution — how**: stack, layout, architecture, test-first & Git rules, commands. | Human |
-| `specs/roadmap.md` | **Constitution — when**: phased features, current feature, MVP, replanning checklist. | Human |
+| `specs/mission.md` | **Constitution — why**: purpose, users, principles, in/out of scope. *Template until you run `constitution`.* | Human |
+| `specs/tech-stack.md` | **Constitution — how**: stack, layout, architecture, test-first & Git rules, commands. *Template.* | Human |
+| `specs/roadmap.md` | **Constitution — when**: phased features, current feature, MVP, replanning checklist. *Template.* | Human |
+| `specs/YYYY-MM-DD-<feature>/` | One folder per feature: `requirements.md` (what, IDs R1…, NF1…), `plan.md` (how, task groups), `validation.md` (done, checks V01…). Created by `feature-spec`. | Human / agent drafts plan |
 | `CHANGELOG.md` | **Memory**: what shipped, under date headings; deviations and lessons per feature. | Agent drafts, human approves |
 | `backlog/` | **Research notes**: dated notes on ideas not yet on the roadmap (options, trade-offs, a recommendation). | Agent drafts, human reviews |
 | `prompts.md` | Ready-to-use prompts for every step, following the course's lessons, adapted for OpenCode. | Human |
-| `specs/2026-10-13-recipe-crud/requirements.md` | **What**: stories, data, requirements with IDs (R1…, NF1…), out of scope, clarifications. | Human |
-| `specs/2026-10-13-recipe-crud/plan.md` | **How**: branch, files mapped to IDs, numbered task groups (tests first), decisions, open questions. | Agent drafts, human approves |
-| `specs/2026-10-13-recipe-crud/validation.md` | **Done**: checks V01… tagged with requirement IDs, coverage table, commands, report format. | Human (agent may propose) |
+| `examples/recipe-box/` | A filled-in constitution and feature spec (FastAPI REST API), for reference only. | — |
 
 ### Skills (`.agents/skills/`, found automatically by OpenCode)
 
@@ -40,16 +51,22 @@ constitution ─► feature-spec ─► clarify-spec ─► approve requirements
 
 ## How to run it in OpenCode
 
-1. **Copy this folder** into a new git repo and commit it on `main`.
-2. **Start OpenCode** in the folder. The constitution is already loaded via `opencode.json`.
-3. **Clarify the spec:**
-   > Use the clarify-spec skill on specs/2026-10-13-recipe-crud.
+1. **Start OpenCode** in the project folder. The constitution files are loaded via `opencode.json`.
+2. **Write the constitution:**
+   > We are building <one-sentence description>. Use the constitution skill to create specs/mission.md,
+   > specs/tech-stack.md and specs/roadmap.md. The roadmap must be split into very small phases of work.
+   > Ask me your questions first and wait for my answers before writing any file.
 
+   Review and edit the three files, then commit them on a branch and merge.
+3. **Spec the first feature:**
+   > Use the feature-spec skill on the next phase in specs/roadmap.md.
+
+   It creates the branch and `specs/YYYY-MM-DD-<feature>/`, then runs `clarify-spec`.
    Answer the questions, then tell it to mark the requirements as approved.
 4. **Review the plan:**
-   > Read AGENTS.md and review specs/2026-10-13-recipe-crud/plan.md. Add open questions. Don't write code yet.
+   > Read AGENTS.md and review specs/<feature-folder>/plan.md. Add open questions. Don't write code yet.
 5. **Build it test-first:**
-   > The plan is approved. Follow the feature workflow in AGENTS.md: branch, tests first, then implement task group by task group.
+   > The plan is approved. Follow the feature workflow in AGENTS.md: tests first, then implement task group by task group.
 6. **Check the report** against `validation.md`, especially the coverage table. Re-prompt until every check is ✅.
 7. **Record and ship:**
    > Use the changelog skill, then open the PR.
@@ -59,14 +76,14 @@ constitution ─► feature-spec ─► clarify-spec ─► approve requirements
 
 For every other situation (changing course mid-feature, reviews, adding a project-wide rule), see `prompts.md`.
 
-**Tip:** Use OpenCode's **Plan** agent (press Tab to switch) for steps 3–4. By default it asks your permission
+**Tip:** Use OpenCode's **Plan** agent (press Tab to switch) for steps 2–4. By default it asks your permission
 before any file edit or shell command, so it can't start implementing early. Approve its edits to the spec
 files only. Switch back to **Build** for step 5.
 
 ## Using this on an existing project
 
-Copy only `AGENTS.md`, `opencode.json`, `prompts.md` and `.agents/skills/` into your repo, then:
-> Use the constitution skill. This is an existing codebase.
+Copy `AGENTS.md`, `opencode.json`, `prompts.md`, `.agents/skills/`, `backlog/` and `specs/` into your repo, then:
+> This is an existing codebase. Use the constitution skill to document it in specs/.
 
 The agent documents what's already there (stack, real conventions, known inconsistencies)
 instead of inventing ideal rules. From there, continue with `feature-spec` for your next change.
@@ -83,3 +100,4 @@ instead of inventing ideal rules. From there, continue with `feature-spec` for y
 - Keep each feature small enough that one validation run covers it.
 - Numbers beat adjectives: "under 200 ms" is a requirement, "fast" is not.
 - If a requirement has no validation check, it isn't really required — add the check or remove the requirement.
+- Once your own specs have a few features, you can delete `examples/`.

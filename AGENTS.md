@@ -11,6 +11,12 @@ Entry point for coding agents. The project constitution lives in `specs/`
 | `CHANGELOG.md`        | What shipped | What already exists, by date; past deviations and lessons |
 | `backlog/`            | What might come | Dated research notes for ideas not yet on the roadmap |
 
+If `specs/mission.md` still starts with **TEMPLATE**, the project has no constitution yet:
+run the `constitution` skill before anything else.
+
+`examples/` holds specs from a sample project. They show the expected structure and level of detail only:
+they are not this project's specs, rules or stack. Never build from them or edit them.
+
 Each roadmap phase has its own folder `specs/YYYY-MM-DD-<feature-name>/`:
 `requirements.md` (what, with IDs R1…, NF1…), `plan.md` (how, numbered task groups) and `validation.md`
 (definition of done, checks V01… mapped to requirement IDs).
@@ -53,7 +59,7 @@ Ready-to-use prompts for each step are in `prompts.md`.
   `feature-spec` updates the roadmap row for its phase).
 - Start coding before `requirements.md` is approved and `plan.md` is approved.
 - Add a dependency not listed in `tech-stack.md` without asking first.
-- Edit already-committed migrations in `migrations/versions/`.
+- Edit already-committed database migrations (their folder is given in `tech-stack.md`).
 - Build anything outside the current feature spec.
 - Delete or weaken a test to make a change pass.
 - Commit to `main` or merge a pull request.
