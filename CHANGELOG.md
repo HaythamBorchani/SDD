@@ -26,3 +26,4 @@ directly under the date heading.
 - Specified the Recipe CRUD feature (`specs/2026-10-13-recipe-crud/`) with requirement IDs,
   non-functional requirements and a validation coverage table. Not yet implemented.
 - Added workflow skills (constitution, feature-spec, clarify-spec, changelog) and `prompts.md`.
+- Added `backlog/` for dated research notes on ideas not yet on the roadmap (as in the course's lesson 14).

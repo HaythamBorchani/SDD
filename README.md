@@ -14,6 +14,7 @@ The code doesn't exist yet: the specs are the starting point, and the agent buil
 | `specs/tech-stack.md` | **Constitution — how**: stack, layout, architecture, test-first & Git rules, commands. | Human |
 | `specs/roadmap.md` | **Constitution — when**: phased features, current feature, MVP, replanning checklist. | Human |
 | `CHANGELOG.md` | **Memory**: what shipped, under date headings; deviations and lessons per feature. | Agent drafts, human approves |
+| `backlog/` | **Research notes**: dated notes on ideas not yet on the roadmap (options, trade-offs, a recommendation). | Agent drafts, human reviews |
 | `prompts.md` | Ready-to-use prompts for every step, following the course's lessons, adapted for OpenCode. | Human |
 | `specs/2026-10-13-recipe-crud/requirements.md` | **What**: stories, data, requirements with IDs (R1…, NF1…), out of scope, clarifications. | Human |
 | `specs/2026-10-13-recipe-crud/plan.md` | **How**: branch, files mapped to IDs, numbered task groups (tests first), decisions, open questions. | Agent drafts, human approves |
