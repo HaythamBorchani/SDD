@@ -9,10 +9,15 @@ Entry point for coding agents. The project constitution lives in `specs/`
 | `specs/tech-stack.md` | How          | Technologies, layout, architecture, test & Git rules, commands |
 | `specs/roadmap.md`    | When         | Feature order, which feature is current                  |
 | `CHANGELOG.md`        | What shipped | What already exists, by date; past deviations and lessons |
+| `backlog/`            | What might come | Dated research notes for ideas not yet on the roadmap |
 
 Each roadmap phase has its own folder `specs/YYYY-MM-DD-<feature-name>/`:
 `requirements.md` (what, with IDs R1…, NF1…), `plan.md` (how, numbered task groups) and `validation.md`
 (definition of done, checks V01… mapped to requirement IDs).
+
+When asked to research an option that isn't a current feature, save the result as
+`backlog/YYYY-MM-DD-<topic>.md` (rules in `backlog/README.md`). When drafting a feature spec,
+read any backlog note on the same topic first.
 
 ## Skills (in `.agents/skills/`) and prompts
 
