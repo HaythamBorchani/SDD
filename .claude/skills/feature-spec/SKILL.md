@@ -13,7 +13,8 @@ Use this when the user wants to start a new feature. You produce a spec; you do 
    and the most recent existing feature spec for style (if there is none yet, the one in `examples/`). Find the next `planned` phase in the roadmap,
    unless the user named a feature. Check it fits the mission's scope; if not, say so and stop.
 2. Create and switch to the branch `feature/YYYY-MM-DD-<feature-name>` (today's date, short kebab-case name).
-3. Ask the user, in one message, only what you cannot infer. Wait for the answers before writing any file:
+3. Ask the user, in one message, only what you cannot infer. Wait for the answers before writing any file.
+   If your agent has a question tool (AskUserQuestion in Claude Code), use it where you can offer likely answers:
    - The goal in one sentence.
    - Who uses it and what they need (user stories).
    - What is explicitly out of scope.

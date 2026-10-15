@@ -16,7 +16,9 @@ Your job is to find what is unclear. You do NOT plan or write code, and you do N
    "Can duplicate titles exist? (suggested: yes, no uniqueness check)".
 4. Ask at most 7 questions, most impactful first. If you find more, list the rest as "minor" in one line each.
 5. Add the questions to the "Clarifications" table in `requirements.md` with an empty Answer column.
-6. Show the questions to the user and stop.
+6. Show the questions to the user and stop. If your agent has a question tool (AskUserQuestion in Claude Code),
+   ask them with it instead: the suggested default is the first option, marked "(Recommended)";
+   at most 4 questions per call, so 7 questions take two calls. Then continue with step 7.
 7. When the user answers: fill in the Answer column. If an answer changes a requirement,
    propose the exact edit to the requirement row and apply it only after the user agrees.
 8. When every question has an answer, ask the user whether to set the status to **approved**.

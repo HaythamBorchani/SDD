@@ -1,4 +1,4 @@
-# Prompts cheat sheet (OpenCode)
+# Prompts cheat sheet (Claude Code)
 
 Prompts for each step of the spec-driven loop, following the order of the DeepLearning.AI
 "Spec-Driven Development with Coding Agents" course. They are written for this repo's files and skills;
@@ -6,11 +6,16 @@ the author's original prompts are in the course repo: https://github.com/ed-an/a
 
 **Tips**
 
-- The course forces Claude Code's AskUserQuestion tool so the agent interviews you before writing.
-  In OpenCode, the phrase **"Ask me your questions first and wait for my answers before writing any file"**
-  does the same job, whichever question tool your version has.
-- Use the **Plan** agent (Tab) for steps that should only produce specs, and **Build** for implementation.
-  Plan asks your permission before every edit, so approve edits to `specs/` only.
+- Like the course, the prompts ask Claude Code to interview you with its **AskUserQuestion** tool
+  before writing. It takes at most 4 multiple-choice questions per call, so longer interviews come in rounds;
+  you can always pick "Other" and type your own answer.
+- Each skill is also a slash command: `/constitution`, `/feature-spec`, `/clarify-spec`, `/changelog`.
+  "Use the <name> skill…" works too.
+- Permission modes (Shift+Tab): **Default** for steps that should only produce specs (it asks before
+  every edit, so approve edits to `specs/` only), **Plan mode** for read-only reviews, **Accept edits** or
+  **auto** for implementation.
+- **In OpenCode:** replace "with the AskUserQuestion tool" by "in one message"; use the **Plan** agent (Tab)
+  for spec steps and **Build** for implementation.
 - Each prompt with `<…>` needs you to fill in the placeholder.
 
 ---
@@ -22,7 +27,7 @@ the author's original prompts are in the course repo: https://github.com/ed-an/a
 > We are building <one-sentence description>. <Optional: stakeholder notes are in <file>.>
 > Use the constitution skill to create specs/mission.md, specs/tech-stack.md and specs/roadmap.md.
 > The roadmap must be split into very small phases of work.
-> Ask me your questions about all three files in one message first, and wait for my answers before writing any file.
+> Interview me about all three files with the AskUserQuestion tool, and wait for my answers before writing any file.
 
 **Refine it** (one change per prompt, so each is easy to review)
 
@@ -34,7 +39,7 @@ the author's original prompts are in the course repo: https://github.com/ed-an/a
 
 ## 2. Feature spec (lessons 5 and 12)
 
-> Use the feature-spec skill on the next phase in specs/roadmap.md.
+> /feature-spec (or: Use the feature-spec skill on the next phase in specs/roadmap.md.)
 
 What the skill does, if you ever need to run it without the skill:
 
@@ -42,7 +47,7 @@ What the skill does, if you ever need to run it without the skill:
 > Create specs/YYYY-MM-DD-<feature-name>/ with plan.md (numbered task groups), requirements.md
 > (scope, decisions, context) and validation.md (how we know it's done and can be merged).
 > Follow specs/mission.md and specs/tech-stack.md.
-> Ask me your questions about the three files in one message first, and wait for my answers before writing any file.
+> Interview me about the three files with the AskUserQuestion tool, and wait for my answers before writing any file.
 
 **Change the spec before coding**
 
@@ -50,7 +55,7 @@ What the skill does, if you ever need to run it without the skill:
 
 ## 3. Clarify (extra step, not in the course)
 
-> Use the clarify-spec skill on specs/<feature-folder>.
+> /clarify-spec specs/<feature-folder>
 
 After answering:
 
@@ -91,9 +96,11 @@ If the agent changed code without the spec:
 > code quality against specs/tech-stack.md, and tests/edge cases — and list anything that's wrong or could be better.
 > Don't change code yet.
 
-OpenCode has subagents, so you can give each angle its own context:
+Claude Code can run subagents, so you can give each angle its own context (run it in plan mode so nothing changes):
 
 > Use three subagents for the review, one per angle, then merge their findings into one list.
+
+Claude Code also has a built-in `/code-review` command for a quick correctness pass on the branch diff.
 
 ## 8. Changelog and finish the phase (lessons 7–8)
 
@@ -115,12 +122,12 @@ OpenCode has subagents, so you can give each angle its own context:
 
 > This is an existing codebase. Use the constitution skill to document it in specs/.
 > Base the roadmap on <TODO.md / the issue list>, in very small phases.
-> Interview me about the mission, the target audience and any gaps in the tech stack, in one message,
+> Interview me about the mission, the target audience and any gaps in the tech stack with the AskUserQuestion tool,
 > and wait for my answers before writing any file.
 
 ## 11. Turn a repeated prompt into a skill (lesson 12)
 
-> I keep repeating this prompt. Turn it into a local skill in .agents/skills/<skill-name>/SKILL.md
+> I keep repeating this prompt. Turn it into a local skill in .claude/skills/<skill-name>/SKILL.md
 > with a clear description of when to use it. Here is the prompt: <paste the prompt>
 
 ## 12. Check the agent, not just the code (lesson 13)

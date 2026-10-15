@@ -29,8 +29,12 @@ No other runtime dependency may be added without asking first and explaining why
 ├── AGENTS.md              ← entry point for agents (points to specs/)
 ├── CHANGELOG.md           ← what shipped, by date (updated before every merge)
 ├── prompts.md             ← cheat sheet of prompts for each step of the workflow
+├── CLAUDE.md              ← Claude Code entry point: imports AGENTS.md and the constitution
 ├── opencode.json          ← auto-loads the constitution into every OpenCode session
-├── .agents/skills/        ← reusable workflow skills
+├── .claude/
+│   ├── skills/            ← reusable workflow skills (read by Claude Code and OpenCode)
+│   ├── settings.json      ← Claude Code permissions and hooks that enforce AGENTS.md boundaries
+│   └── hooks/             ← hook scripts
 ├── backlog/               ← dated research notes, not scheduled
 ├── <source folder>/       ← <what lives where>
 ├── <migrations folder>/   ← committed migrations are never edited

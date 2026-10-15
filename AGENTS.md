@@ -1,7 +1,7 @@
 # AGENTS.md
 
 Entry point for coding agents. The project constitution lives in `specs/`
-(OpenCode loads the first three automatically through `opencode.json`):
+(the first three are loaded into every session: by `CLAUDE.md` in Claude Code, by `opencode.json` in OpenCode):
 
 | File                  | Answers      | Read it for                                              |
 |-----------------------|--------------|----------------------------------------------------------|
@@ -25,7 +25,7 @@ When asked to research an option that isn't a current feature, save the result a
 `backlog/YYYY-MM-DD-<topic>.md` (rules in `backlog/README.md`). When drafting a feature spec,
 read any backlog note on the same topic first.
 
-## Skills (in `.agents/skills/`) and prompts
+## Skills (in `.claude/skills/`, found by Claude Code and OpenCode) and prompts
 
 Ready-to-use prompts for each step are in `prompts.md`.
 

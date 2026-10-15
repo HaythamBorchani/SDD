@@ -21,7 +21,10 @@ Tell the user which mode you picked and why.
 
 ## Mode A — new project (interview)
 
-1. Ask the user these questions in one message (skip any already answered):
+1. Ask the user these questions (skip any already answered) and wait for the answers before writing any file.
+   Ask open-ended ones as plain text in one message. If your agent has a question tool
+   (AskUserQuestion in Claude Code, at most 4 questions per call), use it for questions with a few likely answers,
+   such as the stack:
    - What are you building, in one or two sentences? Who is it for?
    - What problem does it solve for them?
    - What is explicitly out of scope?
