@@ -39,7 +39,8 @@ Commit after every task group (message format in `specs/tech-stack.md`).
 - [ ] 1.3 `main.py` with `/health` → `{"status": "ok"}`; `tests/conftest.py` with in-memory DB and `client` fixture.
 
 ### 2. Tests first
-- [ ] 2.1 Write tests V01–V21 in `tests/test_recipes.py` (names start with the check ID).
+- [ ] 2.1 Write tests V01–V21 in `tests/test_recipes.py`, named after the behaviour (no check IDs);
+      write each test's name next to its check in `validation.md`.
 - [ ] 2.2 Run `uv run pytest`; confirm they fail for the right reason (missing route, not import errors).
 - [ ] 2.3 Commit as `test(recipe-crud): add V01–V21`.
 

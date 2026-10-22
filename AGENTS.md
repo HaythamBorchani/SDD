@@ -44,7 +44,8 @@ Ready-to-use prompts for each step are in `prompts.md`.
 4. Read `requirements.md`, then `plan.md`, then `validation.md`.
    If anything is still unclear, add it under "Open questions" in `plan.md` and stop.
 5. Wait for the human to approve `plan.md`.
-6. Create the feature branch. Write the tests from `validation.md` first; confirm they fail.
+6. Create the feature branch. Write the tests from `validation.md` first, named after the behaviour
+   they check, and write each test's name next to its check in `validation.md`; confirm they fail.
 7. Implement task group by task group, ticking checkboxes in `plan.md`, committing after each group.
    If the code has to differ from `plan.md`, update `plan.md` in the same commit.
    If it would differ from `requirements.md`, stop and ask first.
@@ -62,5 +63,7 @@ Ready-to-use prompts for each step are in `prompts.md`.
 - Edit already-committed database migrations (their folder is given in `tech-stack.md`).
 - Build anything outside the current feature spec.
 - Delete or weaken a test to make a change pass.
+- Put spec references (requirement or check IDs, spec folder paths, phase names) in code, comments,
+  docstrings or test names. Specs point to code, never the other way round (rule in `tech-stack.md`).
 - Commit to `main` or merge a pull request.
 - Edit or delete existing entries in `CHANGELOG.md` (add new entries only).

@@ -51,12 +51,17 @@ No other runtime dependency may be added without asking first and explaining why
 
 - <Naming, typing, formatting and error-handling rules.>
 - No commented-out code, no debug prints (use the logger).
+- **No spec references in code.** Code, comments, docstrings, test names, test markers/tags and log messages
+  never mention requirement or check IDs (`R3`, `NF1`, `V07`…), spec folder paths or roadmap phases.
+  Comments explain *why* in plain words. The link between specs and code lives in `specs/`
+  (`plan.md`, `validation.md`), commit messages and PR descriptions only.
 
 ## Testing rules
 
 - **Test-first.** Write the tests for a feature's `validation.md` checks before the implementation,
   run them, and confirm they fail for the right reason. Then implement until they pass.
-- Test names start with the check ID they cover (e.g. `v07_list_empty`).
+- Test names describe the behaviour they check (e.g. `list_returns_empty_when_there_are_no_items`), never a spec ID.
+  Each check in `validation.md` names the test(s) that cover it; rename a test → update `validation.md` in the same commit.
 - <Minimum tests per endpoint / component, test database setup.>
 - `<test command>` must pass before a feature is done.
 - Never delete or weaken an existing test to make a change pass. If a test seems wrong, say so and stop.

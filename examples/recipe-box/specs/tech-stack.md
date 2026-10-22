@@ -62,12 +62,15 @@ recipe-box/
 - `HTTPException` only in routers; services raise domain errors from `app/services/errors.py`.
 - Timestamps in responses: ISO 8601, UTC.
 - No commented-out code, no `print()` (use `logging`).
+- No spec references in code: no requirement or check IDs (`R3`, `V07`…) or spec paths in code, comments,
+  docstrings, test names or pytest markers. Comments explain *why* in plain words.
 
 ## Testing rules
 
 - **Test-first.** Write the tests for a feature's `validation.md` checks before the implementation,
   run them, and confirm they fail for the right reason. Then implement until they pass.
-- Test names start with the check ID they cover: `test_v07_list_empty_db`.
+- Test names describe the behaviour they check (`test_list_on_empty_db_returns_no_items`), never a spec ID.
+  Each check in `validation.md` names the test(s) that cover it; rename a test → update `validation.md` in the same commit.
 - Each endpoint: at least one happy-path, one validation-error and one not-found test.
 - Tests use in-memory SQLite set up in `tests/conftest.py`.
 - `uv run pytest` must pass before a feature is done.

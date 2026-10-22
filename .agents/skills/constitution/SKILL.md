@@ -41,6 +41,9 @@ Tell the user which mode you picked and why.
    - The real folder layout and where each kind of code lives.
    - Architecture patterns you can see repeated (cite 1–2 example files per pattern).
    - Inconsistencies: list them under "Known deviations" instead of hiding them.
+   - Spec references in code (requirement/check IDs or spec paths in comments, docstrings or test names):
+     keep the "No spec references in code" rule and list the offending files under "Known deviations".
+     Cleaning them up is its own task (prompts.md, "Remove spec references from existing code").
    - The real commands for install, run, test, lint (verify they run, if possible).
 3. Draft `mission.md` from the README and code; mark every guess with `(?)`.
 4. Draft `roadmap.md` with a "Phase 0 — Current state" table listing existing features as `done`,

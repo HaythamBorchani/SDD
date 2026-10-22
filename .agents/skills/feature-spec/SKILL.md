@@ -60,7 +60,8 @@ Use this when the user wants to start a new feature. You produce a spec; you do 
 ### 1. Setup
 - [ ] 1.1 …
 ### 2. Tests first
-- [ ] 2.1 Write tests for all V checks; confirm they fail.
+- [ ] 2.1 Write tests for all V checks (named after the behaviour, no spec IDs);
+      write each test's name next to its check in validation.md; confirm they fail.
 ### 3…n. Implementation groups, small and ordered; each task lists the IDs it satisfies.
 ### n+1. Finish
 - [ ] Lint + architecture checks; run validation.md and report.
@@ -75,7 +76,7 @@ Use this when the user wants to start a new feature. You produce a spec; you do 
 # <Feature> (YYYY-MM-DD): Validation
 > How we know it's DONE. Tests are written first.
 
-## Automated tests (V01… each tagged with the R/NF/C IDs it covers; test names start with the ID)
+## Automated tests (V01… each tagged with the R/NF/C IDs it covers and, once written, the test(s) implementing it — test names describe behaviour, never the ID)
 ## Coverage (table: Requirement | Checks — every ID appears)
 ## Commands that must pass
 ## Manual check (M01…)
@@ -87,4 +88,5 @@ Use this when the user wants to start a new feature. You produce a spec; you do 
 
 - Every requirement is testable: concrete input and expected output, numbers instead of adjectives.
 - Every requirement ID has at least one validation check; every check names its IDs.
+- IDs stay in the spec files. Nothing in the plan asks for IDs in code, comments or test names.
 - Task groups are small enough to finish, commit and verify one at a time.

@@ -129,3 +129,39 @@ OpenCode has subagents, so you can give each angle its own context:
 
 Try the same prompt in another agent or model on the same repo. If the specs are good,
 the answers should be close, which is the point of keeping everything in `specs/` rather than in chat.
+
+## 13. Remove spec references from existing code (extra step, not in the course)
+
+Rule: specs point to code, never the other way round. No requirement or check IDs (`R3`, `V07`…),
+spec paths or phase names in code, comments, docstrings or test names. Use these prompts on a project
+that already has them, e.g. one built with an older version of this template or another SDD tool.
+Run them one at a time, on their own branch, between features.
+
+**1. Adopt the rule** (skip if `specs/tech-stack.md` already has "No spec references in code")
+
+> In specs/tech-stack.md, replace any rule that puts check IDs in test names with these two rules:
+> "No spec references in code: code, comments, docstrings, test names, test markers/tags and log messages
+> never mention requirement or check IDs, spec folder paths or roadmap phases; comments explain why in plain words."
+> and "Test names describe the behaviour they check, never a spec ID; each check in validation.md names
+> the test(s) that cover it." Make the same change in AGENTS.md and .agents/skills/feature-spec/SKILL.md.
+> Commit it on its own with the reason in the message.
+
+**2. Audit** (read-only)
+
+> Find every spec reference in the code and tests: requirement, story or check IDs (R1, NF2, US3, V07, M01, A03…),
+> spec folder paths, phase names, and test markers or tags that carry them. Ignore specs/, CHANGELOG.md and git history.
+> List them by file in a table: location | current text | proposed replacement
+> (a behaviour-based test name, a plain-words "why" comment, or "delete: the code already says it").
+> Don't change anything yet.
+
+**3. Clean up**
+
+> Create the branch chore/remove-spec-references. Apply the replacements from the audit.
+> Only rename tests and rewrite or delete comments: no change in behaviour, no test deleted or weakened.
+> Run the full test suite before and after: same number of tests, all passing.
+> In every specs/*/validation.md, write the new test name(s) next to each check so the mapping isn't lost.
+> Commit per area, show me the list of renamed tests, then open a PR. Don't merge it.
+
+**4. Keep it clean** (before each PR, or add it to the review in step 7)
+
+> Check the diff of this branch for spec references in code, comments or test names, and fix any you find.
