@@ -64,6 +64,8 @@ recipe-box/
 - No commented-out code, no `print()` (use `logging`).
 - No spec references in code: no requirement or check IDs (`R3`, `V07`…) or spec paths in code, comments,
   docstrings, test names or pytest markers. Comments explain *why* in plain words.
+- Concise comments: one line, only for a reason, constraint or workaround the code can't show; never restate the code.
+  Docstrings: one summary line; `Args:`/`Raises:` only when the type hints don't make them obvious.
 
 ## Testing rules
 

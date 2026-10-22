@@ -55,6 +55,9 @@ No other runtime dependency may be added without asking first and explaining why
   never mention requirement or check IDs (`R3`, `NF1`, `V07`…), spec folder paths or roadmap phases.
   Comments explain *why* in plain words. The link between specs and code lives in `specs/`
   (`plan.md`, `validation.md`), commit messages and PR descriptions only.
+- **Concise comments.** Comment only what the code can't say itself: a reason, a constraint, a workaround.
+  One line where possible; never restate what the code does or narrate the change ("added X", "now uses Y").
+  Docstrings: one summary line, plus parameters, return value or errors only when names and types don't make them obvious.
 
 ## Testing rules
 
