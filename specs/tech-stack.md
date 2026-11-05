@@ -51,10 +51,10 @@ No other runtime dependency may be added without asking first and explaining why
 
 - <Naming, typing, formatting and error-handling rules.>
 - No commented-out code, no debug prints (use the logger).
-- **No spec references in code.** Code, comments, docstrings, test names, test markers/tags and log messages
-  never mention requirement or check IDs (`R3`, `NF1`, `V07`…), spec folder paths or roadmap phases.
-  Comments explain *why* in plain words. The link between specs and code lives in `specs/`
-  (`plan.md`, `validation.md`), commit messages and PR descriptions only.
+- **No spec references in code or history.** Code, comments, docstrings, test names, test markers/tags,
+  log messages, commit messages and PR descriptions never mention requirement or check IDs (`R3`, `NF1`, `V07`…),
+  spec folder paths or roadmap phases. Comments, commits and PRs explain *what* and *why* in plain words.
+  The link between specs and code lives in `specs/` only (`plan.md`, `validation.md`).
 - **Concise comments.** Comment only what the code can't say itself: a reason, a constraint, a workaround.
   One line where possible; never restate what the code does or narrate the change ("added X", "now uses Y").
   Docstrings: one summary line, plus parameters, return value or errors only when names and types don't make them obvious.
@@ -77,7 +77,8 @@ No other runtime dependency may be added without asking first and explaining why
   `feat(<feature>): …`, `test(<feature>): …`, `docs(<feature>): …`.
 - Spec files are committed in the same branch as the code they describe.
   A change to `requirements.md` gets its own commit with the reason in the message.
-- One pull request per feature. The PR description links the spec folder and pastes the validation report.
+- One pull request per feature. The PR description says in plain words what changed and how it was tested;
+  reviewers find the spec files in the same diff.
 - The agent opens the PR but never merges it; the human reviews and merges.
 - `CHANGELOG.md` is updated on the feature branch before merging (`changelog` skill).
 
