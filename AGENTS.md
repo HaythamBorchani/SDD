@@ -36,6 +36,11 @@ Ready-to-use prompts for each step are in `prompts.md`.
 | `clarify-spec` | Find ambiguities in a feature's `requirements.md` before planning          |
 | `changelog`    | Update `CHANGELOG.md` with what shipped, before merging                    |
 
+Documentation tools for multi-package projects live in `.opencode/` (OpenCode V2): the `/doc-map` and
+`/doc-loop` commands, and the `doc-writer` and `doc-reviewer` subagents. They write package pages
+(`docs/packages/`) and methodology pages (`docs/methodology/`). `doc-writer` edits only `docs/`,
+and `doc-reviewer` is read-only. Prompts are in `prompts.md`, section 14.
+
 ## Feature workflow
 
 1. Read the constitution files above and the latest entries of `CHANGELOG.md`.

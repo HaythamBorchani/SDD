@@ -40,6 +40,23 @@ Or click **Use this template** on GitHub. Then follow "How to run it in OpenCode
 | `clarify-spec` | Before planning: lists ambiguities in `requirements.md` for you to answer. |
 | `changelog` | End of each feature, before merging: updates `CHANGELOG.md` with what shipped and lessons learned. |
 
+### Documentation agents (`.opencode/`, OpenCode V2)
+
+For projects made of many packages. The tools write two kinds of page from the real files:
+**package pages** (`docs/packages/<package>.md`, a reference for each package) and **methodology pages**
+(`docs/methodology/<topic>.md`, how and why the project does something from start to finish: a workflow,
+a pipeline, a process). A separate read-only reviewer scores each page and sends it back until it passes.
+
+| File | Role |
+|------|------|
+| `.opencode/commands/doc-map.md` | `/doc-map`: writes `docs/doc-map.md`. It lists the packages in dependency order with a Mermaid graph, the shared external dependencies, the proposed methodology topics with their sources, a shared glossary, and every place where process files and code disagree. |
+| `.opencode/agents/doc-writer.md` | Subagent that writes or fixes one page, with a separate layout for each kind. It can edit only `docs/`. It never invents a rationale: a missing one is written as "not recorded" for a human to fill in. |
+| `.opencode/agents/doc-reviewer.md` | Read-only subagent that scores a page in a fixed `KIND / SCORES / SCORE_GLOBAL / VERDICT / REMARKS` format. Package pages are scored on accuracy, completeness, consistency, clarity and concision. Methodology pages are scored on accuracy, completeness, consistency, clarity and rationale. |
+| `.opencode/commands/doc-loop.md` | `/doc-loop <package>`, `/doc-loop methodology <topic>`, `/doc-loop packages`, `/doc-loop methodology` or `/doc-loop all`: write → review → fix until `PASS` (global ≥ 8 and no criterion < 7). It stops after 5 rounds, or earlier if the score stops going up. |
+
+Give the reviewer a different model from the writer so it doesn't grade its own style: uncomment `model:`
+in `doc-reviewer.md` and paste an ID from `opencode models`. Usage prompts are in `prompts.md`, section 14.
+
 ## The loop
 
 ```
@@ -82,7 +99,7 @@ files only. Switch back to **Build** for step 5.
 
 ## Using this on an existing project
 
-Copy `AGENTS.md`, `opencode.json`, `prompts.md`, `.agents/skills/`, `backlog/` and `specs/` into your repo, then:
+Copy `AGENTS.md`, `opencode.json`, `prompts.md`, `.agents/skills/`, `.opencode/`, `backlog/` and `specs/` into your repo, then:
 > This is an existing codebase. Use the constitution skill to document it in specs/.
 
 The agent documents what's already there (stack, real conventions, known inconsistencies)

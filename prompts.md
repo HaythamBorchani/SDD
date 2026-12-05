@@ -165,3 +165,80 @@ Run them one at a time, on their own branch, between features.
 **4. Keep it clean** (before each PR, or add it to the review in step 7)
 
 > Check the diff of this branch for spec references in code, comments or test names, and fix any you find.
+
+## 14. Document a project with many packages: packages and methodology (extra step, not in the course)
+
+Uses the commands and subagents in `.opencode/` (OpenCode V2). They write two kinds of page:
+**package pages** (`docs/packages/<package>.md`: what each package offers) and **methodology pages**
+(`docs/methodology/<topic>.md`: how and why the project does something from start to finish).
+`doc-writer` writes, `doc-reviewer` scores without editing, and `/doc-loop` sends the reviewer's remarks
+back to the writer until the page passes. Work on a `docs/<topic>` branch.
+
+**Setup, once**
+
+- In `.opencode/agents/doc-reviewer.md`, uncomment `model:` and set a model from a different provider
+  from the writer's (`opencode models` lists the exact IDs; the provider must be connected).
+- Optional: in `doc-reviewer.md`, change the criteria tables or the PASS threshold to match your standards.
+
+**1. Map packages and methodology topics** (writes only `docs/doc-map.md`)
+
+> /doc-map
+
+or, for part of a monorepo:
+
+> /doc-map packages/api and everything it depends on
+
+Check the map before going on, and fix it by hand: the writer uses its terms and the reviewer checks against them.
+Look closely at:
+- the glossary;
+- the proposed methodology topics: merge, split, rename or add the ones the agent can't see,
+  such as a review habit that lives only in people's heads;
+- `## Open questions`, especially places where process files and code disagree.
+
+**2. Calibrate on one page of each kind**
+
+> /doc-loop <package-name>
+
+> /doc-loop methodology <topic>
+
+Read both pages and their score tables. If the reviewer is too lenient or too strict, adjust its criteria
+or caps before running it on everything.
+
+**3. Document everything** (packages first, since methodology pages link to them)
+
+> /doc-loop all
+
+or one kind at a time:
+
+> /doc-loop packages
+
+> /doc-loop methodology
+
+**4. Fill in what only you know**
+
+The final report lists every "Rationale: not recorded" and every discrepancy between process files and code.
+Answer them, then:
+
+> Add these rationales to docs/methodology/<topic>.md, citing me as the source: <answers>.
+> Then run /doc-loop methodology <topic>.
+
+For a discrepancy, decide which side is right and fix that side (the code, or the process file) in its own
+branch, before re-running the loop.
+
+**5. Keep docs in step with the project**
+
+After a feature that changes a package's public API:
+
+> /doc-loop <package-name>
+
+After a change to a workflow, CI job, script or process file:
+
+> /doc-loop methodology <topic>
+
+> Run /doc-map again and tell me which package and methodology pages are now out of date.
+
+**Variants**
+
+> Use the doc-reviewer subagent only, on <page path>, and show me its scores. Don't change anything.
+
+> /doc-loop methodology <topic>, but stop at 9.0 instead of 8.0 and allow up to 7 rounds.
