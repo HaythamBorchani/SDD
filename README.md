@@ -38,6 +38,7 @@ Or click **Use this template** on GitHub. Then follow "How to run it in OpenCode
 | `constitution` | Start of a project: interviews you (new project) or documents the code (existing project). |
 | `feature-spec` | Start of each feature: scaffolds the three spec files with IDs and templates. |
 | `clarify-spec` | Before planning: lists ambiguities in `requirements.md` for you to answer. |
+| `fix-review` | After a review: fixes the listed issues one at a time, test-first, keeping specs in sync. |
 | `changelog` | End of each feature, before merging: updates `CHANGELOG.md` with what shipped and lessons learned. |
 
 ## The loop

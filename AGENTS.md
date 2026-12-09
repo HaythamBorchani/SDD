@@ -34,6 +34,7 @@ Ready-to-use prompts for each step are in `prompts.md`.
 | `constitution` | Write mission / tech-stack / roadmap — for a new project or an existing codebase |
 | `feature-spec` | Scaffold the next feature folder                                           |
 | `clarify-spec` | Find ambiguities in a feature's `requirements.md` before planning          |
+| `fix-review`   | Fix the issues found in a review, one at a time, test-first                |
 | `changelog`    | Update `CHANGELOG.md` with what shipped, before merging                    |
 
 ## Feature workflow

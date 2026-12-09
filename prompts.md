@@ -95,6 +95,17 @@ OpenCode has subagents, so you can give each angle its own context:
 
 > Use three subagents for the review, one per angle, then merge their findings into one list.
 
+**Fix the findings**
+
+> Use the fix-review skill on the review above.
+
+Or with your own notes:
+
+> Use the fix-review skill to fix these issues: <issue 1>; <issue 2>; …
+
+The skill sorts the issues, waits for you to confirm which to fix, then fixes them one at a time
+(a failing test first for each bug) and commits after each. It asks before anything that would change `requirements.md`.
+
 ## 8. Changelog and finish the phase (lessons 7–8)
 
 > Use the changelog skill to update CHANGELOG.md with the work on this branch.
