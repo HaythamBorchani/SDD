@@ -3,7 +3,7 @@
 A library of spec-driven development (SDD) methodologies for AI coding agents, packaged as templates,
 plus a harness that benchmarks them quantitatively with a fixed agent, and tracks new ones.
 
-**Start here: open [`docs/index.html`](docs/index.html)** in a browser. It is the review hub and links to everything:
+**Start here: [haythamborchani.github.io/SDD](https://haythamborchani.github.io/SDD/)** (or open [`docs/index.html`](docs/index.html) locally). It is the review hub and links to everything:
 - the methodology dossiers, as pages and slides;
 - the ready-to-use templates and prompt sheets;
 - the literature review and the evaluation research;
