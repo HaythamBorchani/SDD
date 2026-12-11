@@ -1,7 +1,7 @@
 ## 1. Install command
 
-- [ ] 1.1 Write tests in `tests/test_instantiate.py`: unknown id, dry run writes nothing, authored copy, OpenCode paths, conflict without/with force, missing prerequisite, pinned git fetch from a local fixture repo; run them and confirm they fail
-- [ ] 1.2 Implement `methodologies/instantiate.py` (load + validate meta.yaml, resolve placeholders, plan, check, execute, print next step) until the tests pass
+- [x] 1.1 Write tests in `tests/test_instantiate.py`: unknown id, dry run writes nothing, authored copy, OpenCode paths, conflict without/with force, missing prerequisite, pinned git fetch from a local fixture repo; run them and confirm they fail
+- [x] 1.2 Implement `methodologies/instantiate.py` (load + validate meta.yaml, resolve placeholders, plan, check, execute, print next step) until the tests pass
 
 ## 2. Methodology folders
 

@@ -58,11 +58,12 @@ A step may carry `agents: [claude]` to run for one agent only (for example the D
 1. **YAML, as in `tech-stack.md`.** PyYAML is already in the stack. Validation is a small function in the
    script. Pydantic models come with the 2.1 package, and they will replace that function without changing
    the files.
-2. **Plan, then act.** The script first builds a list of actions: commands to run, and files to write with
-   their source. Upstream git files are fetched into a temporary folder during planning, so their exact file
-   list is known. Conflicts and missing tools fail the whole install before the first write. Upstream `run`
-   installers are opaque, so they can't be planned file by file. They run last, after all copies. The user
-   is told that these installers manage their own files.
+2. **Plan, then act.** The script first builds the ordered list of actions: commands to run, and files to
+   write with their source. Upstream git files are fetched into a temporary folder while planning, so their
+   exact file list is known. Missing tools, conflicts and invalid descriptions fail the whole install before
+   the first write. Steps then run in the order declared. Upstream `run` installers manage their own files,
+   so the conflict check can't cover what they write. This is accepted: they are the upstream's own
+   supported route.
 3. **Shallow fetch by ref.** `git init` → `git fetch --depth 1 <repo> <ref>` → `git checkout FETCH_HEAD`
    into a temporary folder. This works for tags and full commit SHAs on GitHub, and for local fixture repos
    in tests (with `uploadpack.allowReachableSHA1InWant`, not needed for tags).
