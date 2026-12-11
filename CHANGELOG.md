@@ -84,3 +84,15 @@ correctly refuses. BMAD's `npx skills add …#v7.2.1` step was run by hand and i
 family (one API key); a second-family sensitivity run covers it when a second key is available.
 **Lessons → constitution:** none yet. The analysis libraries are added to `tech-stack.md` with roadmap 2.6.
 **Next:** roadmap 1.6, pick the first two methods and replan Phase 2 with the protocol's numbers.
+
+## 2026-12-11 (plan billing)
+
+- Benchmark runs use the owner's Claude Code plan, through a `claude setup-token` token, and the owner launches
+  each batch. The simulated stakeholder stays automated.
+- The driver gets two backends: Claude Code headless on the owner's plan, and the Agent SDK with an API key for
+  anyone else.
+- A run cut off by a usage limit counts as an infrastructure failure and is rerun.
+- Dollar costs are still computed from tokens for comparison.
+
+**Deviations from spec:** none. Decision recorded in `docs/decisions/2026-12-11-agent-billing.md`.
+**Lessons → constitution:** `tech-stack.md` driver row lists both backends.

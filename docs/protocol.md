@@ -30,8 +30,9 @@ frozen in a dated commit before each stage. Any deviation from the real method i
 
 | Item | Value | Notes |
 |------|-------|-------|
-| Agent | Claude Code CLI, one pinned version, driven by the Claude Agent SDK | Version recorded in every run record |
-| Model | `claude-opus-5-5` (Claude Code's default) at Claude Code's default effort | Never tuned per arm. **Owner choice:** `claude-sonnet-5-5` halves the cost (§10) |
+| Agent | Claude Code CLI, one pinned version | Version recorded in every run record |
+| Billing | The owner's Claude Code plan: a `claude setup-token` token, with `ANTHROPIC_API_KEY` unset in the container; batches launched by the owner ([decision](decisions/2026-12-11-agent-billing.md)) | Others rerunning the benchmark use an API key through the Agent SDK backend |
+| Model | `claude-opus-5-5` (Claude Code's default) at Claude Code's default effort, if the plan allows it | Never tuned per arm. The model actually used is recorded in every run |
 | Sampling | Defaults (temperature isn't settable on current models) | Recorded |
 | Container | Fresh Linux container per run: 4 CPU, 8 GB RAM, separate hard kill limit | Harbor `task.toml` |
 | Network | Outbound access only to the Anthropic API | Templates are installed into the image when it's built, so nothing is fetched during a run |
@@ -143,8 +144,8 @@ An arm whose leakage differs clearly from the others is flagged in the report.
    This guards against model drift and cache effects.
 3. **Isolation:** a fresh container per run, with hidden tests uploaded after the agent exits. Chain steps
    reuse only the repository state of the same run.
-4. **Infrastructure failures** (container, network, API 5xx) are rerun up to 2 times, and their rate is
-   reported. Agent failures (crash, cap hit, gave up) are **not** rerun: they are scored as they stand.
+4. **Infrastructure failures** (container, network, API 5xx, **a plan usage limit reached mid-run**) are rerun,
+   up to 2 times or in a later batch for usage limits. Their rate is reported. Agent failures (crash, cap hit, gave up) are **not** rerun: they are scored as they stand.
 5. **Run record:** each run writes one JSON record to `results/` with:
    - inputs, item, arm, rep and seed;
    - the pinned versions: Claude Code, model, methodology commit, image digest, Harbor;
@@ -200,6 +201,11 @@ The configuration is then frozen.
 
 ## 10. Budget
 
+The owner's runs use their Claude Code plan (§3), so the real constraint is the plan's usage limits, not
+dollars. Batches are sized to fit one usage window where possible, and every arm of an item runs in the same
+batch. The dollar figures below are still computed for every run: they make arms comparable and tell anyone
+with an API key what a rerun costs.
+
 The price sheet is fixed for the whole benchmark, from Anthropic's published prices as of 2026-11-03, in US$
 per million tokens:
 
@@ -221,9 +227,9 @@ about 40%. On Sonnet 5.5, halve these. Stage 0 replaces the estimate with measur
 | 3, if screening leaves 6 arms × 30 items × K=3 | 540 | ≈ $3,600 | ≈ $1,800 |
 | 3, all 10 arms with no screening | 900 | ≈ $6,000 | ≈ $3,000 |
 
-**Spending rules:** every stage needs the owner's explicit go-ahead with its budget before it starts (`AGENTS.md`).
-The harness enforces the per-item cap (§3) and a per-stage cap equal to the approved budget. It stops when
-either is reached.
+**Spending rules:** every stage needs the owner's explicit go-ahead before it starts (`AGENTS.md`), and the
+owner launches its batches. The harness enforces the per-item cap (§3), computed from tokens at the price sheet,
+and, on an API key, a per-stage cap equal to the approved budget.
 
 ## 11. Open decisions from the evaluation report, settled
 
@@ -260,9 +266,9 @@ either is reached.
 
 | Roadmap row | Takes from this protocol |
 |-------------|-------------------------|
-| 2.0 (owner) | Docker Desktop; Anthropic API key; the agent-model choice (§10); optionally a second provider's key for the simulator sensitivity run |
+| 2.0 (owner) | Docker Desktop; a subscription token from `claude setup-token` (no API key needed for the owner's runs); optionally a second provider's key for the simulator sensitivity run |
 | 2.1 | Schemas for run records (§7) and tasks (§4.1) |
-| 2.2 | Fixed conditions (§3), caps, network allowlist, denied web tools, gate mapping (§5) |
+| 2.2 | Fixed conditions (§3), caps, network allowlist, denied web tools, gate mapping (§5); both driver backends (`plan`: `claude -p` with streamed JSON; `api`: Agent SDK); token redaction |
 | 2.4 | 2 development tasks + 6 pilot tasks (8 items) to §4 rules, in the private task repository |
 | 2.5 | Stakeholder rules, verify pass and leakage logging (§5) |
 | 2.6 | Metrics (§6) and analysis (§8). The analysis libraries (PyMC/Bambi or equivalent) are added to `tech-stack.md` in that change |
