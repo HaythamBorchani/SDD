@@ -1,6 +1,6 @@
 # Benchmark harness options
 
-**Status:** proposal for roadmap 1.4, written 2026-12-11. The choice at the end needs the owner's approval.
+**Status:** roadmap 1.4, written 2026-12-11. Decided: option D, recorded in [the harness decision](../decisions/2026-12-11-harness.md).
 **Inputs:** [evaluation report](../research/reports/Evaluating%20SDD%20methodologies.md) (harness section),
 [methodology dossiers](../methodologies/README.md) ("Running it headless" sections), current docs of each option (sources at the end).
 
