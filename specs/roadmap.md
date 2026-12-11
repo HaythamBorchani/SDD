@@ -4,33 +4,34 @@
 > The WHEN: features in order. Only one feature is "current" at a time.
 > Revisited after every feature (see Replanning below).
 
-Each row is one small phase of work: one branch, one spec folder, one merge.
-Spec folders are named `YYYY-MM-DD-<feature-name>` (the date the spec was started).
+Each row is one small piece of work: one branch, one OpenSpec change (or one document for research rows), one merge.
+The agent works through rows autonomously (see `AGENTS.md`); the owner reviews through `docs/index.html`.
 
 ## Phase 1 — Research and documentation (no code)
 
-Everything needed to benchmark is written down and approved before any harness code exists.
+Everything needed to benchmark is written down before any harness code exists.
 
-| Order | Feature                                                                                       | Status  | Spec folder / output |
+| Order | Feature                                                                                       | Status  | Output |
 |-------|-----------------------------------------------------------------------------------------------|---------|----------------------|
-| 1.1   | Literature review of SDD methodologies: a detailed, usable workflow for each method            | review  | `docs/research/reports/` |
-| 1.2   | Research on how to evaluate SDD methodologies: metrics, benchmark design, statistics, validity | review  | `docs/research/reports/` |
-| 1.3   | Methodology dossiers: one document per methodology to benchmark (Markdown, HTML and slides). Each gives the pinned version, workflow step by step, artifacts, human gates, and exactly how to run it headless with the fixed agent (files to install, prompts per step, gate policy) | review | `docs/methodologies/` |
-| 1.4   | Benchmark harness options: document Harbor, Inspect AI and a custom runner (isolation, agent support, multi-step tasks, cost) and pick one | planned | `docs/harness/` |
-| 1.5   | Evaluation protocol: task suite design, metrics, simulated stakeholder, runs per cell, analysis plan, pilot plan and budget; settle the open decisions from 1.2 | planned | `docs/protocol.md` |
+| 1.1   | Literature review of SDD methodologies: a detailed, usable workflow for each method            | done    | `docs/research/reports/` |
+| 1.2   | Research on how to evaluate SDD methodologies: metrics, benchmark design, statistics, validity | done    | `docs/research/reports/` |
+| 1.3   | Methodology dossiers: one document per methodology to benchmark (Markdown, HTML and slides). Each gives the pinned version, workflow step by step, artifacts, human gates, and exactly how to run it headless with the fixed agent (files to install, prompts per step, gate policy) | done | `docs/methodologies/` |
+| 1.4   | Benchmark harness options: document Harbor, Inspect AI and a custom runner (isolation, agent support, multi-step tasks, cost) and pick one. Decided: Harbor + Claude Agent SDK driver; stakeholder outside the container; local Docker first | done | `docs/harness/`, `docs/decisions/` |
+| 1.5   | Evaluation protocol: task suite design, metrics, simulated stakeholder, runs per cell, analysis plan, pilot plan and budget; settle the open decisions from 1.2 | current | `docs/protocol.md` |
 | 1.6   | Pick the first two methodologies to benchmark and replan Phases 2–4                            | planned | —                    |
 
 **Phase 1 is done when** every methodology to benchmark has a dossier, the harness is chosen,
-and the evaluation protocol is written and approved by the human.
+and the evaluation protocol is written.
 
 ## Phase 2 — Benchmark two methodologies (MVP)
 
 Provisional until 1.6. The two methodologies are chosen in 1.6.
 
-| Order | Feature                                                                                  | Status  | Spec folder |
+| Order | Feature                                                                                  | Status  | Change |
 |-------|------------------------------------------------------------------------------------------|---------|-------------|
-| 2.1   | Project skeleton: uv package, CLI, schemas for `meta.yaml`/`task.yaml`, `validate` command | planned | —           |
-| 2.2   | Harness integration as chosen in 1.4: agent adapter, isolation, budgets, fake adapter, run records | planned | — |
+| 2.0   | **Owner action:** install Docker Desktop (Linux containers) and provide an Anthropic API key for paid runs | planned | — |
+| 2.1   | Project skeleton: uv package, CLI, schemas for methodology `meta.yaml` and Harbor tasks, `validate` command | planned | —           |
+| 2.2   | Harness spikes (host stakeholder reachable from a custom Harbor agent; Spec Kit questions through the SDK), then the custom Harbor agent + methodology driver, budgets, fake agent, run records | planned | — |
 | 2.3   | The two methodologies as templates, following their dossiers                              | planned | —           |
 | 2.4   | Pilot tasks (2–3) with visible brief, hidden brief and hidden acceptance tests             | planned | —           |
 | 2.5   | Simulated stakeholder answering from the hidden brief; intervention logging                | planned | —           |

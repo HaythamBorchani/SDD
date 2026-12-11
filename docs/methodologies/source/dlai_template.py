@@ -1,19 +1,19 @@
 METHOD = {
     "order": 6,
-    "id": "sdd-template",
-    "short": "This template",
-    "name": "DeepLearning.AI course method and this repo's template",
-    "tagline": "A three-file constitution, small roadmap phases, and per-feature requirements, plan and validation — with IDs, approvals and test-first added.",
-    "version": "Course repo, April 2026; template = tagged commit of this repo at benchmark start",
+    "id": "dlai-template",
+    "short": "DLAI template",
+    "name": "DeepLearning.AI course template",
+    "tagline": "The DeepLearning.AI course method — a three-file constitution, small roadmap phases, per-feature requirements, plan and validation — extended with IDs, approvals and test-first.",
+    "version": "Git tag `dlai-template-v1` of this repo (course repo, April 2026)",
     "origin": "Course “Spec-Driven Development with Coding Agents” (DeepLearning.AI × JetBrains, Paul Everitt, ~April 2026). The template extends it.",
     "source_url": "[course repo](https://github.com/https-deeplearning-ai/sc-spec-driven-development-files) · this repository",
     "cluster": "ceremonial",
     "level": "Weakly spec-anchored: dated feature specs persist; constitution, roadmap and changelog stay current.",
-    "status": "Benchmark arm 6 (template). The course-faithful variant is an optional ablation.",
+    "status": "Benchmark arm 6 (DLAI template). The course-faithful variant is an optional ablation.",
     "summary": (
         "The course teaches a project **constitution** (`mission.md`, `tech-stack.md`, `roadmap.md`) and a loop per roadmap phase: "
         "branch, a dated folder with `requirements.md`, `plan.md` (numbered task groups) and `validation.md` (definition of done), "
-        "an interview before writing, “Implement the remaining task groups”, verify, changelog, merge, replan. This repo's template "
+        "an interview before writing, “Implement the remaining task groups”, verify, changelog, merge, replan. The DeepLearning.AI course template "
         "keeps that skeleton and adds a requirements-engineering layer: requirement IDs (US, R, NF, C) mapped to checks (V, M, A) in a "
         "coverage table, a `clarify-spec` gate with a draft → clarified → approved status, two explicit approvals before code, "
         "test-first, a do-not boundaries list, and an agent-written changelog with deviations and lessons. The human merges."
@@ -89,7 +89,7 @@ Coverage: R1 V01 · R2 V02 · R3 V03 · NF1 V04
     ],
     "headless": {
         "install": [
-            "git archive <tag> | tar -x -C template/     # this repo at the benchmark tag",
+            "git archive dlai-template-v1 | tar -x -C template/     # the pinned template",
         ],
         "template": [
             "`CLAUDE.md` importing `@AGENTS.md`, `@specs/mission.md`, `@specs/tech-stack.md`, `@specs/roadmap.md`.",
@@ -145,8 +145,8 @@ Coverage: R1 V01 · R2 V02 · R3 V03 · NF1 V04
         {"label": "Course page", "url": "https://www.deeplearning.ai/short-courses/spec-driven-development-with-coding-agents/"},
         {"label": "Course companion repo", "url": "https://github.com/https-deeplearning-ai/sc-spec-driven-development-files"},
         {"label": "Lesson 05 prompts (feature spec)", "url": "https://github.com/https-deeplearning-ai/sc-spec-driven-development-files/blob/main/prompts/Lesson_05_prompts.md"},
-        {"label": "This repo: AGENTS.md", "url": "../../AGENTS.md"},
-        {"label": "This repo: feature-spec skill", "url": "../../.agents/skills/feature-spec/SKILL.md"},
-        {"label": "This repo: clarify-spec skill", "url": "../../.agents/skills/clarify-spec/SKILL.md"},
+        {"label": "DLAI template: AGENTS.md (tag dlai-template-v1)", "url": "https://github.com/HaythamBorchani/SDD/blob/dlai-template-v1/AGENTS.md"},
+        {"label": "DLAI template: feature-spec skill", "url": "https://github.com/HaythamBorchani/SDD/blob/dlai-template-v1/.agents/skills/feature-spec/SKILL.md"},
+        {"label": "DLAI template: clarify-spec skill", "url": "https://github.com/HaythamBorchani/SDD/blob/dlai-template-v1/.agents/skills/clarify-spec/SKILL.md"},
     ],
 }

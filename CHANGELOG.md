@@ -29,3 +29,14 @@ directly under the date heading.
 **Deviations from spec:** the research and dossier phases ran without feature spec folders; their outputs live in `docs/` as the roadmap rows state.
 **Lessons → constitution:** consider a rule that documentation-only roadmap phases need no requirements/plan/validation folder.
 **Next:** review the research (roadmap 1.1–1.3), then document benchmark harness options (1.4) and the evaluation protocol (1.5).
+
+## 2026-12-11 (later)
+
+- Chose the benchmark harness: Harbor for tasks, containers, hidden-test scoring and chains, plus a Claude Agent SDK driver as a custom Harbor agent; the simulated stakeholder runs outside the container; the pilot runs on local Docker.
+- Switched this repo's own workflow from the DeepLearning.AI course template to OpenSpec 2.3.0 in autonomous mode; the template is preserved at tag `dlai-template-v1`.
+- Added the review hub `docs/index.html`, which renders every project document as HTML with working links (`python docs/build_docs.py`).
+- Renamed the template dossier to "DeepLearning.AI course template".
+
+**Deviations from spec:** none; decisions recorded in `docs/decisions/`.
+**Lessons → constitution:** documentation rows skip the OpenSpec propose/apply steps (now in `AGENTS.md`).
+**Next:** roadmap 1.5, the evaluation protocol. Owner action: install Docker Desktop before roadmap 2.2.

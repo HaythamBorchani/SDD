@@ -1,0 +1,33 @@
+schema: spec-driven
+
+context: |
+  Project: SDD Bench, a library of spec-driven development methodologies packaged as templates,
+  plus a harness that benchmarks them with a fixed coding agent. The constitution lives in
+  specs/mission.md (why), specs/tech-stack.md (how, including test and Git rules) and
+  specs/roadmap.md (order of work); read them before proposing.
+  Work in autonomous mode: do not stop to ask the owner. Record every assumption and decision with
+  its reason in the change (proposal "Assumptions" section or design.md "Decisions"), then continue.
+  Only stop for actions that spend API money on benchmark runs, publish outside the repo, or delete
+  remote data.
+  The owner reviews work through the HTML hub docs/index.html, not raw Markdown.
+  Development machine is Windows 11; run benchmark code in Linux containers (Docker), never on the host.
+  Never put requirement names, change ids or spec paths in code, comments, docstrings or test names.
+
+rules:
+  proposal:
+    - Name the roadmap row this change implements (for example "Roadmap 2.1").
+    - End with an "Assumptions" section listing decisions taken without asking, each with its reason.
+    - State what is out of scope.
+  tasks:
+    - Each task group starts with its tests (write them, run them, confirm they fail), then the code.
+    - Include a final group that updates docs/index.html links, CHANGELOG.md and the roadmap row status.
+
+operations:
+  apply:
+    guidance:
+      - Run the full test suite and linters before ticking the last task.
+      - Never delete or weaken a test to make it pass; record the problem in design.md instead.
+  archive:
+    guidance:
+      - Use the CLI archive (openspec archive <id> --yes) so the spec merge is deterministic.
+      - After archiving, open the pull request; the owner merges.
