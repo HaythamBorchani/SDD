@@ -13,10 +13,10 @@ Everything needed to benchmark is written down and approved before any harness c
 
 | Order | Feature                                                                                       | Status  | Spec folder / output |
 |-------|-----------------------------------------------------------------------------------------------|---------|----------------------|
-| 1.1   | Literature review of SDD methodologies: a detailed, usable workflow for each method            | review  | `docs/research/reports/` |
-| 1.2   | Research on how to evaluate SDD methodologies: metrics, benchmark design, statistics, validity | review  | `docs/research/reports/` |
-| 1.3   | Methodology dossiers: one document per methodology to benchmark (Markdown, HTML and slides). Each gives the pinned version, workflow step by step, artifacts, human gates, and exactly how to run it headless with the fixed agent (files to install, prompts per step, gate policy) | review | `docs/methodologies/` |
-| 1.4   | Benchmark harness options: document Harbor, Inspect AI and a custom runner (isolation, agent support, multi-step tasks, cost) and pick one | planned | `docs/harness/` |
+| 1.1   | Literature review of SDD methodologies: a detailed, usable workflow for each method            | done    | `docs/research/reports/` |
+| 1.2   | Research on how to evaluate SDD methodologies: metrics, benchmark design, statistics, validity | done    | `docs/research/reports/` |
+| 1.3   | Methodology dossiers: one document per methodology to benchmark (Markdown, HTML and slides). Each gives the pinned version, workflow step by step, artifacts, human gates, and exactly how to run it headless with the fixed agent (files to install, prompts per step, gate policy) | done | `docs/methodologies/` |
+| 1.4   | Benchmark harness options: document Harbor, Inspect AI and a custom runner (isolation, agent support, multi-step tasks, cost) and pick one | review | `docs/harness/` |
 | 1.5   | Evaluation protocol: task suite design, metrics, simulated stakeholder, runs per cell, analysis plan, pilot plan and budget; settle the open decisions from 1.2 | planned | `docs/protocol.md` |
 | 1.6   | Pick the first two methodologies to benchmark and replan Phases 2–4                            | planned | —                    |
 
