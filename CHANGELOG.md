@@ -19,3 +19,13 @@ Format for a new date (copy above the newest date):
 Omit any bold line that has nothing to say. Work not tied to a feature goes as plain bullets
 directly under the date heading.
 -->
+
+## 2026-12-11
+
+- Wrote the project constitution: SDD Bench, a library of spec-driven development methodologies packaged as templates plus a harness to benchmark them with a fixed coding agent.
+- Added a literature review of SDD methodologies and a research report on how to evaluate them, with their research notes (`docs/research/`).
+- Added methodology dossiers for nine methods and a no-spec control as Markdown, HTML documents and slides, generated from `docs/methodologies/source/` by `build.py`.
+
+**Deviations from spec:** the research and dossier phases ran without feature spec folders; their outputs live in `docs/` as the roadmap rows state.
+**Lessons → constitution:** consider a rule that documentation-only roadmap phases need no requirements/plan/validation folder.
+**Next:** review the research (roadmap 1.1–1.3), then document benchmark harness options (1.4) and the evaluation protocol (1.5).
