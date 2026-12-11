@@ -1,0 +1,19 @@
+id: no-spec
+name: No-spec control (prompt and build)
+dossier: docs/methodologies/no-spec.md
+upstream:
+  source: "none: the baseline every methodology is compared against"
+  version: "-"
+  licence: n/a
+  checked: 2026-12-11
+prerequisites: []
+install:
+  - copy: {from: rules.md, to: "{rules_file}"}
+phases:
+  - name: Prompt
+    prompt: "<the task, in your own words>"
+    gate: ""
+  - name: Build
+    prompt: "(same session)"
+    gate: "Answer questions if the agent asks."
+next: "Fill in the project facts in the rules file, then describe the task to the agent."

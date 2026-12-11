@@ -167,3 +167,9 @@ def test_run_step_executes_in_target_with_agent_placeholder(inst, methods, tmp_p
     target = tmp_path / "t"
     assert run(inst, methods, "runner", str(target), "--agent", "opencode") == 0
     assert (target / "made-by-opencode").read_text() == "ok"
+
+
+def test_this_repo_placeholder_points_at_the_clone_holding_the_script(inst):
+    from conftest import REPO
+
+    assert inst.resolve("{this_repo}", "claude") == REPO.as_posix()

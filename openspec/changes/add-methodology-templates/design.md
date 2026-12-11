@@ -50,6 +50,11 @@ Placeholders resolved per agent:
 | `{rules_file}`   | `CLAUDE.md`       | `AGENTS.md`         |
 | `{skills_dir}`   | `.claude/skills`  | `.opencode/skills`  |
 | `{commands_dir}` | `.claude/commands`| `.opencode/command` |
+| `{skills_agent}` | `claude-code`     | `opencode`          |
+
+`{skills_agent}` is the agent name the `skills` CLI expects (used by BMAD's installer). `{this_repo}` is the
+SDD Bench clone holding the script, used to fetch the DLAI template from its local tag. The repository is
+private, so a GitHub URL would fail for other users.
 
 A step may carry `agents: [claude]` to run for one agent only (for example the DLAI `CLAUDE.md` adapter).
 

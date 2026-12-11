@@ -1,0 +1,42 @@
+id: superpowers
+name: Superpowers (brainstorm, plan, subagent-driven TDD, review)
+dossier: docs/methodologies/superpowers.md
+upstream:
+  source: https://github.com/obra/superpowers
+  version: v7.0.2 (2026-11-03)
+  licence: MIT
+  checked: 2026-12-11
+prerequisites:
+  - {tool: git, install: "https://git-scm.com/downloads"}
+install:
+  - git:
+      repo: https://github.com/obra/superpowers
+      ref: v7.0.2
+      paths:
+        - {from: skills/, to: "{skills_dir}/"}
+  - copy: {from: rules-claude.md, to: CLAUDE.md}
+    agents: [claude]
+  - copy: {from: rules-opencode.md, to: AGENTS.md}
+    agents: [opencode]
+phases:
+  - name: Brainstorm
+    prompt: "<describe the feature>"
+    gate: "Answer the questions; sign off the design."
+  - name: Worktree
+    prompt: "(automatic)"
+    gate: "Test baseline passes."
+  - name: Write plan
+    prompt: "(automatic)"
+    gate: "Read the plan."
+  - name: Execute tasks
+    prompt: "go, subagent-driven"
+    gate: "Watch red, green, commit for each task."
+  - name: Review between tasks
+    prompt: "(automatic)"
+    gate: "Fix critical findings before continuing."
+  - name: Finish
+    prompt: "(automatic)"
+    gate: "Choose merge, PR, keep or discard."
+deviations:
+  - "Upstream installs as a plugin whose session-start hook injects using-superpowers; here the rules file imports that skill instead."
+next: "Describe the feature you want; Superpowers starts brainstorming."

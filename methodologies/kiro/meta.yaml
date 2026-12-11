@@ -1,0 +1,41 @@
+id: kiro
+name: Kiro spec workflow (reproduced for Claude Code / OpenCode)
+dossier: docs/methodologies/kiro.md
+upstream:
+  source: https://kiro.dev/docs/specs/
+  version: kiro.dev docs snapshot 2026-12-10 (Kiro CLI 3.10.1, IDE >= 1.4.215)
+  licence: n/a (authored reproduction of public docs; no Kiro code or prompt copied)
+  checked: 2026-12-11
+  alternative: "gotalab/cc-sdd v3.1.0 (npx cc-sdd@3.1.0) is a ready-made Kiro-like kit with extra steps"
+prerequisites: []
+install:
+  - copy: {from: rules.md, to: "{rules_file}"}
+  - copy: {from: steering/, to: .kiro/steering/}
+  - copy: {from: templates/, to: .kiro/templates/}
+  - copy: {from: commands/, to: "{commands_dir}/"}
+phases:
+  - name: Steering
+    prompt: "Fill in .kiro/steering/product.md, tech.md and structure.md from this repository (or by asking me)."
+    gate: "The three files are true and short."
+  - name: Requirements
+    prompt: "/spec-requirements <feature-name> <one-paragraph idea>"
+    gate: "Every acceptance criterion is an EARS rule you could test."
+  - name: Analyze requirements
+    prompt: "/analyze-requirements <feature-name>"
+    gate: "Questions answered (optional phase)."
+  - name: Design
+    prompt: "/spec-design <feature-name>"
+    gate: "Feasible; data models and error handling cover the criteria."
+  - name: Tasks
+    prompt: "/spec-tasks <feature-name>"
+    gate: "Every acceptance criterion is cited by at least one task."
+  - name: Execute
+    prompt: "/spec-execute <feature-name> <task-id>"
+    gate: "Review the diff after each task."
+  - name: Sync
+    prompt: "/spec-sync <feature-name>"
+    gate: "Downstream files match the edited upstream file."
+deviations:
+  - "Kiro's IDE features (review UI, Sync Files button, hooks, parallel task waves) are not reproduced."
+  - "Design sections and the _Requirements:_ syntax follow a 2025 community prompt extraction; unverified against current Kiro."
+next: "Fill in .kiro/steering/*.md, then run /spec-requirements <feature-name> <idea>."

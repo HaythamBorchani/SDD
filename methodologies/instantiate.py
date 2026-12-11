@@ -8,6 +8,7 @@ Each methodology folder next to this script holds a meta.yaml that describes the
 
     copy: {from: <path in template/>, to: <path in target>}          trailing "/" copies a folder
     git:  {repo: <url>, ref: <tag or commit>, paths: [{from, to}]}   files fetched at the pinned ref
+                                                                     ({this_repo} = this clone)
     run:  {argv: [...], env: {...}}                                  an upstream installer, run in target
 
 Everything is checked first (description, prerequisites, existing files); nothing is written unless
@@ -35,12 +36,14 @@ AGENT_PATHS = {
         "{rules_file}": "CLAUDE.md",
         "{skills_dir}": ".claude/skills",
         "{commands_dir}": ".claude/commands",
+        "{skills_agent}": "claude-code",
     },
     "opencode": {
         "{agent}": "opencode",
         "{rules_file}": "AGENTS.md",
         "{skills_dir}": ".opencode/skills",
         "{commands_dir}": ".opencode/command",
+        "{skills_agent}": "opencode",
     },
 }
 STEP_KINDS = ("copy", "git", "run")
@@ -151,9 +154,10 @@ class Plan:
 
 
 def resolve(text: str, agent: str) -> str:
+    """Replace agent placeholders, and {this_repo} with the clone this script lives in."""
     for token, value in AGENT_PATHS[agent].items():
         text = text.replace(token, value)
-    return text
+    return text.replace("{this_repo}", HERE.parent.as_posix())
 
 
 def _add_tree(plan: Plan, src: Path, dest: str) -> None:

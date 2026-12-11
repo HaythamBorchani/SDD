@@ -1,0 +1,63 @@
+id: dlai-template
+name: DeepLearning.AI course template (constitution, feature specs, validation)
+dossier: docs/methodologies/dlai-template.md
+upstream:
+  source: "git tag dlai-template-v1 of this repository (adapted from https://github.com/https-deeplearning-ai/sc-spec-driven-development-files)"
+  version: dlai-template-v1 (commit b98fb67)
+  licence: course materials; adaptation in this repository
+  checked: 2026-12-11
+prerequisites:
+  - {tool: git, install: "https://git-scm.com/downloads"}
+install:
+  - git:
+      repo: "{this_repo}"
+      ref: dlai-template-v1
+      paths:
+        - {from: AGENTS.md, to: AGENTS.md}
+        - {from: specs/, to: specs/}
+        - {from: .agents/skills/, to: .agents/skills/}
+        - {from: prompts.md, to: prompts.md}
+        - {from: backlog/README.md, to: backlog/README.md}
+        - {from: CHANGELOG.md, to: CHANGELOG.md}
+  - git:
+      repo: "{this_repo}"
+      ref: dlai-template-v1
+      paths:
+        - {from: .agents/skills/, to: .claude/skills/}
+    agents: [claude]
+  - copy: {from: CLAUDE.md, to: CLAUDE.md}
+    agents: [claude]
+  - git:
+      repo: "{this_repo}"
+      ref: dlai-template-v1
+      paths:
+        - {from: opencode.json, to: opencode.json}
+    agents: [opencode]
+phases:
+  - name: Constitution
+    prompt: "We are building <one sentence>. Use the constitution skill to create specs/mission.md, specs/tech-stack.md and specs/roadmap.md."
+    gate: "Answer the interview; review the three files."
+  - name: Feature spec
+    prompt: "Use the feature-spec skill on the next phase in specs/roadmap.md."
+    gate: "Answer the interview."
+  - name: Clarify
+    prompt: "Use the clarify-spec skill on specs/<feature-folder>."
+    gate: "Answer; mark requirements approved."
+  - name: Plan review
+    prompt: "Review specs/<feature-folder>/plan.md and add open questions. Don't write code yet."
+    gate: "Approve plan.md."
+  - name: Tests first
+    prompt: "The plan is approved. Follow the feature workflow in AGENTS.md: tests first."
+    gate: "Tests fail for the right reason."
+  - name: Implement
+    prompt: "Implement the remaining task groups."
+    gate: ""
+  - name: Validate
+    prompt: "Run every check in validation.md and report using its report format."
+    gate: "Every check passes."
+  - name: Changelog and PR
+    prompt: "Use the changelog skill, then open the PR."
+    gate: "Approve the entry; merge yourself; replan."
+deviations:
+  - "Fetched from this repository's tag, not from the course repo: it is the OpenCode-adapted version the dossier describes."
+next: "Run the constitution prompt from PROMPTS.md (or prompts.md in your repo)."

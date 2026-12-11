@@ -1,0 +1,38 @@
+id: prp
+name: PRP, Product Requirement Prompts (Cole Medin's context-engineering template)
+dossier: docs/methodologies/prp.md
+upstream:
+  source: https://github.com/coleam00/context-engineering-intro
+  version: commit a2d84b0 (2026-03-16)
+  licence: MIT
+  checked: 2026-12-11
+prerequisites:
+  - {tool: git, install: "https://git-scm.com/downloads"}
+install:
+  - git:
+      repo: https://github.com/coleam00/context-engineering-intro
+      ref: a2d84b021cee1e2f4e77ba854bba0be8cb319035
+      paths:
+        - {from: .claude/commands/generate-prp.md, to: "{commands_dir}/generate-prp.md"}
+        - {from: .claude/commands/execute-prp.md, to: "{commands_dir}/execute-prp.md"}
+        - {from: PRPs/templates/prp_base.md, to: PRPs/templates/prp_base.md}
+        - {from: INITIAL.md, to: INITIAL.md}
+        - {from: INITIAL_EXAMPLE.md, to: INITIAL_EXAMPLE.md}
+  - copy: {from: rules.md, to: "{rules_file}"}
+  - copy: {from: examples/README.md, to: examples/README.md}
+phases:
+  - name: Global rules
+    prompt: "(edit the rules file)"
+    gate: "Rules are true for this project."
+  - name: Feature request
+    prompt: "(write INITIAL.md; put example code in examples/)"
+    gate: "Feature, examples, docs and gotchas filled in."
+  - name: Generate PRP
+    prompt: "/generate-prp INITIAL.md"
+    gate: "Read the PRP and its confidence score; add context if low."
+  - name: Execute PRP
+    prompt: "/execute-prp PRPs/<feature>.md"
+    gate: "Validation commands pass."
+deviations:
+  - "Upstream CLAUDE.md is Python-specific; a generic rules file with the same sections is used instead."
+next: "Edit the rules file, write INITIAL.md, then run /generate-prp INITIAL.md."
