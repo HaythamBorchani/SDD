@@ -3,6 +3,9 @@
 A library of spec-driven development (SDD) methodologies for AI coding agents, packaged as templates,
 plus a harness that benchmarks them quantitatively with a fixed agent, and tracks new ones.
 
+**Goal:** find the best way to use coding assistants while keeping engineering and structured methodologies,
+and avoid the risks of vibe coding.
+
 **Start here: [haythamborchani.github.io/SDD](https://haythamborchani.github.io/SDD/)** (or open [`docs/index.html`](docs/index.html) locally). It is the review hub and links to everything:
 - the methodology dossiers, as pages and slides;
 - the ready-to-use templates and prompt sheets;
