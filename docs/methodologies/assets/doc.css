@@ -68,3 +68,13 @@ footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line);
 
 @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } .toc { display: none; } .two { grid-template-columns: 1fr; } }
 @media print { nav.top, .toc { display: none; } .layout { display: block; } pre { white-space: pre-wrap; } }
+
+/* review hub and rendered documents */
+main.prose { max-width: 900px; }
+main.prose h1 { font-size: 2rem; line-height: 1.2; }
+main.prose h2 { margin-top: 2.2rem; }
+.pill { display: inline-block; padding: 0.05rem 0.55rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+.s-done { background: #e3f4ea; color: #1f6b3d; } .s-current { background: #e6e9ff; color: #2d3aa8; }
+.s-review { background: #fff1d6; color: #8a5a00; } .s-planned { background: var(--soft); color: var(--muted); }
+ul.cols { columns: 2; column-gap: 2rem; } ul.cols li { break-inside: avoid; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }

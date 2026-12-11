@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tech Stack</title><link rel="stylesheet" href="../methodologies/assets/doc.css"></head><body><nav class="top"><a class="home" href="../index.html">SDD Bench hub</a></nav><div class="layout single"><main class="prose"><p class="muted">Source: <a href="../../specs/tech-stack.md">specs/tech-stack.md</a> · <a href="https://github.com/HaythamBorchani/SDD/blob/main/specs/tech-stack.md">on GitHub</a></p><h1 id="tech-stack">Tech Stack</h1>
+<blockquote>Part of the project constitution (with <code>mission.md</code> and <code>roadmap.md</code>).<br>The HOW for the whole project: technologies, structure, rules every feature follows.<br>Change only deliberately, in its own commit, with the reason in the message.</blockquote>
+<h2 id="technologies">Technologies</h2>
+<div class="scroll"><table><thead><tr><th>Concern</th><th>Choice</th><th>Version</th><th>Why</th></tr></thead><tbody><tr><td>Language</td><td>Python</td><td>3.12</td><td>Scripting, subprocess control, data analysis in one language</td></tr><tr><td>Packaging / env</td><td>uv</td><td>latest</td><td>Fast, lockfile-based, one tool for env, deps and running</td></tr><tr><td>CLI</td><td>Typer</td><td>0.x</td><td>Typed CLI with little boilerplate</td></tr><tr><td>Config / models</td><td>Pydantic + PyYAML</td><td>2.x / 6.x</td><td>Validated <code>meta.yaml</code>, <code>task.yaml</code> and run records</td></tr><tr><td>Harness</td><td>Harbor</td><td>0.28.x</td><td>Task format, containers, hidden-test verifier, multi-step chains, parallel runs (decision: <code>docs/decisions/2026-12-11-harness.md</code>)</td></tr><tr><td>Isolation</td><td>Docker Desktop (Linux containers)</td><td>24+</td><td>Harbor's local runtime; every run in a fresh container</td></tr><tr><td>Agent</td><td>Claude Code, pinned version</td><td>pinned</td><td>The fixed agent under test</td></tr><tr><td>Agent driver</td><td>Claude Agent SDK (Python)</td><td>pinned</td><td>Runs methodology phases (fresh or resumed sessions) and answers gates programmatically</td></tr><tr><td>Dev workflow</td><td>OpenSpec CLI</td><td>2.3.0</td><td>Develops this repo (not a runtime dependency); see <code>AGENTS.md</code></td></tr><tr><td>Results store</td><td>JSONL (raw) + SQLite (stdlib)</td><td>—</td><td>Append-only raw records; SQL for aggregation</td></tr><tr><td>Reports</td><td>Jinja2 → Markdown/HTML</td><td>3.x</td><td>Static, diffable reports with no server</td></tr><tr><td>Tests</td><td>pytest</td><td>8.x</td><td>Harness tests; tasks' hidden suites are pytest too where possible</td></tr><tr><td>Lint / format</td><td>ruff (lint + format), mypy</td><td>latest</td><td>One fast linter/formatter, static types</td></tr></tbody></table></div>
+<p>Another runtime dependency may be added only with its reason recorded in the change's <code>design.md</code> and in this table. Packages needed only by a task's starting repo live in that task, not in the harness.</p>
+<h2 id="repository-layout">Repository layout</h2>
+<pre><code>SDD/
+├── AGENTS.md              ← entry point for agents: autonomous OpenSpec workflow
+├── CLAUDE.md              ← imports AGENTS.md and the constitution for Claude Code
+├── CHANGELOG.md           ← what shipped, by date (updated before every merge)
+├── prompts.md             ← cheat sheet of prompts for the workflow
+├── opencode.json          ← auto-loads the constitution into every OpenCode session
+├── .agents/skills/        ← skills for developing THIS repo (OpenSpec + constitution + changelog), mirrored in .claude/skills/
+├── openspec/              ← config.yaml, living specs/ and changes/ (archive/ holds finished changes)
+├── backlog/               ← dated research notes, e.g. on candidate methodologies
+├── examples/              ← sample specs from the course; never edited
+├── docs/                  ← documents for the owner; docs/index.html is the review hub
+│   ├── decisions/         ← dated decision records
+│   ├── research/          ← literature reviews that feed the roadmap (methodologies, evaluation)
+│   ├── methodologies/     ← one dossier per benchmarked methodology (how to run it)
+│   ├── harness/           ← benchmark harness options and the choice made
+│   └── protocol.md        ← the evaluation protocol every benchmark follows
+├── methodologies/&lt;name&gt;/  ← one benchmarked methodology each
+│   ├── meta.yaml          ← upstream source, version/commit, date checked, workflow steps, adaptations
+│   └── template/          ← files copied into the run workspace (AGENTS.md, skills, spec templates, …)
+├── tasks/&lt;name&gt;/          ← one benchmark task each, in Harbor task format
+│   ├── task.toml          ← timeouts, resources, network, metadata
+│   ├── instruction.md     ← the visible brief the agent sees
+│   ├── environment/       ← Dockerfile (+ starter repo for brownfield tasks)
+│   ├── tests/             ← hidden acceptance tests; Harbor uploads them only after the agent finishes
+│   ├── steps/step-N/      ← change requests of a chain (instruction + tests per step)
+│   └── stakeholder/       ← hidden detailed brief for the simulated stakeholder; never in the container
+├── src/sddbench/          ← the harness package
+│   ├── cli.py             ← Typer entry point
+│   ├── harbor_agent.py    ← custom Harbor agent: installs the methodology template, starts the driver
+│   ├── driver/            ← runs a methodology&#x27;s phases through the Claude Agent SDK, routes gates
+│   ├── stakeholder/       ← simulated human service (runs outside the container) answering from the hidden brief
+│   ├── metrics/           ← scoring from a finished workspace + transcript
+│   └── report/            ← aggregation and report rendering
+├── tests/                 ← harness tests (pytest)
+├── results/               ← run outputs; git-ignored except published reports
+└── specs/                 ← the constitution
+    ├── mission.md
+    ├── tech-stack.md      ← this file
+    └── roadmap.md</code></pre>
+<h2 id="architecture-rules">Architecture rules</h2>
+<ol><li><strong>Data, not code, defines benchmarks.</strong> Methodologies and tasks are folders validated against Pydantic schemas; adding one never needs a change in <code>src/</code>.</li><li><strong>Hidden stays hidden.</strong> Neither <code>tasks/*/tests/</code> nor <code>tasks/*/stakeholder/</code> is present in an agent workspace during the run. Scoring runs in a separate step after the agent has finished.</li><li><strong>One place talks to the agent.</strong> Only <code>src/sddbench/driver/</code> calls Claude Code (through the Agent SDK); it reads each methodology's phases and gates from its <code>meta.yaml</code>, never from code.</li><li><strong>Every run is a record.</strong> A run writes one JSON record (inputs, versions, seed, metrics, paths to transcript and workspace archive) to <code>results/</code>. Reports are computed from records only, never from live state.</li><li><strong>Runs are isolated.</strong> Each run gets a fresh workspace in its own container, with a time and cost budget enforced by the runner. A run that exceeds its budget is recorded as failed, not dropped.</li><li><strong>Paid calls are opt-in.</strong> Any command that spends API money needs an explicit flag (e.g. <code>--live</code>) and prints an estimated cost first. Tests use a fake agent adapter.</li></ol>
+<h2 id="coding-conventions">Coding conventions</h2>
+<ul><li>Type hints everywhere; <code>mypy --strict</code> clean on <code>src/</code>. Pydantic models for anything read from disk.</li><li>Errors: raise specific exceptions inside the package; the CLI turns them into one-line messages and a non-zero exit code.</li><li>Logging through the <code>logging</code> module; no <code>print</code> outside the CLI output layer.</li><li>No commented-out code, no debug prints (use the logger).</li><li><strong>No spec references in code.</strong> Code, comments, docstrings, test names, test markers/tags and log messages never mention requirement or check IDs (<code>R3</code>, <code>NF1</code>, <code>V07</code>…), spec folder paths or roadmap phases. Comments explain <em>why</em> in plain words. The link between specs and code lives in <code>openspec/</code> (proposals, delta specs, tasks), commit messages and PR descriptions only.</li><li><strong>Concise comments.</strong> Comment only what the code can't say itself: a reason, a constraint, a workaround. One line where possible; never restate what the code does or narrate the change ("added X", "now uses Y"). Docstrings: one summary line, plus parameters, return value or errors only when names and types don't make them obvious.</li></ul>
+<h2 id="testing-rules">Testing rules</h2>
+<ul><li><strong>Test-first.</strong> Each task group starts with tests for the scenarios in the change's delta specs: write them, run them, confirm they fail for the right reason, then implement until they pass.</li><li>Test names describe the behaviour they check (e.g. <code>list_returns_empty_when_there_are_no_items</code>), never a spec ID.</li><li>Harness tests never call a real agent or paid API: use the fake adapter and recorded transcripts in <code>tests/fixtures/</code>. Tests that need Docker are marked <code>docker</code> and skipped when it is unavailable.</li><li>Every methodology and task folder is checked by a schema test (it loads and validates).</li><li><code>uv run pytest</code> must pass before a change is archived.</li><li>Never delete or weaken an existing test to make a change pass. If a test seems wrong, record it in the change's <code>design.md</code>.</li></ul>
+<h2 id="git-workflow">Git workflow</h2>
+<ul><li><code>main</code> is always green (all tests pass). Nobody commits to it directly.</li><li>One branch per OpenSpec change: <code>change/&lt;change-id&gt;</code>; documentation-only rows use <code>docs/&lt;topic&gt;</code>.</li><li>Commit after each task group. Conventional Commits: <code>feat: …</code>, <code>test: …</code>, <code>docs: …</code>, <code>chore: …</code>.</li><li>Spec artifacts (<code>openspec/changes/&lt;id&gt;/</code>) are committed in the same branch as the code they describe.</li><li>One pull request per change. The agent pushes and opens it; the owner merges or tells the agent to merge.</li><li><code>CHANGELOG.md</code> is updated on the branch before the pull request (<code>changelog</code> skill).</li></ul>
+<h2 id="commands">Commands</h2>
+<pre><code>uv sync                                   # install
+openspec validate --all --strict          # check change and spec formats
+uv run sddbench validate                  # check every methodology and task folder
+uv run sddbench run --methodology &lt;m&gt; --task &lt;t&gt; --reps 3 --live   # spends money
+uv run sddbench report                    # build the comparison report from results/
+uv run pytest                             # tests
+uv run ruff check . &amp;&amp; uv run ruff format --check . &amp;&amp; uv run mypy src</code></pre>
+<p>No database migrations: SQLite is rebuilt from the JSONL records whenever it is needed.</p></main></div></body></html>
