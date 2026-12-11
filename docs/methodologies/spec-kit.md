@@ -107,6 +107,16 @@ A user lists only the tasks whose due date has passed.
 - [ ] T011 [US1] Implement --overdue filter in src/todo/cli.py
 ```
 
+## Use it in your repo
+
+Install the pinned template, then follow its prompt sheet:
+
+```bash
+python methodologies/instantiate.py spec-kit <your-repo> [--agent opencode]
+```
+
+Prompt sheet: [methodologies/spec-kit/PROMPTS.md](../../methodologies/spec-kit/PROMPTS.md) · definition: [meta.yaml](../../methodologies/spec-kit/meta.yaml) · [all templates](../../methodologies/README.md)
+
 ## Applying it yourself
 
 1. Install the CLI and run `specify init` in the repo with your agent's integration.

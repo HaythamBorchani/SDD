@@ -40,3 +40,23 @@ directly under the date heading.
 **Deviations from spec:** none; decisions recorded in `docs/decisions/`.
 **Lessons → constitution:** documentation rows skip the OpenSpec propose/apply steps (now in `AGENTS.md`).
 **Next:** roadmap 1.5, the evaluation protocol. Owner action: install Docker Desktop before roadmap 2.2.
+
+## 2026-12-11 (templates)
+
+- Every methodology can now be installed into any repository at its pinned version with
+  `python methodologies/instantiate.py <method> <your-repo> [--agent claude|opencode]`.
+  The command checks prerequisites and existing files first, and writes nothing if a check fails.
+- Each method has a prompt sheet (`methodologies/<method>/PROMPTS.md`) with the prompt to paste for each phase
+  and what to check before moving on.
+- Upstream files (Pocock, Superpowers, PRP, DLAI tag) are fetched at the pinned commit or tag. Spec Kit,
+  OpenSpec and BMAD run their own installers. Kiro and the Anthropic workflow are written here as commands
+  and templates.
+- The dossiers, the hub and the README link to the templates. The first pytest suite has 54 tests.
+
+**Deviations from spec:** none. Superpowers loads its bootstrap skill from the rules file instead of its
+plugin hook; this is recorded in its `meta.yaml`.
+**Lessons → constitution:** `tech-stack.md` layout now lists `instantiate.py` and `PROMPTS.md`.
+Git-step placeholders must be resolved in every field, which a real install caught and a test now covers.
+**Verified on the dev machine:** kiro, anthropic, no-spec, pocock, superpowers, prp, dlai-template and openspec,
+installed for both agents. Not verified here: spec-kit (needs uv) and bmad (needs uv), whose prerequisite check
+correctly refuses. BMAD's `npx skills add …#v7.2.1` step was run by hand and installs the skills.

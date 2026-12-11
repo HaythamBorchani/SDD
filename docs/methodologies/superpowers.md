@@ -88,6 +88,16 @@ Illustrative, in the method's format, for the shared example feature (*tasks get
 5. Commit: `feat: list overdue tasks`.
 ```
 
+## Use it in your repo
+
+Install the pinned template, then follow its prompt sheet:
+
+```bash
+python methodologies/instantiate.py superpowers <your-repo> [--agent opencode]
+```
+
+Prompt sheet: [methodologies/superpowers/PROMPTS.md](../../methodologies/superpowers/PROMPTS.md) · definition: [meta.yaml](../../methodologies/superpowers/meta.yaml) · [all templates](../../methodologies/README.md)
+
 ## Applying it yourself
 
 1. Install the plugin/skills for your agent.

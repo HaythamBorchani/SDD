@@ -21,9 +21,12 @@
 │   ├── methodologies/     ← one dossier per benchmarked methodology (how to run it)
 │   ├── harness/           ← benchmark harness options and the choice made
 │   └── protocol.md        ← the evaluation protocol every benchmark follows
-├── methodologies/&lt;name&gt;/  ← one benchmarked methodology each
-│   ├── meta.yaml          ← upstream source, version/commit, date checked, workflow steps, adaptations
-│   └── template/          ← files copied into the run workspace (AGENTS.md, skills, spec templates, …)
+├── methodologies/         ← installable templates; README.md lists them
+│   ├── instantiate.py     ← installs a method into any repo (stdlib + PyYAML; wrapped by the CLI from 2.1)
+│   └── &lt;name&gt;/            ← one methodology each
+│       ├── meta.yaml      ← upstream source, pin, licence, prerequisites, install steps, phases with prompts and gates
+│       ├── PROMPTS.md     ← copy-paste prompt for each phase
+│       └── template/      ← authored files only; upstream files are fetched at the pinned ref, never vendored
 ├── tasks/&lt;name&gt;/          ← one benchmark task each, in Harbor task format
 │   ├── task.toml          ← timeouts, resources, network, metadata
 │   ├── instruction.md     ← the visible brief the agent sees

@@ -198,13 +198,14 @@ def make_plan(meta: dict, folder: Path, agent: str, workdir: Path | None) -> Pla
             _add_tree(plan, folder / "template" / body["from"], resolve(body["to"], agent))
         elif kind == "git":
             plan.tools.setdefault("git", "https://git-scm.com/downloads")
-            label = f"{body['repo']} @ {body['ref']}"
+            repo = resolve(body["repo"], agent)
+            label = f"{repo} @ {body['ref']}"
             if workdir is None:
                 for p in body["paths"]:
                     plan.notes.append(f"fetch {label}: {p['from']} -> {resolve(p['to'], agent)}")
                 continue
             checkout = workdir / f"git-{i}"
-            _fetch(body["repo"], str(body["ref"]), checkout)
+            _fetch(repo, str(body["ref"]), checkout)
             for p in body["paths"]:
                 src = checkout / p["from"].rstrip("/")
                 if not src.exists():

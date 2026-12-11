@@ -88,6 +88,16 @@ shows only tasks whose due date is before today. Invalid dates are rejected.
 - Validation gates: `pytest -q` and `ruff check .` must pass.
 ```
 
+## Use it in your repo
+
+Install the pinned template, then follow its prompt sheet:
+
+```bash
+python methodologies/instantiate.py prp <your-repo> [--agent opencode]
+```
+
+Prompt sheet: [methodologies/prp/PROMPTS.md](../../methodologies/prp/PROMPTS.md) · definition: [meta.yaml](../../methodologies/prp/meta.yaml) · [all templates](../../methodologies/README.md)
+
 ## Applying it yourself
 
 1. Write CLAUDE.md with your project rules.

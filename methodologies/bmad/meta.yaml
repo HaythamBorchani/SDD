@@ -14,9 +14,11 @@ install:
   - run:
       argv: [npx, -y, skills@1.10.1, add, "bmad-code-org/BMAD-METHOD/skills/core-tools#v7.2.1",
              --skill, "*", --agent, "{skills_agent}", --yes, --copy]
+      env: {DISABLE_TELEMETRY: "1", DO_NOT_TRACK: "1"}
   - run:
       argv: [npx, -y, skills@1.10.1, add, "bmad-code-org/BMAD-METHOD/skills/method#v7.2.1",
              --skill, "*", --agent, "{skills_agent}", --yes, --copy]
+      env: {DISABLE_TELEMETRY: "1", DO_NOT_TRACK: "1"}
 phases:
   - {name: Setup, prompt: "/bmad setup", gate: "Commit _bmad/; on existing code keep a short verified AGENTS.md."}
   - {name: Clarify, prompt: "Ask Mary (analyst) or John (PM) to clarify the idea", gate: "Optional."}

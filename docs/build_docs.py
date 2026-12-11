@@ -24,6 +24,8 @@ SOURCES = [
     *sorted(str(p.relative_to(REPO)).replace("\\", "/") for p in (DOCS / "decisions").glob("*.md")),
     "docs/harness/harness-options.md",
     *sorted(str(p.relative_to(REPO)).replace("\\", "/") for p in (DOCS / "research").rglob("*.md")),
+    "methodologies/README.md",
+    *sorted(str(p.relative_to(REPO)).replace("\\", "/") for p in (REPO / "methodologies").glob("*/PROMPTS.md")),
 ]
 
 
@@ -223,6 +225,7 @@ def hub(mapping: dict[Path, Path]) -> str:
 
 <section><h2>Documents</h2><div class="cards">
 <div class="card c-ceremonial"><span class="eyebrow">Methods</span><a class="title" href="methodologies/index.html">Methodology dossiers</a><span>Nine SDD methods and a no-spec control: workflow, artifacts, gates, how to run each headless.</span><span class="cardlinks"><a href="methodologies/slides/index.html">overview slides</a></span></div>
+<div class="card c-ceremonial"><span class="eyebrow">Use</span><a class="title" href="{rel('methodologies/README.md')}">Ready-to-use templates</a><span>Install any method into your repo at its pinned version with one command, then follow its prompt sheet.</span><span class="cardlinks"><a href="{rel('methodologies/kiro/PROMPTS.md')}">example: Kiro prompts</a></span></div>
 <div class="card c-anchored"><span class="eyebrow">Research</span><a class="title" href="{rel('docs/research/reports/SDD methodologies literature review.md')}">Literature review</a><span>The SDD methods as of December 2026, pinned versions, taxonomy, evidence, recommended benchmark arms.</span></div>
 <div class="card c-anchored"><span class="eyebrow">Research</span><a class="title" href="{rel('docs/research/reports/Evaluating SDD methodologies.md')}">How to evaluate SDD methods</a><span>Task design, metrics, simulated stakeholder, statistics, threats to validity, recommended protocol.</span></div>
 <div class="card c-execution"><span class="eyebrow">Harness</span><a class="title" href="{rel('docs/harness/harness-options.md')}">Benchmark harness options</a><span>Harbor, Inspect AI, a custom Agent SDK runner and the chosen hybrid, against ten needs.</span></div>
@@ -241,6 +244,7 @@ def hub(mapping: dict[Path, Path]) -> str:
     return ("<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
             f"<title>SDD Bench — review hub</title><link rel=\"stylesheet\" href=\"{css}\"></head><body>"
             '<nav class="top"><a class="home" href="index.html">SDD Bench hub</a><a href="methodologies/index.html">Methods</a>'
+            f'<a href="{rel("methodologies/README.md")}">Templates</a>'
             f'<a href="{rel("docs/research/reports/SDD methodologies literature review.md")}">Literature review</a>'
             f'<a href="{rel("docs/research/reports/Evaluating SDD methodologies.md")}">Evaluation</a>'
             f'<a href="{rel("docs/harness/harness-options.md")}">Harness</a><a href="{rel("specs/roadmap.md")}">Roadmap</a></nav>'

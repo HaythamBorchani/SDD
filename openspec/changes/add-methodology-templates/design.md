@@ -93,6 +93,19 @@ A step may carry `agents: [claude]` to run for one agent only (for example the D
 - OpenCode paths for skills and commands may differ by OpenCode version. Mitigation: the table above sits in
   one place in the script.
 
+## Verification (2026-12-11, dev machine)
+
+| Method | claude | opencode | Note |
+|--------|--------|----------|------|
+| kiro, anthropic, no-spec | installed | installed | authored files |
+| pocock, superpowers, prp | installed | installed | fetched at pinned ref from GitHub |
+| dlai-template | installed | installed | fetched from the local tag (first try exposed the unresolved `{this_repo}`, fixed with a test) |
+| openspec | installed | installed | `openspec init` 2.3.0 |
+| bmad | refused: uv missing | refused | `npx skills add …#v7.2.1` run by hand: installs the skills |
+| spec-kit | refused: uvx missing | refused | dry run only |
+
+Re-running an install without `--force` is refused (exit 1); with `--force` it succeeds.
+
 ## Open questions
 
 None blocking. They are recorded as assumptions in the proposal.

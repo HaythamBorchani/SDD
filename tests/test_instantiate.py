@@ -173,3 +173,11 @@ def test_this_repo_placeholder_points_at_the_clone_holding_the_script(inst):
     from conftest import REPO
 
     assert inst.resolve("{this_repo}", "claude") == REPO.as_posix()
+
+
+def test_git_step_repo_placeholders_are_resolved(inst, tmp_path, capsys):
+    from conftest import REPO
+
+    assert inst.main(["dlai-template", str(tmp_path / "t"), "--dry-run"]) == 0
+    out = capsys.readouterr().out
+    assert REPO.as_posix() in out and "{this_repo}" not in out

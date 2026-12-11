@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PRP (Product Requirement Prompts): prompt sheet</title><link rel="stylesheet" href="../methodologies/assets/doc.css"></head><body><nav class="top"><a class="home" href="../index.html">SDD Bench hub</a></nav><div class="layout single"><main class="prose"><p class="muted">Source: <a href="../../methodologies/prp/PROMPTS.md">methodologies/prp/PROMPTS.md</a> · <a href="https://github.com/HaythamBorchani/SDD/blob/main/methodologies/prp/PROMPTS.md">on GitHub</a></p><h1 id="prp-product-requirement-prompts-prompt-sheet">PRP (Product Requirement Prompts): prompt sheet</h1>
+<p>Rules + examples + feature request → a research-heavy PRP → execute until validation passes. Dossier: <a href="../methodologies/html/prp.html">docs/methodologies/prp.md</a>.</p>
+<pre><code>python methodologies/instantiate.py prp &lt;your-repo&gt; [--agent opencode]</code></pre>
+<p>Fetches <code>generate-prp</code>, <code>execute-prp</code>, <code>prp_base.md</code>, <code>INITIAL.md</code> and <code>INITIAL_EXAMPLE.md</code> from coleam00/context-engineering-intro at <code>a2d84b0</code> (MIT). It adds a stack-neutral rules file and <code>examples/</code>.</p>
+<h2 id="1-global-rules">1. Global rules</h2>
+<p>Edit the rules file (<code>CLAUDE.md</code> or <code>AGENTS.md</code>). <strong>You check</strong> that every rule is true for this project.</p>
+<h2 id="2-feature-request">2. Feature request</h2>
+<p>Fill in <code>INITIAL.md</code> (see <code>INITIAL_EXAMPLE.md</code>): FEATURE, EXAMPLES, DOCUMENTATION, OTHER CONSIDERATIONS. Put example code in <code>examples/</code>.</p>
+<h2 id="3-generate-prp">3. Generate PRP</h2>
+<blockquote>/generate-prp INITIAL.md</blockquote>
+<p><strong>Produces</strong> <code>PRPs/&lt;feature&gt;.md</code> with a 1–10 confidence score. <strong>You check</strong>: read it. If the score is low, add the missing context to <code>INITIAL.md</code> and regenerate.</p>
+<h2 id="4-execute-prp">4. Execute PRP</h2>
+<blockquote>/execute-prp PRPs/due-dates.md</blockquote>
+<p><strong>Produces</strong> code, iterating until the PRP's validation commands pass. <strong>You check</strong> the final diff.</p></main></div></body></html>

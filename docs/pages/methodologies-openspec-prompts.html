@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>OpenSpec: prompt sheet</title><link rel="stylesheet" href="../methodologies/assets/doc.css"></head><body><nav class="top"><a class="home" href="../index.html">SDD Bench hub</a></nav><div class="layout single"><main class="prose"><p class="muted">Source: <a href="../../methodologies/openspec/PROMPTS.md">methodologies/openspec/PROMPTS.md</a> · <a href="https://github.com/HaythamBorchani/SDD/blob/main/methodologies/openspec/PROMPTS.md">on GitHub</a></p><h1 id="openspec-prompt-sheet">OpenSpec: prompt sheet</h1>
+<p>Each change is a folder (proposal, delta specs, design, tasks). Archiving merges its deltas into living specs. Dossier: <a href="../methodologies/html/openspec.html">docs/methodologies/openspec.md</a>.</p>
+<pre><code>npm install -g @fission-ai/openspec@2.3.0
+python methodologies/instantiate.py openspec &lt;your-repo&gt; [--agent opencode]</code></pre>
+<p>Runs <code>openspec init --scope project --profile core</code> with telemetry off. Then put your project facts under <code>context:</code> in <code>openspec/config.yaml</code>. On an existing codebase, leave <code>openspec/specs/</code> empty; it grows with each change.</p>
+<h2 id="1-explore-optional">1. Explore (optional)</h2>
+<blockquote>/openspec-explore Should due dates be dates or datetimes?</blockquote>
+<h2 id="2-propose">2. Propose</h2>
+<blockquote>/openspec-propose Tasks get an optional due date; <code>todo list --overdue</code> shows late tasks.</blockquote>
+<p><strong>Produces</strong> <code>openspec/changes/&lt;id&gt;/</code> (proposal, specs, design, tasks).</p>
+<h2 id="3-validate">3. Validate</h2>
+<pre><code>openspec validate &lt;id&gt; --strict</code></pre>
+<p><strong>You check</strong>: read the proposal, delta specs and tasks.</p>
+<h2 id="4-apply">4. Apply</h2>
+<blockquote>/openspec-apply-change &lt;id&gt;</blockquote>
+<p><strong>Produces</strong> code and ticked tasks. <strong>You check</strong> the tests and the diff.</p>
+<h2 id="5-archive">5. Archive</h2>
+<blockquote>/openspec-archive-change &lt;id&gt;</blockquote>
+<p>(or <code>openspec archive &lt;id&gt; --yes</code>). Deltas merge into <code>openspec/specs/</code>.</p>
+<p><strong>Autonomous variant</strong> (how SDD Bench itself is developed): tell the agent to propose, validate, apply and archive without stopping, recording every assumption in the proposal, and to open a PR for you to review.</p></main></div></body></html>

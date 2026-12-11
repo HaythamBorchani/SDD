@@ -100,6 +100,16 @@ Illustrative, in the method's format, for the shared example feature (*tasks get
   - _Requirements: 1.2_
 ```
 
+## Use it in your repo
+
+Install the pinned template, then follow its prompt sheet:
+
+```bash
+python methodologies/instantiate.py kiro <your-repo> [--agent opencode]
+```
+
+Prompt sheet: [methodologies/kiro/PROMPTS.md](../../methodologies/kiro/PROMPTS.md) · definition: [meta.yaml](../../methodologies/kiro/meta.yaml) · [all templates](../../methodologies/README.md)
+
 ## Applying it yourself
 
 1. Write the three steering files once: what the product is, the stack, the folder structure.

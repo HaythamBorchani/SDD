@@ -100,6 +100,16 @@ filters those due before today, and prints them. Tests at the CLI seam.
 - [ ] A task without a due date is not listed
 ```
 
+## Use it in your repo
+
+Install the pinned template, then follow its prompt sheet:
+
+```bash
+python methodologies/instantiate.py pocock <your-repo> [--agent opencode]
+```
+
+Prompt sheet: [methodologies/pocock/PROMPTS.md](../../methodologies/pocock/PROMPTS.md) · definition: [meta.yaml](../../methodologies/pocock/meta.yaml) · [all templates](../../methodologies/README.md)
+
 ## Applying it yourself
 
 1. Install the skills and run setup once; choose a tracker (local markdown is simplest).

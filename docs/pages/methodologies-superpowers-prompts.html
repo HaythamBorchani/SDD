@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Superpowers: prompt sheet</title><link rel="stylesheet" href="../methodologies/assets/doc.css"></head><body><nav class="top"><a class="home" href="../index.html">SDD Bench hub</a></nav><div class="layout single"><main class="prose"><p class="muted">Source: <a href="../../methodologies/superpowers/PROMPTS.md">methodologies/superpowers/PROMPTS.md</a> · <a href="https://github.com/HaythamBorchani/SDD/blob/main/methodologies/superpowers/PROMPTS.md">on GitHub</a></p><h1 id="superpowers-prompt-sheet">Superpowers: prompt sheet</h1>
+<p>Skills trigger on their own: you describe the work and answer at the gates. Dossier: <a href="../methodologies/html/superpowers.html">docs/methodologies/superpowers.md</a>.</p>
+<pre><code>python methodologies/instantiate.py superpowers &lt;your-repo&gt; [--agent opencode]</code></pre>
+<p>Fetches all skills from obra/superpowers at <code>v7.0.2</code> (MIT) and a rules file that loads <code>using-superpowers</code>. Upstream's preferred route in Claude Code is the plugin: <code>/plugin marketplace add obra/superpowers-marketplace</code> then <code>/plugin install superpowers@superpowers-marketplace</code>.</p>
+<h2 id="1-brainstorm">1. Brainstorm</h2>
+<blockquote>I want tasks to have an optional due date and <code>todo list --overdue</code> to show late tasks.</blockquote>
+<p><strong>Produces</strong> questions, then a design document. <strong>You check</strong>: answer, then sign off the design.</p>
+<h2 id="2-worktree">2. Worktree</h2>
+<p>Automatic (<code>using-git-worktrees</code>). <strong>You check</strong> that the test baseline passes.</p>
+<h2 id="3-write-plan">3. Write plan</h2>
+<p>Automatic (<code>writing-plans</code>): <code>docs/superpowers/plans/YYYY-MM-DD-&lt;feature&gt;.md</code>. <strong>You check</strong>: read it.</p>
+<h2 id="4-execute-tasks">4. Execute tasks</h2>
+<blockquote>Go. Use subagent-driven development.</blockquote>
+<p><strong>Produces</strong> one commit per task, red → green.</p>
+<h2 id="5-review-between-tasks">5. Review between tasks</h2>
+<p>Automatic (<code>requesting-code-review</code>). <strong>You check</strong> critical findings are fixed before it continues.</p>
+<h2 id="6-finish">6. Finish</h2>
+<p>Automatic (<code>finishing-a-development-branch</code>). <strong>You check</strong>: choose merge, PR, keep or discard.</p></main></div></body></html>
