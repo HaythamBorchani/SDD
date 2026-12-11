@@ -69,7 +69,10 @@ def link(url: str, src: Path, mapping: dict[Path, Path], out: Path) -> str:
     if not dest.exists() and target.is_relative_to(REPO):
         # Files removed since the DLAI template era still live at its tag.
         return html.escape(TAG_URL + str(target.relative_to(REPO)).replace("\\", "/") + (f"#{frag}" if frag else ""))
-    rel =os.path.relpath(dest, out.parent).replace("\\", "/").replace(" ", "%20")
+    if not dest.resolve().is_relative_to(DOCS) and target.is_relative_to(REPO):
+        # The published site is docs/ only; other repo files open on GitHub.
+        return html.escape(GITHUB + str(target.relative_to(REPO)).replace("\\", "/").replace(" ", "%20") + (f"#{frag}" if frag else ""))
+    rel = os.path.relpath(dest, out.parent).replace("\\", "/").replace(" ", "%20")
     return html.escape(rel + (f"#{frag}" if frag else ""))
 
 
@@ -236,6 +239,7 @@ def hub(mapping: dict[Path, Path]) -> str:
 <section><h2>Research notes</h2><p class="muted">The raw notes behind the two reports, one per researcher, every claim with a URL.</p><ul class="cols">{note_items}</ul></section>
 
 <section><h2>Source</h2><ul>
+<li>This site: <a href="https://haythamborchani.github.io/SDD/">haythamborchani.github.io/SDD</a> (GitHub Pages, from <code>docs/</code> on <code>main</code>)</li>
 <li><a href="https://github.com/HaythamBorchani/SDD">GitHub repository</a> · <a href="https://github.com/HaythamBorchani/SDD/pulls">pull requests</a></li>
 <li>DeepLearning.AI course template preserved at tag <a href="https://github.com/HaythamBorchani/SDD/tree/dlai-template-v1"><code>dlai-template-v1</code></a></li>
 <li>Rebuild this hub: <code>python docs/build_docs.py</code></li></ul></section>
@@ -263,7 +267,7 @@ def main() -> None:
         text = src.read_text(encoding="utf-8")
         m = re.search(r"^#\s+(.*)", text, re.M)
         title = m.group(1) if m else s
-        source_link = f'<p class="muted">Source: <a href="{os.path.relpath(src, out.parent).replace(chr(92), "/").replace(" ", "%20")}">{html.escape(s)}</a> · <a href="{GITHUB}{s.replace(" ", "%20")}">on GitHub</a></p>'
+        source_link = f'<p class="muted">Source: <a href="{GITHUB}{s.replace(" ", "%20")}">{html.escape(s)}</a> (on GitHub)</p>'
         out.write_text(shell(title, source_link + md_to_html(text, src, mapping, out), out), encoding="utf-8")
     (DOCS / "index.html").write_text(hub(mapping), encoding="utf-8")
     print(f"Hub built: {len(SOURCES)} pages + docs/index.html")

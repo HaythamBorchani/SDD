@@ -60,3 +60,13 @@ Git-step placeholders must be resolved in every field, which a real install caug
 **Verified on the dev machine:** kiro, anthropic, no-spec, pocock, superpowers, prp, dlai-template and openspec,
 installed for both agents. Not verified here: spec-kit (needs uv) and bmad (needs uv), whose prerequisite check
 correctly refuses. BMAD's `npx skills add …#v7.2.1` step was run by hand and installs the skills.
+
+## 2026-12-11 (GitHub Pages)
+
+- The repository is public, and the review hub is published with GitHub Pages from `docs/` on `main`
+  at https://haythamborchani.github.io/SDD/.
+- Links from the hub to files outside `docs/` (constitution, AGENTS.md, CHANGELOG, prompt sheets' sources)
+  now open on GitHub, so no published link breaks; `docs/.nojekyll` serves the files as they are.
+
+**Deviations from spec:** none.
+**Lessons → constitution:** none.
