@@ -219,7 +219,7 @@ def hub(mapping: dict[Path, Path]) -> str:
 <div class="callout"><strong>Current roadmap row:</strong> {' · '.join(inline(c[0] + ' ' + c[1], REPO / 'specs/roadmap.md', mapping, out) for c in cur) or 'none'}</div>
 <h3>Waiting on the owner</h3><ul>
 <li><strong>Install Docker Desktop</strong> (Linux containers): the benchmark harness runs every trial in a container, and Docker is not installed on this machine (roadmap 2.0).</li>
-<li><strong>Anthropic API key and budget</strong> for paid benchmark runs, needed from roadmap 2.7 (the pilot). Phase 2 is estimated at about $730 on Opus 5.5 or $370 on Sonnet 5.5; <strong>choose the agent model</strong> (protocol §10).</li>
+<li><strong>Run <code>claude setup-token</code></strong> once and keep the token in a local environment variable: benchmark runs use your Claude Code plan, and you launch each batch (roadmap 2.0, <a href="{rel('docs/decisions/2026-12-11-agent-billing.md')}">decision</a>).</li>
 <li>Review and merge open pull requests.</li></ul></section>
 
 <section><h2>Decisions</h2><ul>{dec_items}</ul></section>
