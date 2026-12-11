@@ -106,6 +106,16 @@ refined: true
 | V3 | `--due 2026-02-30` | error, non-zero exit | unit test |
 ```
 
+## Use it in your repo
+
+Install the pinned template, then follow its prompt sheet:
+
+```bash
+python methodologies/instantiate.py bmad <your-repo> [--agent opencode]
+```
+
+Prompt sheet: [methodologies/bmad/PROMPTS.md](../../methodologies/bmad/PROMPTS.md) · definition: [meta.yaml](../../methodologies/bmad/meta.yaml) · [all templates](../../methodologies/README.md)
+
 ## Applying it yourself
 
 1. Install the v7 skills and run `/bmad setup`; on existing code create a short verified AGENTS.md.

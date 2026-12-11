@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GitHub Spec Kit: prompt sheet</title><link rel="stylesheet" href="../methodologies/assets/doc.css"></head><body><nav class="top"><a class="home" href="../index.html">SDD Bench hub</a></nav><div class="layout single"><main class="prose"><p class="muted">Source: <a href="../../methodologies/spec-kit/PROMPTS.md">methodologies/spec-kit/PROMPTS.md</a> · <a href="https://github.com/HaythamBorchani/SDD/blob/main/methodologies/spec-kit/PROMPTS.md">on GitHub</a></p><h1 id="github-spec-kit-prompt-sheet">GitHub Spec Kit: prompt sheet</h1>
+<p>Constitution once, then for each feature: specify → clarify → plan → (checklist) → tasks → analyze → implement → converge. Dossier: <a href="../methodologies/html/spec-kit.html">docs/methodologies/spec-kit.md</a>.</p>
+<pre><code>python methodologies/instantiate.py spec-kit &lt;your-repo&gt; [--agent opencode]</code></pre>
+<p>Runs <code>specify init</code> from <code>github/spec-kit@v1.5.0</code> through <code>uvx</code> (needs <a href="https://docs.astral.sh/uv/">uv</a>). It creates <code>.specify/</code> and the <code>speckit-*</code> skills.</p>
+<h2 id="1-constitution-once">1. Constitution (once)</h2>
+<blockquote>/speckit-constitution Tests first for every change; simplest design that passes; no new dependency without a<br>reason; every command has a --help example; errors exit non-zero with a clear message.</blockquote>
+<p><strong>Produces</strong> <code>.specify/memory/constitution.md</code>. <strong>You check</strong>: 5–9 declarative, testable principles.</p>
+<h2 id="2-specify">2. Specify</h2>
+<blockquote>/speckit-specify Users can give a task an optional due date and list overdue tasks, so they see what is late.</blockquote>
+<p>What and why only, no stack. <strong>Produces</strong> <code>specs/NNN-name/spec.md</code>. <strong>You check</strong>: answer the Q1–Q3 tables.</p>
+<h2 id="3-clarify">3. Clarify</h2>
+<blockquote>/speckit-clarify</blockquote>
+<p><strong>You check</strong>: answer one question at a time.</p>
+<h2 id="4-plan">4. Plan</h2>
+<blockquote>/speckit-plan Python 3.12 CLI with Typer, SQLite storage, pytest.</blockquote>
+<p><strong>Produces</strong> plan.md, research.md, data-model.md, contracts/, quickstart.md. <strong>You check</strong> the Constitution Check.</p>
+<h2 id="5-checklist-optional">5. Checklist (optional)</h2>
+<blockquote>/speckit-checklist ux</blockquote>
+<h2 id="6-tasks">6. Tasks</h2>
+<blockquote>/speckit-tasks</blockquote>
+<h2 id="7-analyze">7. Analyze</h2>
+<blockquote>/speckit-analyze</blockquote>
+<p>Report only. <strong>You check</strong> and fix what it finds before implementing.</p>
+<h2 id="8-implement">8. Implement</h2>
+<blockquote>/speckit-implement</blockquote>
+<h2 id="9-converge">9. Converge</h2>
+<blockquote>/speckit-converge</blockquote>
+<p>Repeat Implement + Converge until it reports <strong>Converged</strong>, then review the diff.</p></main></div></body></html>

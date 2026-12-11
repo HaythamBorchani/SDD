@@ -5,6 +5,7 @@ plus a harness that benchmarks them quantitatively with a fixed agent, and track
 
 **Start here: open [`docs/index.html`](docs/index.html)** in a browser. It is the review hub and links to everything:
 - the methodology dossiers, as pages and slides;
+- the ready-to-use templates and prompt sheets;
 - the literature review and the evaluation research;
 - the harness choice and the decisions;
 - the roadmap and the constitution.
@@ -15,6 +16,8 @@ plus a harness that benchmarks them quantitatively with a fixed agent, and track
 |------|------------|
 | `docs/index.html` | Review hub (generated; rebuild with `python docs/build_docs.py`) |
 | `docs/methodologies/` | One dossier per benchmarked method: Markdown, HTML and slides, generated from `source/*.py` |
+| `methodologies/` | Ready-to-use templates: `python methodologies/instantiate.py <method> <your-repo>`, then follow `<method>/PROMPTS.md` |
+| `tests/` | pytest suite (`python -m pytest tests`) |
 | `docs/research/` | Literature review and evaluation reports, with the research notes behind them |
 | `docs/harness/`, `docs/decisions/` | Harness options and dated decision records |
 | `specs/` | Constitution: `mission.md`, `tech-stack.md`, `roadmap.md` |

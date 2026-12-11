@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>No-spec control: prompt sheet</title><link rel="stylesheet" href="../methodologies/assets/doc.css"></head><body><nav class="top"><a class="home" href="../index.html">SDD Bench hub</a></nav><div class="layout single"><main class="prose"><p class="muted">Source: <a href="../../methodologies/no-spec/PROMPTS.md">methodologies/no-spec/PROMPTS.md</a> · <a href="https://github.com/HaythamBorchani/SDD/blob/main/methodologies/no-spec/PROMPTS.md">on GitHub</a></p><h1 id="no-spec-control-prompt-sheet">No-spec control: prompt sheet</h1>
+<p>The baseline: describe the task and let the agent build. Use it to see what a methodology adds. Dossier: <a href="../methodologies/html/no-spec.html">docs/methodologies/no-spec.md</a>.</p>
+<pre><code>python methodologies/instantiate.py no-spec &lt;your-repo&gt; [--agent opencode]</code></pre>
+<p>Installs only a rules file with project facts.</p>
+<h2 id="1-prompt">1. Prompt</h2>
+<blockquote>Add due dates to tasks. <code>todo add &lt;title&gt; --due YYYY-MM-DD</code> stores an optional due date and<br><code>todo list --overdue</code> shows tasks that are overdue. You may ask me questions before you start.</blockquote>
+<h2 id="2-build">2. Build</h2>
+<p>Same session. <strong>You check</strong> the result and answer any questions it asks.</p></main></div></body></html>

@@ -1,0 +1,28 @@
+id: spec-kit
+name: GitHub Spec Kit (constitution, specify, clarify, plan, tasks, implement, converge)
+dossier: docs/methodologies/spec-kit.md
+upstream:
+  source: https://github.com/github/spec-kit
+  version: v1.5.0 (2026-12-09)
+  licence: MIT
+  checked: 2026-12-11
+prerequisites:
+  - {tool: uvx, install: "install uv: https://docs.astral.sh/uv/getting-started/installation/"}
+  - {tool: git, install: "https://git-scm.com/downloads"}
+install:
+  - run:
+      argv: [uvx, --from, "git+https://github.com/github/spec-kit.git@v1.5.0", specify, init, --here, --force,
+             --non-interactive, --integration, "{agent}", --script, py]
+phases:
+  - {name: Constitution, prompt: "/speckit-constitution <5-9 testable principles>", gate: "Principles are declarative and testable."}
+  - {name: Specify, prompt: "/speckit-specify <what and why, no stack>", gate: "Answer its Q1-Q3 tables."}
+  - {name: Clarify, prompt: "/speckit-clarify", gate: "Answer one question at a time."}
+  - {name: Plan, prompt: "/speckit-plan <stack and architecture>", gate: "Constitution Check passes."}
+  - {name: Checklist, prompt: "/speckit-checklist <domain>", gate: "Optional: tick the items yourself."}
+  - {name: Tasks, prompt: "/speckit-tasks", gate: ""}
+  - {name: Analyze, prompt: "/speckit-analyze", gate: "Fix reported inconsistencies."}
+  - {name: Implement, prompt: "/speckit-implement", gate: ""}
+  - {name: Converge, prompt: "/speckit-converge", gate: "Repeat implement + converge until it reports Converged."}
+deviations:
+  - "--script py is used so the helper scripts run on Windows without PowerShell 7; use --script sh on macOS/Linux if preferred."
+next: "Run /speckit-constitution with your project's principles."

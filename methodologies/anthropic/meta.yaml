@@ -1,0 +1,28 @@
+id: anthropic
+name: Anthropic best-practices workflow (interview, spec, fresh-session build, subagent review)
+dossier: docs/methodologies/anthropic.md
+upstream:
+  source: https://code.claude.com/docs/en/best-practices
+  version: Claude Code best-practices page as of 2026-12-10
+  licence: n/a (authored prompts following public guidance)
+  checked: 2026-12-11
+prerequisites: []
+install:
+  - copy: {from: rules.md, to: "{rules_file}"}
+  - copy: {from: commands/, to: "{commands_dir}/"}
+phases:
+  - name: Interview
+    prompt: "/interview <what you want to build>"
+    gate: "Answer each question."
+  - name: Write SPEC.md
+    prompt: "(end of the interview session)"
+    gate: "Read SPEC.md and correct it."
+  - name: Build in a fresh session
+    prompt: "/build"
+    gate: ""
+  - name: Subagent review
+    prompt: "/review"
+    gate: "Fix what the review finds."
+deviations:
+  - "The page is a living document; this folder records the version it follows."
+next: "Fill in the project facts in the rules file, then run /interview <what you want to build>."

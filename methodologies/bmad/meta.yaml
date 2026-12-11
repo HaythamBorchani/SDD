@@ -1,0 +1,30 @@
+id: bmad
+name: BMAD Method v7 (analyst, product owner, build skills)
+dossier: docs/methodologies/bmad.md
+upstream:
+  source: https://github.com/bmad-code-org/BMAD-METHOD
+  version: v7.2.1 (2026-12-07)
+  licence: "NOASSERTION (no SPDX licence detected; files are fetched by its installer, never copied into SDD Bench)"
+  checked: 2026-12-11
+prerequisites:
+  - {tool: npx, install: "Node.js 22+: https://nodejs.org"}
+  - {tool: uv, install: "https://docs.astral.sh/uv/getting-started/installation/ (BMAD scripts need it)"}
+  - {tool: git, install: "https://git-scm.com/downloads"}
+install:
+  - run:
+      argv: [npx, -y, skills@1.10.1, add, "bmad-code-org/BMAD-METHOD/skills/core-tools#v7.2.1",
+             --skill, "*", --agent, "{skills_agent}", --yes, --copy]
+      env: {DISABLE_TELEMETRY: "1", DO_NOT_TRACK: "1"}
+  - run:
+      argv: [npx, -y, skills@1.10.1, add, "bmad-code-org/BMAD-METHOD/skills/method#v7.2.1",
+             --skill, "*", --agent, "{skills_agent}", --yes, --copy]
+      env: {DISABLE_TELEMETRY: "1", DO_NOT_TRACK: "1"}
+phases:
+  - {name: Setup, prompt: "/bmad setup", gate: "Commit _bmad/; on existing code keep a short verified AGENTS.md."}
+  - {name: Clarify, prompt: "Ask Mary (analyst) or John (PM) to clarify the idea", gate: "Optional."}
+  - {name: Plan the tree, prompt: "/bmad-agent-po <epic-sized work>", gate: "Approve the epic and story breakdown."}
+  - {name: Build, prompt: "/bmad-build <ticket or task>", gate: "Answer intent-gap questions; approve the plan on the full route."}
+  - {name: Review, prompt: "(code review skill, inside or after bmad-build)", gate: "Review each build."}
+  - {name: Mark done, prompt: "(you)", gate: "Mark the story done yourself."}
+  - {name: Retrospective, prompt: "Run a retrospective", gate: "Let the PO adjust the tree."}
+next: "Start a session and run /bmad setup."

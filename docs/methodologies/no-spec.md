@@ -61,6 +61,16 @@ due date and `todo list --overdue` shows tasks that are overdue.
 You may ask the product owner questions before you start.
 ```
 
+## Use it in your repo
+
+Install the pinned template, then follow its prompt sheet:
+
+```bash
+python methodologies/instantiate.py no-spec <your-repo> [--agent opencode]
+```
+
+Prompt sheet: [methodologies/no-spec/PROMPTS.md](../../methodologies/no-spec/PROMPTS.md) · definition: [meta.yaml](../../methodologies/no-spec/meta.yaml) · [all templates](../../methodologies/README.md)
+
 ## Applying it yourself
 
 1. Give the agent the task and let it work.

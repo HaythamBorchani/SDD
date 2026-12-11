@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BMAD Method v7: prompt sheet</title><link rel="stylesheet" href="../methodologies/assets/doc.css"></head><body><nav class="top"><a class="home" href="../index.html">SDD Bench hub</a></nav><div class="layout single"><main class="prose"><p class="muted">Source: <a href="../../methodologies/bmad/PROMPTS.md">methodologies/bmad/PROMPTS.md</a> · <a href="https://github.com/HaythamBorchani/SDD/blob/main/methodologies/bmad/PROMPTS.md">on GitHub</a></p><h1 id="bmad-method-v7-prompt-sheet">BMAD Method v7: prompt sheet</h1>
+<p>For one self-contained change use <code>/bmad-build</code>. For connected work, plan an epic with the product owner (Sofia) first. Dossier: <a href="../methodologies/html/bmad.html">docs/methodologies/bmad.md</a>.</p>
+<pre><code>python methodologies/instantiate.py bmad &lt;your-repo&gt; [--agent opencode]</code></pre>
+<p>Runs <code>npx skills add</code> for BMAD's <code>core-tools</code> and <code>method</code> skill sets at <code>v7.2.1</code> (needs Node 22+, uv, git). BMAD has no SPDX licence, so SDD Bench never copies its files: its installer fetches them.</p>
+<h2 id="1-setup-once">1. Setup (once)</h2>
+<blockquote>/bmad setup</blockquote>
+<p><strong>Produces</strong> <code>_bmad/</code>. <strong>You check</strong>: commit it. On existing code, keep a short verified <code>AGENTS.md</code>.</p>
+<h2 id="2-clarify-optional">2. Clarify (optional)</h2>
+<blockquote>Mary, help me clarify this idea: tasks get an optional due date and an overdue list.</blockquote>
+<h2 id="3-plan-the-tree-epic-sized-work">3. Plan the tree (epic-sized work)</h2>
+<blockquote>/bmad-agent-po Plan an epic for due dates and overdue listing, with refined stories.</blockquote>
+<p><strong>Produces</strong> epics and stories in <code>tickets.toml</code>. <strong>You check</strong>: approve the breakdown.</p>
+<h2 id="4-build">4. Build</h2>
+<blockquote>/bmad-build Add an optional --due date to <code>todo add</code>.</blockquote>
+<p>One fresh chat per skill; <code>/bmad-build-auto</code> runs unattended. <strong>You check</strong>: answer intent-gap questions and approve the plan on the full route.</p>
+<h2 id="5-review">5. Review</h2>
+<p>The review step runs inside <code>bmad-build</code>. <strong>You check</strong> each build's findings.</p>
+<h2 id="6-mark-done">6. Mark done</h2>
+<p>Mark the story done yourself.</p>
+<h2 id="7-retrospective">7. Retrospective</h2>
+<blockquote>Run a retrospective on this epic.</blockquote></main></div></body></html>

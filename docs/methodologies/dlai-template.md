@@ -102,6 +102,16 @@ Illustrative, in the method's format, for the shared example feature (*tasks get
 Coverage: R1 V01 · R2 V02 · R3 V03 · NF1 V04
 ```
 
+## Use it in your repo
+
+Install the pinned template, then follow its prompt sheet:
+
+```bash
+python methodologies/instantiate.py dlai-template <your-repo> [--agent opencode]
+```
+
+Prompt sheet: [methodologies/dlai-template/PROMPTS.md](../../methodologies/dlai-template/PROMPTS.md) · definition: [meta.yaml](../../methodologies/dlai-template/meta.yaml) · [all templates](../../methodologies/README.md)
+
 ## Applying it yourself
 
 1. Run the constitution skill; confirm its assumptions; keep each file to about two screens.

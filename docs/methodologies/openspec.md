@@ -103,6 +103,16 @@ The system SHALL list only tasks whose due date is before today when `--overdue`
 - **THEN** only the task due yesterday is shown
 ```
 
+## Use it in your repo
+
+Install the pinned template, then follow its prompt sheet:
+
+```bash
+python methodologies/instantiate.py openspec <your-repo> [--agent opencode]
+```
+
+Prompt sheet: [methodologies/openspec/PROMPTS.md](../../methodologies/openspec/PROMPTS.md) · definition: [meta.yaml](../../methodologies/openspec/meta.yaml) · [all templates](../../methodologies/README.md)
+
 ## Applying it yourself
 
 1. Install the CLI and run `openspec init` at project scope; put shared facts in `config.yaml` `context:`.

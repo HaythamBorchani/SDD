@@ -83,6 +83,16 @@ Illustrative, in the method's format, for the shared example feature (*tasks get
 - All requirements implemented, each edge case covered by a test, `pytest` passes.
 ```
 
+## Use it in your repo
+
+Install the pinned template, then follow its prompt sheet:
+
+```bash
+python methodologies/instantiate.py anthropic <your-repo> [--agent opencode]
+```
+
+Prompt sheet: [methodologies/anthropic/PROMPTS.md](../../methodologies/anthropic/PROMPTS.md) · definition: [meta.yaml](../../methodologies/anthropic/meta.yaml) · [all templates](../../methodologies/README.md)
+
 ## Applying it yourself
 
 1. Start a session and ask the agent to interview you until it could write the spec, then write SPEC.md.

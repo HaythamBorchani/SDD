@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DeepLearning.AI course template: prompt sheet</title><link rel="stylesheet" href="../methodologies/assets/doc.css"></head><body><nav class="top"><a class="home" href="../index.html">SDD Bench hub</a></nav><div class="layout single"><main class="prose"><p class="muted">Source: <a href="../../methodologies/dlai-template/PROMPTS.md">methodologies/dlai-template/PROMPTS.md</a> · <a href="https://github.com/HaythamBorchani/SDD/blob/main/methodologies/dlai-template/PROMPTS.md">on GitHub</a></p><h1 id="deeplearning-ai-course-template-prompt-sheet">DeepLearning.AI course template: prompt sheet</h1>
+<p>Constitution → feature spec → clarify → approve plan → tests first → implement → validate → changelog and PR. Dossier: <a href="../methodologies/html/dlai-template.html">docs/methodologies/dlai-template.md</a>. The full sheet, one prompt per course lesson, is installed as <code>prompts.md</code> in your repo.</p>
+<pre><code>python methodologies/instantiate.py dlai-template &lt;your-repo&gt; [--agent opencode]</code></pre>
+<p>Copies the template at tag <code>dlai-template-v1</code> of this repository: <code>AGENTS.md</code>, template <code>specs/</code>, four skills, <code>prompts.md</code>, <code>backlog/</code> and <code>CHANGELOG.md</code>. It adds <code>CLAUDE.md</code> imports for Claude Code, or <code>opencode.json</code> for OpenCode. Run it from a clone of SDD Bench that has the tag (<code>git fetch --tags</code>).</p>
+<h2 id="1-constitution">1. Constitution</h2>
+<blockquote>We are building &lt;one-sentence description&gt;. Use the constitution skill to create specs/mission.md,<br>specs/tech-stack.md and specs/roadmap.md. The roadmap must be split into very small phases of work.<br>Ask me your questions first and wait for my answers before writing any file.</blockquote>
+<h2 id="2-feature-spec">2. Feature spec</h2>
+<blockquote>Use the feature-spec skill on the next phase in specs/roadmap.md.</blockquote>
+<h2 id="3-clarify">3. Clarify</h2>
+<blockquote>Use the clarify-spec skill on specs/&lt;feature-folder&gt;.</blockquote>
+<p>Then: <em>"Record my answers in the Clarifications table. If all questions are answered, mark requirements.md as approved."</em></p>
+<h2 id="4-plan-review">4. Plan review</h2>
+<blockquote>Read AGENTS.md and review specs/&lt;feature-folder&gt;/plan.md. Add open questions. Don't write code yet.</blockquote>
+<h2 id="5-tests-first">5. Tests first</h2>
+<blockquote>The plan is approved. Follow the feature workflow in AGENTS.md: tests first, then implement task group by task group.</blockquote>
+<h2 id="6-implement">6. Implement</h2>
+<blockquote>Implement the remaining task groups.</blockquote>
+<h2 id="7-validate">7. Validate</h2>
+<blockquote>Run every check in validation.md and report using its report format, including the coverage table.</blockquote>
+<h2 id="8-changelog-and-pr">8. Changelog and PR</h2>
+<blockquote>Use the changelog skill, then open the PR. Don't merge it.</blockquote></main></div></body></html>

@@ -130,6 +130,11 @@ def render_markdown(m: dict) -> str:
     ex = m["example"]
     out += [f"### Example: {ex['title']}", "", "Illustrative, in the method's format, for the shared example feature "
             "(*tasks get a due date; `todo list --overdue` shows overdue tasks*).", "", f"```{ex['lang']}", ex["code"].strip("\n"), "```", ""]
+    out += ["## Use it in your repo", "", "Install the pinned template, then follow its prompt sheet:", "",
+            "```bash", f"python methodologies/instantiate.py {m['id']} <your-repo> [--agent opencode]", "```", "",
+            f"Prompt sheet: [methodologies/{m['id']}/PROMPTS.md](../../methodologies/{m['id']}/PROMPTS.md) · "
+            f"definition: [meta.yaml](../../methodologies/{m['id']}/meta.yaml) · "
+            "[all templates](../../methodologies/README.md)", ""]
     out += ["## Applying it yourself", ""] + [f"{i}. {s}" for i, s in enumerate(m["manual"], 1)] + [""]
     out += ["## Human gates and how the benchmark simulates them", "",
             md_table(["Gate", "Simulated-stakeholder policy"], [[g["gate"], g["sim"]] for g in m["gates"]]), ""]
@@ -187,6 +192,11 @@ def render_html(m: dict, methods: list[dict]) -> str:
          f"<h3>Example: {inline(ex['title'])}</h3><p class=\"muted\">Illustrative, in the method's format, for the shared example feature: "
          "<em>tasks get a due date; <code>todo list --overdue</code> shows overdue tasks</em>.</p>"
          f"<pre><code>{html.escape(ex['code'].strip(chr(10)))}</code></pre>"),
+        ("use", "Use it in your repo", "<p>Install the pinned template, then follow its prompt sheet:</p><pre><code>"
+         + html.escape(f"python methodologies/instantiate.py {m['id']} <your-repo> [--agent opencode]") + "</code></pre>"
+         + f'<p><a href="../../pages/methodologies-{m["id"]}-prompts.html">Prompt sheet</a> · '
+         + f'<a href="../../pages/methodologies-readme.html">all templates</a> · '
+         + f'<a href="https://github.com/HaythamBorchani/SDD/tree/main/methodologies/{m["id"]}">template folder on GitHub</a></p>'),
         ("manual", "Applying it yourself", ol(m["manual"])),
         ("gates", "Human gates and their simulation", table(["Gate", "Simulated-stakeholder policy"], [[g["gate"], g["sim"]] for g in m["gates"]])),
         ("headless", "Running it headless", "<h3>Install / pin</h3><pre><code>" + html.escape("\n".join(h["install"])) + "</code></pre>"

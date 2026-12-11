@@ -1,0 +1,21 @@
+id: openspec
+name: OpenSpec (propose, validate, apply, archive changes against living specs)
+dossier: docs/methodologies/openspec.md
+upstream:
+  source: https://github.com/Fission-AI/OpenSpec
+  version: v2.3.0 (2026-12-02)
+  licence: MIT
+  checked: 2026-12-11
+prerequisites:
+  - {tool: openspec, install: "npm install -g @fission-ai/openspec@2.3.0  (Node >= 22.20)"}
+install:
+  - run:
+      argv: [openspec, init, --scope, project, --tools, "{agent}", --profile, core, --no-animation]
+      env: {OPENSPEC_TELEMETRY: "0"}
+phases:
+  - {name: Explore, prompt: "/openspec-explore <idea>", gate: "Optional."}
+  - {name: Propose, prompt: "/openspec-propose <what you want>", gate: "Answer only material questions."}
+  - {name: Validate, prompt: "openspec validate <change-id> --strict", gate: "Review proposal, delta specs, design and tasks."}
+  - {name: Apply, prompt: "/openspec-apply-change <change-id>", gate: "Tests pass."}
+  - {name: Archive, prompt: "/openspec-archive-change <change-id>", gate: "Deltas merged into openspec/specs/."}
+next: "Put your project facts in openspec/config.yaml (context:), then run /openspec-propose <what you want>."

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Matt Pocock&#x27;s skills: prompt sheet</title><link rel="stylesheet" href="../methodologies/assets/doc.css"></head><body><nav class="top"><a class="home" href="../index.html">SDD Bench hub</a></nav><div class="layout single"><main class="prose"><p class="muted">Source: <a href="../../methodologies/pocock/PROMPTS.md">methodologies/pocock/PROMPTS.md</a> · <a href="https://github.com/HaythamBorchani/SDD/blob/main/methodologies/pocock/PROMPTS.md">on GitHub</a></p><h1 id="matt-pocock-s-skills-prompt-sheet">Matt Pocock's skills: prompt sheet</h1>
+<p>Grill → (prototype) → spec → tickets → implement each ticket with TDD → review → PR → retro. Dossier: <a href="../methodologies/html/pocock.html">docs/methodologies/pocock.md</a>.</p>
+<pre><code>python methodologies/instantiate.py pocock &lt;your-repo&gt; [--agent opencode]</code></pre>
+<p>Fetches 15 skills from mattpocock/skills at commit <code>de544d8</code> (MIT) into <code>.claude/skills/</code> (or <code>.opencode/skills/</code>). Upstream's own installer is <code>npx skills@latest add mattpocock/skills</code> (unpinned).</p>
+<h2 id="1-setup-once">1. Setup (once)</h2>
+<blockquote>/setup-matt-pocock-skills</blockquote>
+<p><strong>Produces</strong> <code>docs/agents/*</code> and an <code>## Agent skills</code> block in your rules file. <strong>You check</strong>: pick the tracker.</p>
+<h2 id="2-grill-with-docs">2. Grill with docs</h2>
+<blockquote>/grill-with-docs Tasks get an optional due date; <code>todo list --overdue</code> shows late tasks.</blockquote>
+<p><strong>Produces</strong> shared understanding, a glossary and ADRs. <strong>You check</strong>: answer each round ("yes" accepts its recommendation) until both sides confirm.</p>
+<h2 id="3-prototype-optional">3. Prototype (optional)</h2>
+<blockquote>/prototype</blockquote>
+<h2 id="4-spec-work-that-spans-sessions">4. Spec (work that spans sessions)</h2>
+<blockquote>/to-spec</blockquote>
+<p><strong>Produces</strong> a spec (issue or file). <strong>You check</strong> the proposed test seams.</p>
+<h2 id="5-tickets">5. Tickets</h2>
+<blockquote>/to-tickets</blockquote>
+<p><strong>Produces</strong> <code>.scratch/&lt;feature&gt;/issues/NN-slug.md</code>. <strong>You check</strong> and iterate until the breakdown is right.</p>
+<h2 id="6-implement-fresh-session-per-ticket">6. Implement (fresh session per ticket)</h2>
+<blockquote>/implement .scratch/due-dates/issues/01-store-due-date.md</blockquote>
+<p><strong>Produces</strong> code, tests and commits via <code>/tdd</code>.</p>
+<h2 id="7-code-review">7. Code review</h2>
+<blockquote>/code-review</blockquote>
+<h2 id="8-pr-and-retro">8. PR and retro</h2>
+<blockquote>/pr</blockquote>
+<blockquote>/retro</blockquote></main></div></body></html>
