@@ -70,3 +70,17 @@ correctly refuses. BMAD's `npx skills add …#v7.2.1` step was run by hand and i
 
 **Deviations from spec:** none.
 **Lessons → constitution:** none.
+
+## 2026-12-11 (protocol)
+
+- Wrote the evaluation protocol (`docs/protocol.md`): fixed conditions for every arm, task rules and strata,
+  the fact-brief stakeholder, primary and secondary metrics, the analysis model, the four stages with exit
+  criteria, and a budget (Phase 2 about $730 on Opus 5.5, about $370 on Sonnet 5.5).
+- Settled the ten open decisions from the evaluation report.
+- Scored tasks will live in a separate private repository, because this repository is now public.
+- WebSearch and WebFetch are denied to every arm, to prevent contamination.
+
+**Deviations from spec:** the simulator defaults to a different Claude model rather than a different model
+family (one API key); a second-family sensitivity run covers it when a second key is available.
+**Lessons → constitution:** none yet. The analysis libraries are added to `tech-stack.md` with roadmap 2.6.
+**Next:** roadmap 1.6, pick the first two methods and replan Phase 2 with the protocol's numbers.
