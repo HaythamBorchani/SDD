@@ -20,7 +20,14 @@
    - Batch the few calls that can wait.
 
    Together this saves roughly 20–35% of episodes.
-5. **Apply for free credits** if you are attached to a research institution. Anthropic's AI for Science programme
+5. **A hosted open-weight model is the cheapest serious alternative to Claude** (added after the owner asked
+   why open models were dismissed; see [Open-weight models](#open-weight-models)).
+   - DeepSeek V4 Pro on DeepSeek's own API costs about $0.55–1.10 per episode, so Phase 2 would cost about
+     $80–160. On Vals.ai's SWE-bench Verified run (1 September 2026), it scores 96.4% against Claude Opus 5's 97.0%.
+   - DeepSeek offers an Anthropic-compatible endpoint, so Claude Code itself can run on it with no new adapter.
+   - The cost in validity is the same as for Haiku: results describe that model.
+   - Use it for screening and as a second-model robustness check (roadmap 4.2), not instead of your plan's model.
+6. **Apply for free credits** if you are attached to a research institution. Anthropic's AI for Science programme
    lists up to $20,000 in API credits and includes computer science.
 
 ## What one run costs
@@ -57,8 +64,90 @@ sessions often do, and Stage 0 will show how often.
 | 10 | **Batch API (50% off)** for calls that can wait: spec-clarity judges, report-time scoring | 50% of those calls, a small share of the total | None | **Do** when judges exist (Phase 3) |
 | 11 | **Free research credits.** AI for Science lists up to $20,000 for researchers at research institutions, computer science included; the help article and the official rules differ on amount and eligibility. Anthropic's External Researcher Access programme ($1,000) targets AI safety topics, which this project is not | Up to the full API cost | None | **Apply if eligible** |
 | 12 | **Reuse an SDD arm's spec across its repeats** (write the spec once, implement 3 times) | About 30% of each methodology episode | Hides spec-phase variance, a core part of what is compared | **Reject** for scoring |
-| 13 | **Open-weight or free-tier models** (local, or through OpenCode or a gateway) | All token cost | Not Claude. Free tiers are rate-limited and not reproducible | **Reject** for scoring; acceptable only for debugging the harness |
+| 13a | **Hosted open-weight model, paid API**: DeepSeek V4 Pro via DeepSeek's Anthropic-compatible endpoint (Claude Code unchanged), or GLM 5.3 / DeepSeek via OpenCode | 80–90% versus Opus 5.5 (Phase 2 ≈ $80–160) | Results describe that model. Prompts and code go to a provider in China (no task secrets are sent, since hidden tests stay on the host). Model aliases change, so the dated version must be pinned | **Do for screening** and as the second-model check; confirm conclusions on your plan's model |
+| 13b | **Free tiers** (OpenCode's free models, OpenRouter `:free`) | All token cost | Rate-limited, offered "for a limited time", models can change without notice, and inputs may be used for training | **Reject** for scoring; acceptable for debugging the harness |
+| 13c | **Local models** on this laptop (i7-1255U, 16 GB RAM, integrated GPU) | All token cost | Only small models fit, and they call tools unreliably; a 60-minute episode would run for many hours. Renting a GPU costs more than the DeepSeek API | **Reject** on this hardware |
 | 14 | **Smaller tasks** (issue-sized instead of feature-sized) | 50%+ per episode | The research shows issue-sized tasks don't separate methodologies | **Reject** |
+
+## Open-weight models
+
+The first version of this study rejected all open models in one line. That conflated free tiers with paid
+hosted APIs and assumed only Claude counts. The project's goal (README) is about coding assistants in general,
+and the mission only requires that the model stay **fixed within a sweep**, not that it be Claude.
+
+### How good they are
+
+The leaderboard numbers come from the Vals.ai SWE-bench Verified run, updated 1 September 2026, with every model
+run in the same mini-SWE-agent harness. The page is now marked "archived" because scores have saturated.
+
+| Model | Open weights | Score | Vals cost per task |
+|-------|--------------|-------|--------------------|
+| Claude Opus 5 (reference) | no | 97.0% | $1.29 |
+| DeepSeek V4 Pro 0813 | yes | 96.4% | $0.10 |
+| GLM 5.3 | yes | 95.4% | $0.34 |
+| Kimi K3 | yes (modified MIT) | 93.4% | $0.76 |
+| GLM 5.3 Flash | yes | 92.0% | $0.02 |
+| DeepSeek V4 Flash 0731 | yes | 88.8% | $0.01 |
+| Claude Sonnet 5 (reference) | no | 79.6% | $1.49 |
+| MiniMax M3 | yes | 75.0% | $0.42 |
+| GPT OSS 120B | yes | 33.6% | $0.17 |
+
+A saturated issue-fixing benchmark says little about feature-sized, multi-phase SDD work. These scores show the
+top open models are serious candidates; they don't show the models are equal to Claude on our tasks.
+
+### What Phase 2 would cost
+
+The episode estimate is the same as above: 2.7 M cache-read, 0.3 M uncached input and 0.15 M output tokens, and
+Phase 2 = 44 baseline + 48 methodology episodes (×1.4), plus a 30% margin. The token counts were estimated for
+Claude, so Stage 0 must re-measure them for any other model.
+
+| Model and route | Price (in / out / cache read, $/M) | Per baseline episode | Phase 2 |
+|-----------------|------------------------------------|---------------------|---------|
+| DeepSeek V4.1 Flash, DeepSeek API (off-peak / peak) | 0.15 / 0.60 / 0.003, doubled at peak | ≈ $0.14–0.29 | ≈ $20–40 |
+| MiniMax M3, OpenCode Console | 0.30 / 1.20 / 0.06 | ≈ $0.43 | ≈ $60 |
+| **DeepSeek V4 Pro, DeepSeek API** (off-peak / peak) | 0.66 / 1.98 / 0.022, doubled at peak | **≈ $0.55–1.10** | **≈ $80–160** |
+| GLM 5.3, OpenCode Console (60% promotion / list price) | 0.56 / 1.76 / 0.104 (list 1.40 / 4.40 / 0.26) | ≈ $0.71–1.78 | ≈ $100–260 |
+| DeepSeek V4 Pro, OpenCode Console | 1.74 / 3.48 / 0.145 | ≈ $1.44 | ≈ $210 |
+| Kimi K3, OpenCode Console | 3.00 / 15.00 / 0.30, cache write 3.00 | ≈ $3.96 | ≈ $570 |
+| *Sonnet 5.5, Anthropic API (for comparison)* | 2 / 10 / 0.10 | ≈ $2.5 | ≈ $370 |
+| *Opus 5.5, Anthropic API (for comparison)* | 4 / 20 / 0.20 | ≈ $5.0 | ≈ $730 |
+
+DeepSeek's off-peak price applies outside 01:00–04:00 and 06:00–10:00 UTC on weekdays, which covers European
+evenings and nights. DeepSeek bills no cache writes, and its caching is automatic.
+
+### How to run them
+
+1. **Claude Code on DeepSeek, preferred.** Set `ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic` and a
+   DeepSeek key.
+   - The agent, the methodology templates and the driver are unchanged. Only the model differs, which is the
+     cleanest comparison.
+   - Claude model names are mapped by prefix: `claude-opus*` goes to `deepseek-v4-pro`, and `claude-sonnet*`
+     and `claude-haiku*` go to `deepseek-flash`.
+   - Some features are ignored: `cache_control`, images on V4 Pro, `type: "custom"` tools (which return an
+     error) and some MCP block types. A smoke test must confirm that every methodology's phases run.
+   - Z.ai offers the same route for GLM (`https://api.z.ai/api/anthropic`), tested by Z.ai with Claude Code 2.0.14.
+2. **OpenCode, the second agent.** All 10 templates already install with `--agent opencode`.
+   - OpenCode supports OpenRouter, Ollama, LM Studio, vLLM and any OpenAI-compatible endpoint, plus its own
+     pay-as-you-go catalogue, the OpenCode Console, which charges 4.6% + $0.31 per credit purchase.
+   - `opencode run` gives a headless mode. Its JSON output is not documented on the pages read, so it needs a spike.
+   - This changes both the agent and the model, so it belongs to roadmap 4.2, not to a cheap Phase 2.
+
+### Validity and policy notes
+
+- **One model per sweep.** A DeepSeek sweep is its own sweep. Comparing methodologies within it is fair;
+  comparing it with a Claude sweep compares models, which the mission puts out of scope.
+- **Planning helps weaker models more** (Fan et al.). Effects found on a cheaper model may be larger than on the
+  model you use. That makes a second model useful as a robustness check rather than a substitute.
+- **Data.** DeepSeek's privacy policy (updated 10 February 2026) says data is processed and stored in the
+  People's Republic of China and may be used for training, with an opt-out. Its separate API terms were not
+  read. The benchmark sends only the visible brief, the agent's code and the stakeholder exchanges. Hidden tests
+  and hidden briefs stay on the host, but the stakeholder's answers come from the hidden brief, so its facts
+  would reach the provider bit by bit. Keep tasks free of anything private.
+- **Network rule.** The protocol allows network access only to the Anthropic API. A DeepSeek sweep must allow
+  `api.deepseek.com` instead and record that in the run metadata.
+- **Pinning.** DeepSeek has already retired model names (`deepseek-v4-flash` now serves V4.1). Record the dated
+  version the API reports (e.g. `DeepSeek-V4-Pro-0813`) in every run record. Because the weights are open, a
+  third party can still reproduce a sweep after the API changes; with a closed model, nobody can.
 
 ## Plan sizing: what to measure first
 
@@ -89,6 +178,7 @@ reveal it in practice.
 | Roadmap 2.1–2.6: harness built and tested on the fake agent | $0 |
 | Smoke test, 2 episodes, on your plan | $0 beyond the subscription |
 | Phase 2 pilot, 74 episodes (A/A folded in), on your plan, batches launched by you | $0 beyond the subscription; time-bound by the limits |
+| Optional cheap check: rerun the smoke test on Claude Code + DeepSeek V4 Pro (2 episodes) | ≈ $2–3, needs a DeepSeek key and your approval |
 | Before Phase 3: apply for research credits; decide plan tier vs API from the measured share of the limit per episode; pre-register sequential stopping and successive halving | Decided with measurements, not estimates |
 
 Applying this path changes protocol §9 (A/A folded into Stage 1; sequential stopping added) and §10 (plan
@@ -104,4 +194,12 @@ capacity measured first). Those edits wait until PR #9 is reviewed.
 - API prices: Anthropic's model price sheet as of 2026-11-03 (also in protocol §10)
 - Successive halving and Pareto re-analysis: Srinivasan & Menzies, https://arxiv.org/pdf/2611.21515
 - Planning helps weaker models more: Fan et al., https://arxiv.org/abs/2609.20804
+- Open-model scores: Vals.ai SWE-bench Verified (updated 2026-09-01), https://www.vals.ai/benchmarks/swebench
+- DeepSeek prices: https://api-docs.deepseek.com/quick_start/pricing · Anthropic-compatible endpoint:
+  https://api-docs.deepseek.com/guides/anthropic_api · privacy policy:
+  https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html
+- GLM with Claude Code: https://docs.z.ai/devpack/tool/claude
+- OpenCode providers, models and Console prices: https://opencode.ai/docs/providers/ ·
+  https://opencode.ai/docs/models/ · https://opencode.ai/docs/zen/
+- All web pages read 2026-12-13.
 - Issue-sized tasks don't separate workflows: [How to evaluate SDD methods](reports/Evaluating%20SDD%20methodologies.md)

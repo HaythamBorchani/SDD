@@ -79,6 +79,13 @@ correctly refuses. BMAD's `npx skills add …#v7.2.1` step was run by hand and i
   free research credits before Phase 3.
 - Plan limits and prices were checked on Anthropic's pages. A claimed separate monthly pool for headless use
   could not be confirmed and is not relied on.
+- Added hosted open-weight models to the cost study, after the owner asked why they had been dismissed.
+  DeepSeek V4 Pro on DeepSeek's API would cost about $80–160 for Phase 2. It scores 96.4% on Vals.ai's
+  SWE-bench Verified run, against Claude Opus 5's 97.0%, and it runs inside Claude Code through an
+  Anthropic-compatible endpoint. It is recommended for screening and as a second-model check. Free tiers, and
+  local models on the owner's laptop, stay rejected for scoring.
+- `docs/cost-options.html` explains the options visually: a cost chart, verdict cards, a decision flow and the
+  recommended path.
 
 **Deviations from spec:** none.
 **Lessons → constitution:** none yet. Protocol §9 and §10 edits wait for the review of PR #9.
