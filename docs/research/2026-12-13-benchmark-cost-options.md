@@ -30,6 +30,41 @@
 6. **Apply for free credits** if you are attached to a research institution. Anthropic's AI for Science programme
    lists up to $20,000 in API credits and includes computer science.
 
+## How this study was done
+
+1. **Cost.** Every option is priced with the same formula:
+   - tokens per episode × the provider's published price × number of episodes;
+   - tokens per episode come from the planning estimate in [What one run costs](#what-one-run-costs);
+   - episodes = Phase 2's 92 (44 baseline, 48 methodology runs at 1.4× tokens), plus a 30% margin.
+
+   Prices were read on the providers' own pages on 2026-12-13: Anthropic's price sheet, DeepSeek's price page
+   and the OpenCode Console catalogue. Plan limits come from Anthropic's help pages.
+2. **Quality of other models.** One source: Vals.ai's SWE-bench Verified run (updated 2026-09-01). It was
+   chosen because it runs every model in the same harness (mini-SWE-agent), unlike vendor-reported scores.
+3. **Savings.** Savings that the formula doesn't give, such as early stopping or lower effort, are taken from
+   the cited papers or marked as unmeasured.
+4. **Verdicts.** Each option is judged against the benchmark's principles in `specs/mission.md`, mainly a fair
+   comparison and hidden ground truth:
+   - **Do:** it saves money without changing what is measured;
+   - **Your call / screening:** it is cheaper, but the results then describe another model or setting;
+   - **Reject:** it hides variance, breaks reproducibility or makes methods impossible to tell apart.
+
+   The verdicts are judgement against those principles, not a numeric score.
+
+**Limits.**
+- **No measurements.** Nothing in this study was measured: all token counts are estimates, and the Claude
+  estimate is reused for other models, which may use more or fewer tokens. The Stage 0 smoke test replaces
+  the estimates.
+- **One quality source, now frozen.** Only one leaderboard was usable: the Terminal-Bench and swebench.com
+  pages need JavaScript and gave no data. Vals.ai stopped updating that benchmark in September 2026 because
+  scores have saturated.
+- **Issue-sized benchmark.** SWE-bench Verified measures fixing single issues. It doesn't predict performance
+  on feature-sized, multi-phase SDD work.
+- **Not every route was priced.** OpenRouter's pages showed no prices, so open models were priced only on
+  DeepSeek's API and the OpenCode Console.
+- **Promotions.** OpenCode Console's discounts (GLM 5.3 at 60% off, for example) are temporary, so their
+  list prices are shown too.
+
 ## What one run costs
 
 Planning estimate per episode, from protocol §10 (Stage 0 replaces it with measured numbers):
