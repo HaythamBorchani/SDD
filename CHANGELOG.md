@@ -70,3 +70,15 @@ correctly refuses. BMAD's `npx skills add …#v7.2.1` step was run by hand and i
 
 **Deviations from spec:** none.
 **Lessons → constitution:** none.
+
+## 2026-12-13
+
+- Studied the least-costly ways to run the benchmark (`docs/research/2026-12-13-benchmark-cost-options.md`).
+  The study ranks 14 options by savings and validity cost, gives a way to size runs against the owner's plan
+  limits, and recommends a path with $0 marginal cost: harness on the fake agent, pilot on the owner's plan,
+  free research credits before Phase 3.
+- Plan limits and prices were checked on Anthropic's pages. A claimed separate monthly pool for headless use
+  could not be confirmed and is not relied on.
+
+**Deviations from spec:** none.
+**Lessons → constitution:** none yet. Protocol §9 and §10 edits wait for the review of PR #9.
