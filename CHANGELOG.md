@@ -20,6 +20,17 @@ Omit any bold line that has nothing to say. Work not tied to a feature goes as p
 directly under the date heading.
 -->
 
+
+## 2026-12-13 (feature ideas)
+
+- Brainstormed 14 features that get evidence without the full benchmark harness, after the owner flagged it as
+  likely too costly and unrealistic (`backlog/2026-12-13-feature-ideas.md`, visual summary in
+  `docs/feature-ideas.html`). Each is rated on cost, effort, strength of evidence and value today.
+- Recommended: measure real work from Claude Code transcripts, score specs, and keep a small benchmark without
+  Docker; add method-enforcing hooks and an upstream tracker as quick wins. Nothing is on the roadmap yet;
+  adopting it would change the mission's scope.
+- The hub now renders dated `backlog/` notes and links the ideas page.
+
 ## 2026-12-11
 
 - Wrote the project constitution: SDD Bench, a library of spec-driven development methodologies packaged as templates plus a harness to benchmark them with a fixed coding agent.

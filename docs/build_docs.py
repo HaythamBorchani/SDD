@@ -25,6 +25,7 @@ SOURCES = [
     "docs/harness/harness-options.md",
     *sorted(str(p.relative_to(REPO)).replace("\\", "/") for p in (DOCS / "research").rglob("*.md")),
     "methodologies/README.md",
+    *sorted(str(p.relative_to(REPO)).replace("\\", "/") for p in (REPO / "backlog").glob("2*.md")),
     *sorted(str(p.relative_to(REPO)).replace("\\", "/") for p in (REPO / "methodologies").glob("*/PROMPTS.md")),
 ]
 
@@ -233,6 +234,7 @@ def hub(mapping: dict[Path, Path]) -> str:
 <div class="card c-anchored"><span class="eyebrow">Research</span><a class="title" href="{rel('docs/research/reports/Evaluating SDD methodologies.md')}">How to evaluate SDD methods</a><span>Task design, metrics, simulated stakeholder, statistics, threats to validity, recommended protocol.</span></div>
 <div class="card c-anchored"><span class="eyebrow">Research</span><a class="title" href="{rel('docs/research/2026-12-13-benchmark-cost-options.md')}">Least-costly ways to run the benchmark</a><span>Fourteen cost options ranked by savings and validity, plan sizing, and the recommended $0-marginal path.</span><span class="cardlinks"><a href="cost-options.html">explained visually</a></span></div>
 <div class="card c-execution"><span class="eyebrow">Harness</span><a class="title" href="{rel('docs/harness/harness-options.md')}">Benchmark harness options</a><span>Harbor, Inspect AI, a custom Agent SDK runner and the chosen hybrid, against ten needs.</span></div>
+<div class="card c-anchored"><span class="eyebrow">Ideas</span><a class="title" href="feature-ideas.html">Feature ideas without the full harness</a><span>14 cheaper ways to get evidence, plus library and guardrail features, rated and with a recommendation. For review, not planned.</span><span class="cardlinks"><a href="{rel('backlog/2026-12-13-feature-ideas.md')}">full note</a></span></div>
 <div class="card c-baseline"><span class="eyebrow">Constitution</span><a class="title" href="{rel('specs/mission.md')}">Mission</a><span>Why the project exists, scope, principles.</span><span class="cardlinks"><a href="{rel('specs/tech-stack.md')}">tech stack</a> · <a href="{rel('specs/roadmap.md')}">roadmap</a></span></div>
 <div class="card c-baseline"><span class="eyebrow">Process</span><a class="title" href="{rel('AGENTS.md')}">How the agent works</a><span>Autonomous OpenSpec workflow, skills, when the agent stops to ask.</span><span class="cardlinks"><a href="{rel('CHANGELOG.md')}">changelog</a></span></div>
 </div></section>
