@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Feature ideas: getting evidence without the full benchmark harness</title><link rel="stylesheet" href="../methodologies/assets/doc.css"></head><body><nav class="top"><a class="home" href="../index.html">SDD Bench hub</a></nav><div class="layout single"><main class="prose"><p class="muted">Source: <a href="https://github.com/HaythamBorchani/SDD/blob/main/backlog/2026-12-13-feature-ideas.md">backlog/2026-12-13-feature-ideas.md</a> (on GitHub)</p><h1 id="feature-ideas-getting-evidence-without-the-full-benchmark-harness">Feature ideas: getting evidence without the full benchmark harness</h1>
+<p><strong>Context:</strong> the owner asked for feature ideas because the planned evaluation harness may be too costly and unrealistic to build and run. The harness means Harbor in Docker, a simulated stakeholder and about 92 scored runs for the Phase 2 pilot (protocol, PR #9).</p>
+<p>The project goal (README) is to find the best way to use coding assistants while keeping engineering and structured methods, and avoiding vibe-coding risks. The question is which features serve that goal at a cost and effort a single owner can sustain.</p>
+<p>This note is input, not a plan. Nothing here is on the roadmap. Ideas 1–5 and 11–14 would change the scope in <code>specs/mission.md</code>, which needs the owner's approval.</p>
+<p><strong>Already built</strong> (reused by most ideas): 10 methodology templates installable with one command, a dossier and prompt sheet per method, two literature reviews, the evaluation protocol (PR #9), the cost study (PR #12) and the GitHub Pages hub.</p>
+<h2 id="options">Options</h2>
+<p>Each idea is rated on four scales, from ● (low) to ●●● (high).</p>
+<div class="scroll"><table><thead><tr><th>Scale</th><th>What it rates</th></tr></thead><tbody><tr><td>Cost</td><td>Model spend</td></tr><tr><td>Effort</td><td>Work to build</td></tr><tr><td>Evidence</td><td>How strongly its results can rank methods</td></tr><tr><td>Value today</td><td>Use to the owner before any result exists</td></tr></tbody></table></div>
+<h3 id="a-cheaper-ways-to-get-evidence">A. Cheaper ways to get evidence</h3>
+<h4 id="1-measure-real-work-from-claude-code-transcripts-recommended">1. Measure real work from Claude Code transcripts (Recommended)</h4>
+<p>What it is:</p>
+<ul><li>Claude Code saves every session as a JSONL file under <code>~/.claude/projects/</code>. Each assistant message records its token usage: input, cache write, cache read, output and thinking tokens. This was checked on this machine.</li><li>A <code>sddbench log</code> command would join those transcripts with git history into one record per feature.</li></ul>
+<p>What each record holds:</p>
+<ul><li>the method used;</li><li>tokens, turns and wall time;</li><li>the owner's interventions (messages typed);</li><li>test results;</li><li>whether the work was later reverted or heavily rewritten.</li></ul>
+<p>How it is used:</p>
+<ul><li>The owner alternates methods across real features in real projects, by a pre-set schedule (A-B-A-B) rather than by choice, so the method isn't picked to suit the feature.</li><li>The comparison is "for features of a similar size, which method needed fewer tokens and interventions and was reverted less".</li></ul>
+<div class="scroll"><table><thead><tr><th>Cost</th><th>Effort</th><th>Evidence</th><th>Value today</th></tr></thead><tbody><tr><td>● $0 extra; the work happens anyway</td><td>●● about a week</td><td>●● realistic but confounded</td><td>●●● a cost dashboard of the owner's own AI use</td></tr></tbody></table></div>
+<p>Risks:</p>
+<ul><li>Features differ, so many are needed (roughly 10+ per method) before differences are believable.</li><li>Size must be normalised, for example by lines changed or by number of requirements.</li><li>The owner knows which method is in use, so the study can't be blind.</li><li>Transcripts may contain private code or secrets. Records must stay local, and only aggregates may be published.</li></ul>
+<h4 id="2-a-small-benchmark-without-harbor-or-docker-recommended">2. A small benchmark without Harbor or Docker (Recommended)</h4>
+<p>What it is: 3–5 small tasks. Each run gets a fresh git worktree, and Claude Code runs headless on the owner's plan. Hidden tests are copied in and run only after the agent finishes.</p>
+<p>What it keeps from the protocol:</p>
+<ul><li>the same task for every method;</li><li>hidden tests;</li><li>repeats.</li></ul>
+<p>What it drops:</p>
+<ul><li>container isolation;</li><li>the simulated stakeholder (tasks with no planted ambiguity, or answers fixed in a file).</li></ul>
+<div class="scroll"><table><thead><tr><th>Cost</th><th>Effort</th><th>Evidence</th><th>Value today</th></tr></thead><tbody><tr><td>● plan only (≈ $2–3 per run on DeepSeek, if wanted)</td><td>●● a few days</td><td>●●● controlled, but small</td><td>●</td></tr></tbody></table></div>
+<p>Risks:</p>
+<ul><li>Without containers, a run could read files outside its worktree. Deny those paths through Claude Code's permission settings, and check the transcripts afterwards.</li><li>With few tasks, conclusions are tentative.</li></ul>
+<h4 id="3-score-the-specs-not-the-code-recommended">3. Score the specs, not the code (Recommended)</h4>
+<p>What it is: each method's spec gets two kinds of check.</p>
+<ul><li><strong>Deterministic checks:</strong><ul><li>every requirement has an acceptance criterion;</li><li>criteria are testable (EARS-style "when … the system shall …");</li><li>no open <code>[NEEDS CLARIFICATION]</code> markers;</li><li>size;</li><li>links from requirements to tests.</li></ul></li><li><strong>A rubric scored by a model:</strong> clarity, goals and non-goals, ambiguity left unresolved. It is calibrated on a few specs the owner grades by hand.</li></ul>
+<p>Inputs: specs from idea 1 or 2, or specs that each method writes for the same brief. Writing a spec is a fraction of a full run's tokens.</p>
+<div class="scroll"><table><thead><tr><th>Cost</th><th>Effort</th><th>Evidence</th><th>Value today</th></tr></thead><tbody><tr><td>● cents per spec</td><td>●●</td><td>●● on spec quality, not on working software</td><td>●● turns into idea 11</td></tr></tbody></table></div>
+<h4 id="4-study-public-repositories">4. Study public repositories</h4>
+<p>What it is:</p>
+<ul><li>Find public GitHub repos that use these methods, through their marker folders: <code>.specify/</code> (Spec Kit), <code>openspec/</code>, <code>.kiro/specs/</code>, <code>_bmad/</code>, <code>PRPs/</code>.</li><li>Compare their histories: how often commits are reverted, test-to-code ratio, CI failure rate, how often specs are updated after the code, and project survival.</li></ul>
+<div class="scroll"><table><thead><tr><th>Cost</th><th>Effort</th><th>Evidence</th><th>Value today</th></tr></thead><tbody><tr><td>● API calls only</td><td>●●</td><td>● observational: it shows correlation, not cause</td><td>●● shows how each method is actually used</td></tr></tbody></table></div>
+<p>Risks:</p>
+<ul><li>Selection bias: teams that adopt a method differ from teams that don't.</li><li>GitHub's API limits searches.</li><li>Results must be reported per repo, with no claims about individual developers.</li></ul>
+<h4 id="5-combine-published-studies">5. Combine published studies</h4>
+<p>Collect every published result on SDD and on agent planning (Fan et al., the Uvik benchmark, vendor reports) into one evidence table. Grade each result on whether it was independent, how many runs it had, and how its tasks compare to ours.</p>
+<div class="scroll"><table><thead><tr><th>Cost</th><th>Effort</th><th>Evidence</th><th>Value today</th></tr></thead><tbody><tr><td>●</td><td>● the reports already hold most of it</td><td>● second-hand</td><td>●●</td></tr></tbody></table></div>
+<h3 id="b-the-methodology-library-as-a-product">B. The methodology library as a product</h3>
+<h4 id="6-method-picker">6. Method picker</h4>
+<p>A short questionnaire recommends a method and explains why, using the dossiers. It asks about:</p>
+<ul><li>project size;</li><li>greenfield or brownfield;</li><li>solo or team;</li><li>tolerance for process;</li><li>agent used.</li></ul>
+<p>A static HTML page on the hub. ● cost · ● effort · value today ●●●.</p>
+<h4 id="7-comparison-matrix">7. Comparison matrix</h4>
+<p>One page comparing all methods on the same fields:</p>
+<ul><li>artifacts;</li><li>approval steps;</li><li>setup effort;</li><li>supported agents;</li><li>token overhead (to be measured);</li><li>licence;</li><li>upstream activity.</li></ul>
+<p>Mostly generated from the methods' <code>meta.yaml</code> files. ● · ● · ●●●.</p>
+<h4 id="8-better-installation">8. Better installation</h4>
+<p><code>instantiate.py</code> gains four abilities:</p>
+<ul><li><code>--uninstall</code>;</li><li><code>--switch</code> (from one method to another, keeping the user's own files);</li><li><code>--upgrade</code> (to a new pinned version);</li><li>more agents: Cursor, Codex CLI, GitHub Copilot.</li></ul>
+<p>● · ●● · ●●.</p>
+<h4 id="9-upstream-tracker-roadmap-3-4-brought-forward">9. Upstream tracker (roadmap 3.4, brought forward)</h4>
+<p>A weekly check compares each method's pinned version with its latest release and lists what changed. It can run as a scheduled GitHub Action that opens an issue. ● · ● · ●●.</p>
+<h4 id="10-our-own-lightweight-method-phase-4-brought-forward">10. Our own lightweight method (Phase 4, brought forward)</h4>
+<p>Design a minimal method now from the literature: short spec, acceptance tests first, one approval step. Then compare it with the others on the owner's real work (idea 1). ● · ●● · ●●.</p>
+<h3 id="c-guardrails-against-vibe-coding">C. Guardrails against vibe coding</h3>
+<h4 id="11-spec-checker">11. Spec checker</h4>
+<p>The deterministic checks of idea 3 as a command for any project. It reads any method's spec format and flags:</p>
+<ul><li>requirements that can't be tested;</li><li>missing non-goals;</li><li>unresolved questions;</li><li>requirements with no test.</li></ul>
+<p>● · ●● · ●●●.</p>
+<h4 id="12-spec-to-test-traceability-in-ci">12. Spec-to-test traceability in CI</h4>
+<p>A GitHub Action that fails a pull request in either case:</p>
+<ul><li>a requirement has no test;</li><li>code under a spec's area changed but the spec didn't.</li></ul>
+<p>It catches the main vibe-coding risk: code drifting away from what was agreed. ● · ●● · ●●●.</p>
+<h4 id="13-vibe-risk-score-for-any-repository">13. Vibe-risk score for any repository</h4>
+<p>A report on any repository, run locally or as a GitHub Action:</p>
+<ul><li>whether specs exist and are kept current;</li><li>the share of AI-assisted commits that came with tests;</li><li>commit size;</li><li>revert rate;</li><li>untested files.</li></ul>
+<p>It shares its mining code with idea 4. ● · ●● · ●●.</p>
+<h4 id="14-claude-code-hooks-that-enforce-a-method">14. Claude Code hooks that enforce a method</h4>
+<p>Turn a method's advice into rules the agent can't skip, using Claude Code hooks. For example:</p>
+<ul><li>block code edits until the spec is approved;</li><li>block a commit while tests fail;</li><li>require a test file before its implementation file.</li></ul>
+<p>Ship one set of hooks per method, next to its template. ● · ●● · ●●●. Hooks are also a lever to measure: idea 1 could compare a method with and without them.</p>
+<h2 id="recommendation">Recommendation</h2>
+<p>Use <strong>ideas 1, 3 and 2</strong> as the evidence engine, in that order:</p>
+<ol><li>Measure real work at no extra cost.</li><li>Score specs cheaply and reproducibly.</li><li>Keep a small controlled benchmark to check what the real-work data suggests.</li></ol>
+<p>Keep the Harbor harness and the full protocol as an optional later phase, for when the cheap evidence finds a difference worth confirming, or when credits or a budget appear.</p>
+<p>Add <strong>ideas 14 and 9</strong> as quick wins: they pay off on day one whatever the evidence says. Ideas 11–12 follow naturally from idea 3.</p>
+<p>If accepted, this would:</p>
+<ul><li>**Change <code>specs/mission.md</code>:**<ul><li>add real-work measurement and spec scoring to "In scope";</li><li>change "Success looks like" from "4 methods × 3 tasks × 3 repetitions" to "a recommendation backed by real work, spec scores and a small controlled benchmark".</li></ul></li><li><strong>Rewrite Phases 2–3 of the roadmap:</strong><ul><li>Phase 2 would become: transcript logger → spec checker → small benchmark → first comparison.</li><li>The protocol (PR #9) would still apply to the small benchmark, with containers and the simulated stakeholder made optional.</li></ul></li><li><strong>Retire roadmap 2.0</strong>: Docker would no longer be needed to start.</li></ul></main></div></body></html>
