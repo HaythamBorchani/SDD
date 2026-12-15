@@ -81,3 +81,22 @@ correctly refuses. BMAD's `npx skills add …#v7.2.1` step was run by hand and i
 
 **Deviations from spec:** none.
 **Lessons → constitution:** none.
+
+## 2026-12-13
+
+- Studied the least-costly ways to run the benchmark (`docs/research/2026-12-13-benchmark-cost-options.md`).
+  The study ranks 14 options by savings and validity cost, gives a way to size runs against the owner's plan
+  limits, and recommends a path with $0 marginal cost: harness on the fake agent, pilot on the owner's plan,
+  free research credits before Phase 3.
+- Plan limits and prices were checked on Anthropic's pages. A claimed separate monthly pool for headless use
+  could not be confirmed and is not relied on.
+- Added hosted open-weight models to the cost study, after the owner asked why they had been dismissed.
+  DeepSeek V4 Pro on DeepSeek's API would cost about $80–160 for Phase 2. It scores 96.4% on Vals.ai's
+  SWE-bench Verified run, against Claude Opus 5's 97.0%, and it runs inside Claude Code through an
+  Anthropic-compatible endpoint. It is recommended for screening and as a second-model check. Free tiers, and
+  local models on the owner's laptop, stay rejected for scoring.
+- `docs/cost-options.html` explains the options visually: a cost chart, verdict cards, a decision flow and the
+  recommended path.
+
+**Deviations from spec:** none.
+**Lessons → constitution:** none yet. Protocol §9 and §10 edits wait for the review of PR #9.

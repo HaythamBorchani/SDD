@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SDD Bench: running the benchmark for less</title>
+<link rel="stylesheet" href="methodologies/assets/doc.css">
+<style>
+.viz-root { --surface-1:#ffffff; --text-primary:#1b2330; --text-secondary:#5b6677; --grid:#e8ebf0; --series-1:#257de0; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 1.5rem 3rem; }
+section { margin-top: 2.5rem; }
+.formula { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; font-size:1.05rem; }
+.formula .term { padding:.6rem .9rem; border:1px solid var(--line); border-radius:8px; background:var(--soft); }
+.formula .term b { display:block; font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+.formula .op { color:var(--muted); font-size:1.3rem; }
+.chart { position:relative; }
+.chart svg { width:100%; height:auto; display:block; }
+.chart text { font: 13px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(--text-primary); }
+.chart .axis { fill: var(--text-secondary); font-size: 12px; }
+.chart .hit { fill: transparent; cursor: default; }
+.tip { position:absolute; pointer-events:none; background:#1b2330; color:#fff; padding:.45rem .6rem; border-radius:6px; font-size:.82rem; line-height:1.35; max-width:260px; opacity:0; transition:opacity .1s; }
+.groups { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1rem; }
+.opt { border:1px solid var(--line); border-radius:10px; padding:.9rem 1rem; background:#fff; border-top:4px solid var(--c); }
+.opt h4 { margin:.1rem 0 .4rem; font-size:1rem; }
+.opt dl { display:grid; grid-template-columns:auto 1fr; gap:.15rem .7rem; margin:.4rem 0 0; font-size:.88rem; }
+.opt dt { color:var(--muted); }
+.opt dd { margin:0; }
+.verdict { display:inline-block; font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; padding:.1rem .5rem; border-radius:999px; }
+.v-do { --c:#0f8a7e; } .v-do .verdict { background:#e3f4f1; color:#0b6b62; }
+.v-call { --c:#b7791f; } .v-call .verdict { background:#fbf0de; color:#8a5a12; }
+.v-no { --c:#8a94a6; } .v-no .verdict { background:#eef0f4; color:#4a5466; }
+.flowv { display:flex; flex-direction:column; gap:.5rem; max-width:640px; }
+.box { border:1px solid var(--line); border-radius:8px; padding:.6rem .9rem; background:#fff; }
+.box.q { background:var(--soft); font-weight:600; }
+.branch { display:grid; grid-template-columns:1fr 1fr; gap:.6rem; }
+.down { color:var(--muted); text-align:center; }
+.path { counter-reset: s; list-style:none; padding:0; }
+.path li { position:relative; padding:.7rem 0 .7rem 3rem; border-left:2px solid var(--line); margin-left:1rem; }
+.path li::before { counter-increment:s; content:counter(s); position:absolute; left:-1rem; top:.6rem; width:2rem; height:2rem; border-radius:50%; background:#0f8a7e; color:#fff; display:grid; place-items:center; font-weight:700; }
+.path .cost { color:#0b6b62; font-weight:700; }
+details { margin-top:.8rem; }
+.note { font-size:.85rem; color:var(--muted); }
+</style></head>
+<body>
+<nav class="top"><a class="home" href="index.html">SDD Bench hub</a><a href="pages/docs-research-2026-12-13-benchmark-cost-options.html">Full cost study</a><a href="https://github.com/HaythamBorchani/SDD/pull/12">PR #12</a></nav>
+<header class="hero" style="--c:#0f8a7e"><div class="wrap" style="padding-bottom:0">
+<p class="eyebrow">SDD Bench · cost options explained</p>
+<h1>Running the benchmark for less</h1>
+<p class="tagline">Which ways of cutting cost are safe, which change what we measure, and which to avoid: the 16 options from the cost study, on one page.</p>
+</div></header>
+
+<main class="wrap">
+
+<section>
+<h2>Where the money goes</h2>
+<p>Every benchmark run is one AI coding session. Its cost is the product of three things, so there are three
+kinds of lever:</p>
+<div class="formula">
+  <span class="term"><b>Tokens per run</b>task size, method, effort</span><span class="op">×</span>
+  <span class="term"><b>Price per token</b>model, plan or API, credits</span><span class="op">×</span>
+  <span class="term"><b>Number of runs</b>methods × items × repeats</span><span class="op">=</span>
+  <span class="term"><b>Cost</b>Phase 2 pilot: 92 runs</span>
+</div>
+<p class="note">Planning estimate: about 3 M input tokens (mostly cached) and 150 k output tokens per run;
+methods use about 40% more than the no-spec baseline. The first real runs replace these numbers.</p>
+</section>
+
+<section>
+<h2>Phase 2 pilot: cost by way of paying</h2>
+<p>Pay-per-token prices for 92 runs with a 30% margin, for three Claude models and the two strongest hosted open-weight models, compared with running on your Claude Code plan. Lighter bars are ranges.</p>
+<div class="chart viz-root" id="chart">
+<svg viewBox="0 0 640 360" role="img" aria-labelledby="ct cd">
+  <title id="ct">Estimated Phase 2 pilot cost by way of paying</title>
+  <desc id="cd">Opus 5.5 about 730 dollars, Sonnet 5.5 about 370, Haiku 5.5 45 to 270, GLM 5.3 100 to 260, DeepSeek V4 Pro 80 to 160, your Claude Code plan 0 dollars beyond the subscription.</desc>
+  <g stroke="var(--grid)" stroke-width="1">
+    <line x1="160" y1="20" x2="160" y2="325"/><line x1="270" y1="20" x2="270" y2="325"/><line x1="380" y1="20" x2="380" y2="325"/><line x1="490" y1="20" x2="490" y2="325"/><line x1="600" y1="20" x2="600" y2="325"/>
+  </g>
+  <g class="axis" text-anchor="middle">
+    <text x="160" y="345">$0</text><text x="270" y="345">$200</text><text x="380" y="345">$400</text><text x="490" y="345">$600</text><text x="600" y="345">$800</text>
+  </g>
+  <g text-anchor="end">
+    <text x="150" y="49">Opus 5.5 (API)</text><text x="150" y="99">Sonnet 5.5 (API)</text><text x="150" y="149">Haiku 5.5 (API)</text><text x="150" y="199">GLM 5.3 (open)</text><text x="150" y="249">DeepSeek V4 Pro (open)</text><text x="150" y="299">Your plan</text>
+  </g>
+  <!-- bars: x = 160 + dollars * 0.55; ranges drawn lighter -->
+  <rect x="160" y="32" width="401.5" height="24" rx="4" fill="var(--series-1)"/>
+  <rect x="160" y="82" width="203.5" height="24" rx="4" fill="var(--series-1)"/>
+  <rect x="184.75" y="132" width="123.75" height="24" rx="4" fill="var(--series-1)" opacity=".55"/>
+  <rect x="215" y="182" width="88" height="24" rx="4" fill="var(--series-1)" opacity=".55"/>
+  <rect x="204" y="232" width="44" height="24" rx="4" fill="var(--series-1)" opacity=".55"/>
+  <circle cx="160" cy="294" r="5" fill="var(--series-1)" stroke="#fff" stroke-width="2"/>
+  <g class="lbl">
+    <text x="567.5" y="49">≈ $730</text><text x="369.5" y="99">≈ $370</text><text x="314.5" y="149">≈ $45–270 (range)</text><text x="309" y="199">≈ $100–260 (promo / list)</text><text x="254" y="249">≈ $80–160 (off-peak / peak)</text><text x="172" y="299">$0 beyond the subscription · limited by usage windows</text>
+  </g>
+  <rect class="hit" x="0" y="26" width="640" height="36" data-tip="<b>Opus 5.5 on the API</b><br>≈ $730 for the pilot (≈ $5 per baseline run). The model Claude Code uses by default."/>
+  <rect class="hit" x="0" y="76" width="640" height="36" data-tip="<b>Sonnet 5.5 on the API</b><br>≈ $370 (≈ $2.50 per baseline run). Half of Opus; results describe Sonnet."/>
+  <rect class="hit" x="0" y="126" width="640" height="36" data-tip="<b>Haiku 5.5 on the API</b><br>≈ $45–270. Wide range: its price rises 5× once a request's prompt passes 100 k tokens. Results describe Haiku: screening only."/>
+  <rect class="hit" x="0" y="176" width="640" height="36" data-tip="<b>GLM 5.3 via OpenCode Console</b><br>≈ $100 at the current 60% promotion, ≈ $260 at list price. Open weights; 95.4% on Vals SWE-bench Verified."/>
+  <rect class="hit" x="0" y="226" width="640" height="36" data-tip="<b>DeepSeek V4 Pro, DeepSeek API</b><br>≈ $80 off-peak, ≈ $160 at peak hours. Runs inside Claude Code through DeepSeek's Anthropic-compatible endpoint. 96.4% on Vals SWE-bench Verified vs 97.0% for Claude Opus 5. Results describe DeepSeek."/>
+  <rect class="hit" x="0" y="276" width="640" height="36" data-tip="<b>Your Claude Code plan</b><br>No cost beyond the subscription. Limited by the 5-hour and weekly limits, which your own Claude use shares."/>
+</svg>
+<div class="tip" id="tip"></div>
+</div>
+<details><summary>Show as a table</summary>
+<table><thead><tr><th>Way of paying</th><th>Phase 2 pilot (92 runs, +30%)</th><th>Per baseline run</th><th>Results describe</th></tr></thead><tbody>
+<tr><td>Opus 5.5, API</td><td>≈ $730</td><td>≈ $5.00</td><td>The default Claude Code model</td></tr>
+<tr><td>Sonnet 5.5, API</td><td>≈ $370</td><td>≈ $2.50</td><td>Sonnet</td></tr>
+<tr><td>Haiku 5.5, API</td><td>≈ $45–270</td><td>≈ $0.30–1.90</td><td>Haiku</td></tr>
+<tr><td>GLM 5.3 (open weights), OpenCode Console</td><td>≈ $100–260</td><td>≈ $0.71–1.78</td><td>GLM 5.3 (and OpenCode, if run there)</td></tr>
+<tr><td>DeepSeek V4 Pro (open weights), DeepSeek API</td><td>≈ $80–160</td><td>≈ $0.55–1.10</td><td>DeepSeek V4 Pro inside Claude Code</td></tr>
+<tr><td>DeepSeek V4.1 Flash (open weights), DeepSeek API</td><td>≈ $20–40</td><td>≈ $0.14–0.29</td><td>DeepSeek Flash (88.8% on Vals, weaker)</td></tr>
+<tr><td>Your Claude Code plan</td><td>$0 beyond the subscription</td><td>Share of weekly limit (to measure)</td><td>Your plan's model</td></tr>
+</tbody></table></details>
+</section>
+
+<section>
+<h2>The approaches</h2>
+<p>Each card shows what an approach saves and what it costs in trust: whether the results still answer the
+question we set out to answer.</p>
+
+<h3>Do: they save money without weakening the results</h3>
+<div class="groups">
+<div class="opt v-do"><span class="verdict">Do</span><h4>Fake agent for building the harness</h4><dl><dt>Saves</dt><dd>All model cost until the first real run</dd><dt>Trust</dt><dd>Unaffected: these runs are never scored</dd><dt>When</dt><dd>Roadmap 2.1–2.6</dd></dl></div>
+<div class="opt v-do"><span class="verdict">Do</span><h4>Run on your Claude Code plan</h4><dl><dt>Saves</dt><dd>All token cost, within the plan's limits</dd><dt>Trust</dt><dd>Unaffected. Costs time: the pilot stretches over days or weeks, and it competes with your own Claude use</dd><dt>When</dt><dd>Phase 2 pilot</dd></dl></div>
+<div class="opt v-do"><span class="verdict">Do</span><h4>Fold the noise check into the pilot</h4><dl><dt>Saves</dt><dd>18 of 92 runs (≈ 20%)</dd><dt>Trust</dt><dd>Small change: rerun noise comes from the baseline's repeats instead of a separate pair of runs</dd><dt>When</dt><dd>Phase 2</dd></dl></div>
+<div class="opt v-do"><span class="verdict">Do</span><h4>Stop early when the answer is clear</h4><dl><dt>Saves</dt><dd>Typically 20–40% of the main comparison</dd><dt>Trust</dt><dd>Unaffected, if the stopping rule is written down before the runs</dd><dt>When</dt><dd>Phase 3</dd></dl></div>
+<div class="opt v-do"><span class="verdict">Do</span><h4>Drop clearly worse methods early</h4><dl><dt>Saves</dt><dd>Most of the spend on losing methods</dd><dt>Trust</dt><dd>Dropped methods get less precise numbers</dd><dt>When</dt><dd>Phase 3 screening</dd></dl></div>
+<div class="opt v-do"><span class="verdict">Do</span><h4>Half-price batch calls for judges</h4><dl><dt>Saves</dt><dd>50% of calls that can wait, a small share of the total</dd><dt>Trust</dt><dd>Unaffected</dd><dt>When</dt><dd>Phase 3, once spec-quality judges exist</dd></dl></div>
+<div class="opt v-do"><span class="verdict">Do, if eligible</span><h4>Apply for free research credits</h4><dl><dt>Saves</dt><dd>Up to the full API cost (AI for Science lists up to $20,000)</dd><dt>Trust</dt><dd>Unaffected</dd><dt>When</dt><dd>Before Phase 3; needs a research-institution affiliation</dd></dl></div>
+</div>
+
+<h3>Your call: cheaper, but the results describe something else</h3>
+<div class="groups">
+<div class="opt v-call"><span class="verdict">Your call</span><h4>Sonnet 5.5 as the agent</h4><dl><dt>Saves</dt><dd>≈ 50% versus Opus 5.5</dd><dt>Trust</dt><dd>Results describe Sonnet. The vendor benchmark (Uvik) also used a Sonnet model, which eases comparison</dd></dl></div>
+<div class="opt v-call"><span class="verdict">Screening only</span><h4>Haiku 5.5 as the agent</h4><dl><dt>Saves</dt><dd>60–95% versus Opus 5.5</dd><dt>Trust</dt><dd>Results describe Haiku. Planning helps weaker models more, so method effects may look bigger than on the model you use</dd></dl></div>
+<div class="opt v-call"><span class="verdict">Screening + second model</span><h4>Hosted open-weight model (DeepSeek V4 Pro)</h4><dl><dt>Saves</dt><dd>80–90% versus Opus 5.5 (pilot ≈ $80–160)</dd><dt>Trust</dt><dd>Close to the top Claude models on SWE-bench Verified (96.4% vs 97.0%). Claude Code stays the agent through DeepSeek's Anthropic-compatible endpoint. Results describe DeepSeek; data is processed in China; the dated model version must be pinned</dd></dl></div>
+<div class="opt v-call"><span class="verdict">Your call</span><h4>Lower Claude Code effort</h4><dl><dt>Saves</dt><dd>Tokens, likely 20–50% (not yet measured)</dd><dt>Trust</dt><dd>Fair if fixed for every method, but conclusions hold only for that effort</dd></dl></div>
+<div class="opt v-call"><span class="verdict">Only if limits are tight</span><h4>One method instead of two in the pilot</h4><dl><dt>Saves</dt><dd>33% of Phase 2</dd><dt>Trust</dt><dd>The pilot learns about only one method's cost and noise</dd></dl></div>
+</div>
+
+<h3>Avoid: they break the comparison</h3>
+<div class="groups">
+<div class="opt v-no"><span class="verdict">Avoid</span><h4>Reuse one spec across repeats</h4><dl><dt>Saves</dt><dd>≈ 30% of each method run</dd><dt>Why not</dt><dd>Hides how much the spec-writing step varies, which is a core part of what we compare</dd></dl></div>
+<div class="opt v-no"><span class="verdict">Avoid</span><h4>Free tiers and local models</h4><dl><dt>Saves</dt><dd>All token cost</dd><dt>Why not</dt><dd>Free tiers are rate-limited, temporary and may train on inputs. On this laptop (16 GB RAM, no GPU) only small models fit, and they call tools unreliably. Fine for debugging the harness only</dd></dl></div>
+<div class="opt v-no"><span class="verdict">Avoid</span><h4>Smaller, issue-sized tasks</h4><dl><dt>Saves</dt><dd>50%+ per run</dd><dt>Why not</dt><dd>Research shows issue-sized tasks can't tell methods apart: everything looks the same</dd></dl></div>
+</div>
+</section>
+
+<section>
+<h2>How to choose how to pay: measure first</h2>
+<p>Anthropic doesn't publish how many tokens each plan allows, so one small measurement decides.</p>
+<div class="flowv">
+  <div class="box">Run a 2-run smoke test on your plan</div><div class="down">↓</div>
+  <div class="box">Read the share of your weekly limit it used (<code>/usage</code> in Claude Code)</div><div class="down">↓</div>
+  <div class="box q">Do the 74 pilot runs fit in about 2–4 weeks, leaving room for your own work?</div>
+  <div class="branch">
+    <div class="box"><b>Yes:</b> stay on your plan. Marginal cost $0.</div>
+    <div class="box"><b>No:</b> compare one month on Max ($100) or Ultra ($200) with the API cost above, and pick the cheaper.</div>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Recommended path</h2>
+<ol class="path">
+<li><b>Build and test the harness on the fake agent</b> (roadmap 2.1–2.6). <span class="cost">$0</span></li>
+<li><b>Smoke test, 2 runs, on your plan.</b> Measure the share of the weekly limit per run. <span class="cost">$0 beyond the subscription</span></li>
+<li><b>Phase 2 pilot, 74 runs, on your plan,</b> with the noise check folded in and batches launched by you. <span class="cost">$0 beyond the subscription</span></li>
+<li><b>Optional:</b> rerun the smoke test with Claude Code on DeepSeek V4 Pro to see whether an open model is a usable cheap screen. <span class="cost">≈ $2–3, needs your approval</span></li>
+<li><b>Before Phase 3:</b> apply for research credits, choose plan tier or API from the measurement, and write down the early-stopping rules. <span class="cost">Decided with real numbers</span></li>
+</ol>
+</section>
+
+<section>
+<h2>More detail</h2>
+<ul>
+<li><a href="pages/docs-research-2026-12-13-benchmark-cost-options.html">The full cost study</a>, with all 16 options and the open-weight model comparison, sizing and sources</li>
+<li><a href="https://github.com/HaythamBorchani/SDD/pull/9">Evaluation protocol (PR #9)</a>: stages and budget this would change</li>
+<li><a href="https://github.com/HaythamBorchani/SDD/pull/10">Running on your plan (PR #10)</a></li>
+<li>Anthropic: <a href="https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan">Claude Code on Pro/Max plans</a> · <a href="https://claude.com/pricing">plans and prices</a> · <a href="https://support.claude.com/en/articles/11199177-anthropic-s-ai-for-science-program">AI for Science programme</a></li>
+<li>Open models: <a href="https://www.vals.ai/benchmarks/swebench">Vals.ai SWE-bench Verified</a> · <a href="https://api-docs.deepseek.com/quick_start/pricing">DeepSeek prices</a> · <a href="https://api-docs.deepseek.com/guides/anthropic_api">DeepSeek Anthropic-compatible API</a> · <a href="https://opencode.ai/docs/zen/">OpenCode Console prices</a></li>
+</ul>
+<p class="note"><b>How this was done:</b> every option is priced with one formula: tokens per run × published price × runs. The quality of other models comes from one leaderboard, Vals.ai SWE-bench Verified, and verdicts are judged against the project's fairness principles. Nothing here is measured yet; the full study lists the method and its limits under <a href="pages/docs-research-2026-12-13-benchmark-cost-options.html#how-this-study-was-done">How this study was done</a>.</p>
+<p class="note">All dollar figures are estimates from the providers' published prices (read 2026-12-13) and a planning guess of tokens per run; the smoke test replaces them with measurements.</p>
+</section>
+</main>
+<script>
+const chart = document.getElementById('chart'), tip = document.getElementById('tip');
+chart.querySelectorAll('.hit').forEach(r => {
+  r.addEventListener('mousemove', e => {
+    tip.innerHTML = r.dataset.tip; tip.style.opacity = 1;
+    const b = chart.getBoundingClientRect();
+    tip.style.left = Math.min(e.clientX - b.left + 12, b.width - 270) + 'px';
+    tip.style.top = (e.clientY - b.top + 12) + 'px';
+  });
+  r.addEventListener('mouseleave', () => { tip.style.opacity = 0; });
+});
+</script>
+</body></html>
