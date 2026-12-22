@@ -21,6 +21,18 @@ directly under the date heading.
 -->
 
 
+## 2026-12-22 (AI-DLC)
+
+- Added AWS AI-DLC (AI-Driven Development Life Cycle) v2.12.0 as a tenth method: a dossier (Markdown, HTML,
+  slides) and a template, `python methodologies/instantiate.py aidlc <repo>`, which runs the upstream
+  `aidlc config` and pins the project to 2.12.0. The benchmark arm uses the Classic profile (Inception and
+  Construction, ending at Build and Test), with Express as its gate-free ablation.
+- It is a candidate arm only; row 1.6 decides whether it is benchmarked.
+
+**Lessons → constitution:** AI-DLC's gates need a recorded human turn. The row 2.2 harness spike must also check
+whether answers given through the Agent SDK's question picker count as one, or whether the stakeholder has to
+reply as a plain user turn.
+
 ## 2026-12-13 (feature ideas)
 
 - Brainstormed 14 features that get evidence without the full benchmark harness, after the owner flagged it as

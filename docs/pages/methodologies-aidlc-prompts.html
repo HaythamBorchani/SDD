@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AWS AI-DLC: prompt sheet</title><link rel="stylesheet" href="../methodologies/assets/doc.css"></head><body><nav class="top"><a class="home" href="../index.html">SDD Bench hub</a></nav><div class="layout single"><main class="prose"><p class="muted">Source: <a href="https://github.com/HaythamBorchani/SDD/blob/main/methodologies/aidlc/PROMPTS.md">methodologies/aidlc/PROMPTS.md</a> (on GitHub)</p><h1 id="aws-ai-dlc-prompt-sheet">AWS AI-DLC: prompt sheet</h1>
+<p>AI-DLC v2.12.0, Classic profile, for Claude Code or OpenCode. Dossier: <a href="../methodologies/html/aidlc.html">docs/methodologies/aidlc.md</a>.</p>
+<p>First install the <code>aidlc</code> command at the pinned release (macOS/Linux/WSL shown; Windows uses <code>install.ps1</code> with <code>irm … | iex</code>):</p>
+<pre><code>curl -fsSL https://github.com/awslabs/aidlc-workflows/releases/download/v2.12.0/install.sh | sh
+python methodologies/instantiate.py aidlc &lt;your-repo&gt; [--agent opencode]</code></pre>
+<p>The second line runs <code>aidlc config --harness claude</code> (or <code>opencode</code>) and <code>aidlc config --pin 2.12.0</code> in your repo. It writes <code>.claude/</code> (skill, 14 agents, stages, hooks, <code>settings.json</code>), <code>aidlc/</code>, <code>.mcp.json</code> and <code>aidlc.settings.json</code>. Commit them, then run <code>aidlc doctor</code>.</p>
+<p>After the first prompt you mostly answer: AI-DLC moves from stage to stage on its own and stops for you at each gate. Reply in your own words: <code>approve</code>, or say what to change. <code>/aidlc --status</code> shows where you are.</p>
+<h2 id="1-start-an-intent">1. Start an intent</h2>
+<blockquote>/aidlc classic Tasks get an optional due date; <code>todo list --overdue</code> shows tasks whose due date is before today.</blockquote>
+<p><strong>Produces</strong> the intent's record folder, <code>aidlc-state.md</code> and the plan with its stage and gate counts. <strong>You check</strong> the plan, then confirm. It then asks once how you want to answer questions: <strong>Guide me</strong>, <strong>edit the file</strong>, or <strong>chat</strong>.</p>
+<h2 id="2-practices-discovery">2. Practices Discovery</h2>
+<p><strong>Produces</strong> a draft of your team's practices (stack, tests, conventions) and a short interview about the gaps. <strong>You check</strong> and answer; affirmed rules go to <code>aidlc/spaces/default/memory/</code> and later work reads them.</p>
+<h2 id="3-requirements-analysis">3. Requirements Analysis</h2>
+<p><strong>Produces</strong> a questions file, each question labelled with a role (<code>[Product owner]</code>, <code>[Developer]</code>), then <code>requirements.md</code>. <strong>You check</strong> that every answer is yours and the requirements say what you mean. Approve or request changes.</p>
+<h2 id="4-user-stories">4. User Stories</h2>
+<p><strong>Produces</strong> <code>stories.md</code> and <code>personas.md</code> (skipped when nothing is user-facing). <strong>You check</strong> that every requirement is covered by a story.</p>
+<h2 id="5-domain-and-contract-design">5. Domain and contract design</h2>
+<p><strong>Produces</strong> <code>components.md</code>, <code>decisions.md</code> (ADRs) and, when Units talk to each other, <code>contract-summary.md</code>. <strong>You check</strong> the components and the decisions. Approve each stage.</p>
+<h2 id="6-units-and-delivery-planning">6. Units and delivery planning</h2>
+<p><strong>Produces</strong> <code>unit-of-work.md</code> with a dependency graph, <code>bolt-plan.md</code>, and a proposed <strong>verification command</strong>. <strong>You check</strong> that the Units are sensible and that the command really runs your tests (for example <code>uv run pytest</code>). Approve both.</p>
+<h2 id="7-build-each-unit">7. Build each Unit</h2>
+<p><strong>Produces</strong> per-Unit design files, then a code plan, then code and tests. The verification command runs at each Unit's checkpoint. <strong>You check</strong> each code plan (Plan Approval). When it offers <strong>Continue automatically</strong> or <strong>Review each checkpoint</strong>, choose one; failures always stop for you with retry, skip or abort.</p>
+<h2 id="8-build-and-test">8. Build and Test</h2>
+<p><strong>Produces</strong> the test results and a quality report across all Units. <strong>You check</strong> the report and give the final approval.</p>
+<h2 id="smaller-work">Smaller work</h2>
+<blockquote>/aidlc express Fix: <code>todo list --overdue</code> shows tasks due today.</blockquote>
+<p>Express goes straight from requirements to code and tests. <code>/aidlc bugfix</code> and <code>/aidlc poc</code> are the other light profiles.</p></main></div></body></html>
