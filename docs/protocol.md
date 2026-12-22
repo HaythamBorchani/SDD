@@ -1,6 +1,9 @@
 # Evaluation protocol
 
 **Status:** decided by the agent under the owner's autonomy mandate · 2026-12-11 · Roadmap 1.5.
+**Updated 2026-12-22:** the [cost study](research/2026-12-13-benchmark-cost-options.md)'s changes are folded in
+(A/A stage merged into the pilot, plan capacity measured first, sequential stopping), AI-DLC is added as a candidate
+arm, and the intervention cap now counts only corrective interventions.
 **Based on:** [How to evaluate SDD methods](research/reports/Evaluating%20SDD%20methodologies.md) (the evidence and the reasons)
 and the [harness decision](decisions/2026-12-11-harness.md).
 This document states *what we will do*. The report explains *why*. Every number here is a starting value: the
@@ -22,6 +25,10 @@ same caps, the same stakeholder, and runs interleaved in time.
 | 2 (MVP) | no-spec baseline + the 2 methods picked in roadmap 1.6 | Validate the harness, measure noise and cost, estimate variance |
 | 3 | baseline + every remaining method, cut by screening (§9) | The comparison |
 
+Eleven arms are available: ten methods and the no-spec baseline. AWS AI-DLC was added on 2026-12-22 as a
+candidate; it is the heaviest arm (about 8 stage gates before code in its Classic profile) and its engine refuses a
+gate without a recorded human turn, which the roadmap 2.2 spike must check (§5).
+
 Each arm is installed from its folder in `methodologies/` at its pinned version (`meta.yaml`). The run setup is
 frozen in a dated commit before each stage. Any deviation from the real method is listed in `meta.yaml`
 `deviations` and printed in the report.
@@ -38,7 +45,7 @@ frozen in a dated commit before each stage. Any deviation from the real method i
 | Network | Outbound access only to the Anthropic API | Templates are installed into the image when it's built, so nothing is fetched during a run |
 | Tools | Claude Code built-ins, **WebSearch and WebFetch denied** in every arm | Stops benchmark searching and contamination. PRP's "research the web" step is recorded as a deviation |
 | Permissions | All tools allowed inside the container (it's the sandbox) | Same for all arms |
-| Caps per item | 60 min wall time, US$15 token cost, 8 stakeholder interventions | Hitting a cap ends the run, which is scored as it stands |
+| Caps per item | 60 min wall time, US$15 token cost, 8 corrective interventions, 60 stakeholder turns | Hitting a cap ends the run, which is scored as it stands. The same caps for every arm; the cap-hit rate is reported per arm (§5) |
 | Language | Python 3.12, pytest | One language keeps task building affordable (open decision 9) |
 
 ## 4. Tasks
@@ -95,7 +102,7 @@ container** as a service the driver calls, so the hidden brief never enters the 
 | Answers | Only what was asked, from the brief, at most **2 facts per answer**. Otherwise: "I don't have that information; your call." It never proposes a design or code |
 | Approvals | **Rubric approver** (open decision 4). A spec, plan or task list passes if it contradicts no fact and covers every must-have fact. A rejection returns a reason code and the fact IDs |
 | Verify pass | A second call checks each reply against the disclosure rules. If a reply breaks them, it is regenerated once, then replaced by the fallback |
-| Stop rules | At most 8 interventions per item. A third rejection on the same issue ends the run |
+| Stop rules | At most 8 **corrective** interventions (rejections and corrections) per item, and a third rejection on the same issue ends the run. Questions and approvals a method's own workflow asks for are counted and priced (§6) but not capped, because gate count is part of the method; a guard of 60 stakeholder turns per item stops runaway loops |
 | Model | `claude-sonnet-5-5`, pinned, fixed prompt, recorded in every run |
 | Sensitivity | A rerun of about 25% of the grid with a second simulator: a non-Anthropic model if the owner provides a key, otherwise `claude-haiku-5-5`. Plus a **rubber-stamp** run on a small subset to bound how much the gates themselves matter |
 
@@ -111,6 +118,11 @@ second-family sensitivity run measures the effect if the owner provides a second
 | approval | the rubric |
 | "go" or "continue" | automatic continue |
 | per-task review | automatic continue; logged as an intervention of type review |
+
+Every stakeholder reply reaches the agent as a user turn or as the answer to its question tool, never through a flag
+that switches a method's human checks off. For AI-DLC this means `AIDLC_UNATTENDED` and
+`AIDLC_SKIP_HUMAN_PRESENCE_GUARD` stay unset; the dossier lists this as a deviation (the guard proves a reply came,
+not who wrote it).
 
 **Leakage audit** (logged on every turn and reported per arm):
 - share of brief facts disclosed;
@@ -139,7 +151,7 @@ An arm whose leakage differs clearly from the others is flagged in the report.
 
 ## 7. Repetitions and execution
 
-1. **Runs per cell:** K = 5 in Stage 0, K = 3 from Stage 1 on.
+1. **Runs per cell:** K = 3 from Stage 1 on. Stage 0 runs 2 single episodes.
 2. **Blocking:** all arms of one item run back to back in random order, and blocks spread over several days.
    This guards against model drift and cache effects.
 3. **Isolation:** a fresh container per run, with hidden tests uploaded after the agent exits. Chain steps
@@ -186,8 +198,8 @@ Phase 2 results are **pilot results** and labelled as such: they estimate varian
 
 | Stage | Grid | Purpose | Exit criterion |
 |-------|------|---------|----------------|
-| 0. Smoke and A/A | 2 dev tasks × baseline × K=5, run twice (20 episodes) | Check containers, hidden-test upload, stakeholder, chain carry-over, cost logging; measure pure rerun noise | Infra failures under 2%; the two A/A runs agree within noise; cost per episode measured |
-| 1. Variance pilot (Phase 2) | 8 items × 3 arms × K=3 (72 episodes) | Estimate between-item variance ω², within-item variance σ², between-arm correlation, cost per episode, leakage; find broken or saturated items | Every item solved by some arm and not saturated in all; leakage comparable across arms |
+| 0. Smoke | 2 dev tasks × baseline × 1 (2 episodes) | Check containers, hidden-test upload, stakeholder, chain carry-over, cost logging; measure cost per episode and, on the owner's plan, the share of the weekly limit one episode uses | Both episodes finish without infra failure; cost and plan share per episode measured |
+| 1. Variance pilot (Phase 2) | 8 items × 3 arms × K=3 (72 episodes) | Estimate between-item variance ω², within-item variance σ² (rerun noise comes from the baseline's 3 repeats, replacing a separate A/A pair), between-arm correlation, cost per episode, leakage; find broken or saturated items | Infra failures under 2%; every item solved by some arm and not saturated in all; leakage comparable across arms |
 | 2. Screening (Phase 3, if needed) | Successive halving on new items | Cut arms clearly dominated on both cost and partial credit until the grid fits the budget | Decision recorded in `docs/decisions/` before Stage 3 |
 | 3. Confirmatory (Phase 3) | Remaining arms × about 30 fresh items × K=3 | The pre-registered test | — |
 
@@ -195,6 +207,10 @@ Phase 2 results are **pilot results** and labelled as such: they estimate varian
 n = 7.84·(ω² + 2σ²/K)/δ². With the report's placeholder values, 30 items at K=3 detect gaps of about 22 points
 in binary success. Partial credit and cost are the outcomes expected to separate arms. Pilot items are not
 reused in Stage 3 if they were inspected or tuned on.
+
+**Sequential stopping (Stage 3):** results are analysed after each block of items. An arm-vs-baseline contrast stops
+early when its posterior is decisive or clearly futile, under a rule fixed in the pre-registration (§8). Published
+re-analyses suggest this saves 20–40% of the confirmatory grid.
 
 **Tuning budget:** each arm gets the same capped glue-prompt tuning, at most 2 hours, on development tasks only.
 The configuration is then frozen.
@@ -221,11 +237,16 @@ about 40%. On Sonnet 5.5, halve these. Stage 0 replaces the estimate with measur
 
 | Stage | Episodes | Opus 5.5 | Sonnet 5.5 |
 |-------|----------|----------|------------|
-| 0 | 20 | ≈ $100 | ≈ $50 |
+| 0 | 2 | ≈ $10 | ≈ $5 |
 | 1 | 72 | ≈ $460 | ≈ $230 |
-| Phase 2 total, + 30% for reruns and the simulator | 92 | **≈ $730** | **≈ $370** |
+| Phase 2 total, + 30% for reruns and the simulator | 74 | **≈ $610** | **≈ $300** |
 | 3, if screening leaves 6 arms × 30 items × K=3 | 540 | ≈ $3,600 | ≈ $1,800 |
-| 3, all 10 arms with no screening | 900 | ≈ $6,000 | ≈ $3,000 |
+| 3, all 11 arms with no screening | 990 | ≈ $6,750 | ≈ $3,400 |
+
+**On the owner's Claude Code plan** the marginal cost is $0 within the plan's limits (cost study; PR #10). Stage 0
+measures the share of the weekly limit one episode uses, and that number decides whether Stage 1 fits in 2–4 weeks
+on the current plan, on a higher tier for a month, or on the API at the prices above. Sequential stopping (§9) can
+cut the Stage 3 rows by a further 20–40%.
 
 **Spending rules:** every stage needs the owner's explicit go-ahead before it starts (`AGENTS.md`), and the
 owner launches its batches. The harness enforces the per-item cap (§3), computed from tokens at the price sheet,
@@ -257,7 +278,8 @@ and, on an API key, a per-stage cap equal to the approved budget.
 | Contamination | Construct, external | Tasks written after the cutoff and kept in a private repo; web tools denied; holdout split |
 | Model drift | Conclusion | Pinned versions; arms interleaved in blocks over several days |
 | Shared state, cache order | Internal | Fresh container per run; hidden tests uploaded after; cost reported with and without cache discounts |
-| Infrastructure noise | Internal | Fixed resources; infra failures rerun and reported; A/A stage |
+| Infrastructure noise | Internal | Fixed resources; infra failures rerun and reported; rerun noise estimated from the baseline's repeats |
+| Heavy methods hit caps by design | Internal, construct | Questions and approvals are not capped, only corrective interventions; time and cost caps identical for all arms; cap-hit rate reported per arm |
 | Agent's own tests as grader | Construct | Never; reported only through mutation score |
 | Low power, many metrics | Conclusion | One primary metric and contrast family; Holm correction; achieved MDE reported; Phase 2 labelled pilot |
 | Generalising beyond one agent | External | Results stated as conditional on the pinned agent and model |
@@ -268,10 +290,10 @@ and, on an API key, a per-stage cap equal to the approved budget.
 |-------------|-------------------------|
 | 2.0 (owner) | Docker Desktop; a subscription token from `claude setup-token` (no API key needed for the owner's runs); optionally a second provider's key for the simulator sensitivity run |
 | 2.1 | Schemas for run records (§7) and tasks (§4.1) |
-| 2.2 | Fixed conditions (§3), caps, network allowlist, denied web tools, gate mapping (§5); both driver backends (`plan`: `claude -p` with streamed JSON; `api`: Agent SDK); token redaction |
+| 2.2 | Fixed conditions (§3), caps, network allowlist, denied web tools, gate mapping (§5); both driver backends (`plan`: `claude -p` with streamed JSON; `api`: Agent SDK); token redaction; the spike also checks, on both backends, that stakeholder answers count as human turns for AI-DLC |
 | 2.4 | 2 development tasks + 6 pilot tasks (8 items) to §4 rules, in the private task repository |
 | 2.5 | Stakeholder rules, verify pass and leakage logging (§5) |
 | 2.6 | Metrics (§6) and analysis (§8). The analysis libraries (PyMC/Bambi or equivalent) are added to `tech-stack.md` in that change |
-| 2.7 | Stage 0 then Stage 1 (§9), each after the owner approves its budget |
+| 2.7 | Stage 0 (2 episodes) then Stage 1 (§9), each after the owner approves its budget |
 
 Roadmap 1.6 picks the two methods and updates rows 2.3 and 2.4 to match these numbers.

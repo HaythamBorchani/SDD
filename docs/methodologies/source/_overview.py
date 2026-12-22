@@ -2,7 +2,7 @@ OVERVIEW = {
     "eyebrow": "SDD Bench · methodology dossiers · pinned December 2026",
     "title": "Spec-driven development methodologies",
     "lead": (
-        "Nine spec-driven development methods and a no-spec control, each described as a method you can apply "
+        "Ten spec-driven development methods and a no-spec control, each described as a method you can apply "
         "and as a template the benchmark can run with a fixed headless Claude Code."
     ),
     "evidence": [

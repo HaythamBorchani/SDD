@@ -2,7 +2,7 @@
 
 # Spec-driven development methodologies
 
-Nine spec-driven development methods and a no-spec control, each described as a method you can apply and as a template the benchmark can run with a fixed headless Claude Code.
+Ten spec-driven development methods and a no-spec control, each described as a method you can apply and as a template the benchmark can run with a fixed headless Claude Code.
 
 Open [index.html](index.html) for the HTML version, or [slides/index.html](slides/index.html) for the overview deck (arrow keys to navigate, `P` or browser print for PDF).
 
@@ -17,6 +17,7 @@ Open [index.html](index.html) for the HTML version, or [slides/index.html](slide
 | Superpowers | v7.0.2 (2026-11-03) | Execution discipline | [superpowers.md](superpowers.md) | [html](html/superpowers.html) | [slides](slides/superpowers.html) |
 | PRP / context engineering | Cole Medin template, last push 2026-03-16 (pin a commit); Wirasm original, pushed 2026-10-02 (no releases) | Execution discipline | [prp.md](prp.md) | [html](html/prp.html) | [slides](slides/prp.html) |
 | Anthropic's Claude Code workflow | Claude Code best-practices page as of 2026-12-10 (archive a copy) | Baseline | [anthropic.md](anthropic.md) | [html](html/anthropic.html) | [slides](slides/anthropic.html) |
+| AWS AI-DLC (AI-Driven Development Life Cycle) | v2.12.0 (2026-12-09), Classic profile | Ceremonial pipeline | [aidlc.md](aidlc.md) | [html](html/aidlc.html) | [slides](slides/aidlc.html) |
 | No-spec control | — | Baseline | [no-spec.md](no-spec.md) | [html](html/no-spec.html) | [slides](slides/no-spec.html) |
 
 ## Comparison matrix
@@ -32,6 +33,7 @@ Open [index.html](index.html) for the HTML version, or [slides/index.html](slide
 | Superpowers | Spec-first | Design doc + exact-code tasks | 2 (design, plan) | Strict red-green-refactor | Review Focus → tests | None beyond the repo | New plan per feature |
 | PRP | Spec-first | Dense structured prompt | Informal PRP review | Executable validation loop | None | CLAUDE.md + examples/ | New PRP per feature |
 | Anthropic | Spec-first | Free prose | 1 (interview) | Subagent checks every requirement | None | CLAUDE.md | New spec per task |
+| AI-DLC | Spec-first, one record per intent | Questions files, requirements, stories, ADRs, Unit graph | About 8 stage gates in Classic + Plan Approval per Unit | Recorded verification command at each Unit checkpoint; Build and Test | Phase-boundary checks; 145-event audit trail | `aidlc/…/memory/` team and project rules | New intent, or jump back to reopen stages |
 | No-spec control | None | Task text only | 0 (optional questions) | Whatever the agent does by default | None | CLAUDE.md | — |
 
 ## What the evidence says
