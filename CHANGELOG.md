@@ -21,6 +21,19 @@ directly under the date heading.
 -->
 
 
+## 2026-12-22 (protocol update)
+
+- Updated the evaluation protocol (`docs/protocol.md`) with the cost study's changes: the separate A/A stage is
+  folded into the pilot (Stage 0 is now a 2-episode smoke test), Stage 0 measures how much of the owner's plan
+  limit one episode uses, and Stage 3 gets a pre-registered sequential stopping rule. Phase 2 drops from 92 to
+  74 episodes (about $610 on Opus 5.5, $300 on Sonnet 5.5, or $0 extra on the owner's plan).
+- AI-DLC is listed as a candidate arm (eleven arms in all), and the no-screening Phase 3 row is repriced for it.
+- The intervention cap now counts only corrective interventions (rejections, corrections). Questions and
+  approvals a method asks for are counted and priced but not capped, so gate-heavy methods are not cut off by
+  design; a 60-turn guard stops runaway loops.
+
+**Deviations from spec:** none.
+
 ## 2026-12-22 (AI-DLC)
 
 - Added AWS AI-DLC (AI-Driven Development Life Cycle) v2.12.0 as a tenth method: a dossier (Markdown, HTML,
@@ -112,3 +125,17 @@ correctly refuses. BMAD's `npx skills add …#v7.2.1` step was run by hand and i
 
 **Deviations from spec:** none.
 **Lessons → constitution:** none yet. Protocol §9 and §10 edits wait for the review of PR #9.
+
+## 2026-12-11 (protocol)
+
+- Wrote the evaluation protocol (`docs/protocol.md`): fixed conditions for every arm, task rules and strata,
+  the fact-brief stakeholder, primary and secondary metrics, the analysis model, the four stages with exit
+  criteria, and a budget (Phase 2 about $730 on Opus 5.5, about $370 on Sonnet 5.5).
+- Settled the ten open decisions from the evaluation report.
+- Scored tasks will live in a separate private repository, because this repository is now public.
+- WebSearch and WebFetch are denied to every arm, to prevent contamination.
+
+**Deviations from spec:** the simulator defaults to a different Claude model rather than a different model
+family (one API key); a second-family sensitivity run covers it when a second key is available.
+**Lessons → constitution:** none yet. The analysis libraries are added to `tech-stack.md` with roadmap 2.6.
+**Next:** roadmap 1.6, pick the first two methods and replan Phase 2 with the protocol's numbers.

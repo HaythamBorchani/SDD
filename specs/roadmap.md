@@ -18,8 +18,8 @@ Everything needed to benchmark is written down before any harness code exists.
 | 1.3   | Methodology dossiers: one document per methodology to benchmark (Markdown, HTML and slides). Each gives the pinned version, workflow step by step, artifacts, human gates, and exactly how to run it headless with the fixed agent (files to install, prompts per step, gate policy) | done | `docs/methodologies/` |
 | 1.4   | Benchmark harness options: document Harbor, Inspect AI and a custom runner (isolation, agent support, multi-step tasks, cost) and pick one. Decided: Harbor + Claude Agent SDK driver; stakeholder outside the container; local Docker first | done | `docs/harness/`, `docs/decisions/` |
 | 1.4b  | Ready-to-use templates: every method installable at its pinned version with one command, plus a prompt sheet per method | done | `methodologies/` |
-| 1.5   | Evaluation protocol: task suite design, metrics, simulated stakeholder, runs per cell, analysis plan, pilot plan and budget; settle the open decisions from 1.2 | current | `docs/protocol.md` |
-| 1.6   | Pick the first two methodologies to benchmark and replan Phases 2–4                            | planned | —                    |
+| 1.5   | Evaluation protocol: task suite design, metrics, simulated stakeholder, runs per cell, analysis plan, pilot plan and budget; settle the open decisions from 1.2 | done | `docs/protocol.md` |
+| 1.6   | Pick the first two methodologies to benchmark and replan Phases 2–4                            | current | —                    |
 
 **Phase 1 is done when** every methodology to benchmark has a dossier, the harness is chosen,
 and the evaluation protocol is written.

@@ -23,6 +23,7 @@ SOURCES = [
     "specs/mission.md", "specs/tech-stack.md", "specs/roadmap.md", "AGENTS.md", "CHANGELOG.md",
     *sorted(str(p.relative_to(REPO)).replace("\\", "/") for p in (DOCS / "decisions").glob("*.md")),
     "docs/harness/harness-options.md",
+    "docs/protocol.md",
     *sorted(str(p.relative_to(REPO)).replace("\\", "/") for p in (DOCS / "research").rglob("*.md")),
     "methodologies/README.md",
     *sorted(str(p.relative_to(REPO)).replace("\\", "/") for p in (REPO / "backlog").glob("2*.md")),
@@ -219,7 +220,7 @@ def hub(mapping: dict[Path, Path]) -> str:
 <div class="callout"><strong>Current roadmap row:</strong> {' · '.join(inline(c[0] + ' ' + c[1], REPO / 'specs/roadmap.md', mapping, out) for c in cur) or 'none'}</div>
 <h3>Waiting on the owner</h3><ul>
 <li><strong>Install Docker Desktop</strong> (Linux containers): the benchmark harness runs every trial in a container, and Docker is not installed on this machine (roadmap 2.0).</li>
-<li><strong>Anthropic API key and budget</strong> for paid benchmark runs, needed from roadmap 2.7 (the pilot).</li>
+<li><strong>Anthropic API key and budget</strong> for paid benchmark runs, needed from roadmap 2.7 (the pilot). Phase 2 is estimated at about $730 on Opus 5.5 or $370 on Sonnet 5.5; <strong>choose the agent model</strong> (protocol §10).</li>
 <li>Review and merge open pull requests.</li></ul></section>
 
 <section><h2>Decisions</h2><ul>{dec_items}</ul></section>
@@ -232,6 +233,7 @@ def hub(mapping: dict[Path, Path]) -> str:
 <div class="card c-ceremonial"><span class="eyebrow">Use</span><a class="title" href="{rel('methodologies/README.md')}">Ready-to-use templates</a><span>Install any method into your repo at its pinned version with one command, then follow its prompt sheet.</span><span class="cardlinks"><a href="{rel('methodologies/kiro/PROMPTS.md')}">example: Kiro prompts</a></span></div>
 <div class="card c-anchored"><span class="eyebrow">Research</span><a class="title" href="{rel('docs/research/reports/SDD methodologies literature review.md')}">Literature review</a><span>The SDD methods as of December 2026, pinned versions, taxonomy, evidence, recommended benchmark arms.</span></div>
 <div class="card c-anchored"><span class="eyebrow">Research</span><a class="title" href="{rel('docs/research/reports/Evaluating SDD methodologies.md')}">How to evaluate SDD methods</a><span>Task design, metrics, simulated stakeholder, statistics, threats to validity, recommended protocol.</span></div>
+<div class="card c-execution"><span class="eyebrow">Protocol</span><a class="title" href="{rel('docs/protocol.md')}">Evaluation protocol</a><span>How every benchmark runs: fixed conditions, tasks, simulated stakeholder, metrics, analysis, stages and budget.</span></div>
 <div class="card c-anchored"><span class="eyebrow">Research</span><a class="title" href="{rel('docs/research/2026-12-13-benchmark-cost-options.md')}">Least-costly ways to run the benchmark</a><span>Fourteen cost options ranked by savings and validity, plan sizing, and the recommended $0-marginal path.</span><span class="cardlinks"><a href="cost-options.html">explained visually</a></span></div>
 <div class="card c-execution"><span class="eyebrow">Harness</span><a class="title" href="{rel('docs/harness/harness-options.md')}">Benchmark harness options</a><span>Harbor, Inspect AI, a custom Agent SDK runner and the chosen hybrid, against ten needs.</span></div>
 <div class="card c-anchored"><span class="eyebrow">Ideas</span><a class="title" href="feature-ideas.html">Feature ideas without the full harness</a><span>14 cheaper ways to get evidence, plus library and guardrail features, rated and with a recommendation. For review, not planned.</span><span class="cardlinks"><a href="{rel('backlog/2026-12-13-feature-ideas.md')}">full note</a></span></div>
