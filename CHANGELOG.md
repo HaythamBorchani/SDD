@@ -21,6 +21,19 @@ directly under the date heading.
 -->
 
 
+## 2026-12-22 (protocol update)
+
+- Updated the evaluation protocol (`docs/protocol.md`) with the cost study's changes: the separate A/A stage is
+  folded into the pilot (Stage 0 is now a 2-episode smoke test), Stage 0 measures how much of the owner's plan
+  limit one episode uses, and Stage 3 gets a pre-registered sequential stopping rule. Phase 2 drops from 92 to
+  74 episodes (about $610 on Opus 5.5, $300 on Sonnet 5.5, or $0 extra on the owner's plan).
+- AI-DLC is listed as a candidate arm (eleven arms in all), and the no-screening Phase 3 row is repriced for it.
+- The intervention cap now counts only corrective interventions (rejections, corrections). Questions and
+  approvals a method asks for are counted and priced but not capped, so gate-heavy methods are not cut off by
+  design; a 60-turn guard stops runaway loops.
+
+**Deviations from spec:** none.
+
 ## 2026-12-22 (AI-DLC)
 
 - Added AWS AI-DLC (AI-Driven Development Life Cycle) v2.12.0 as a tenth method: a dossier (Markdown, HTML,
