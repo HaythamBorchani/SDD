@@ -20,6 +20,29 @@ Omit any bold line that has nothing to say. Work not tied to a feature goes as p
 directly under the date heading.
 -->
 
+
+## 2026-12-22 (AI-DLC)
+
+- Added AWS AI-DLC (AI-Driven Development Life Cycle) v2.12.0 as a tenth method: a dossier (Markdown, HTML,
+  slides) and a template, `python methodologies/instantiate.py aidlc <repo>`, which runs the upstream
+  `aidlc config` and pins the project to 2.12.0. The benchmark arm uses the Classic profile (Inception and
+  Construction, ending at Build and Test), with Express as its gate-free ablation.
+- It is a candidate arm only; row 1.6 decides whether it is benchmarked.
+
+**Lessons → constitution:** AI-DLC's gates need a recorded human turn. The row 2.2 harness spike must also check
+whether answers given through the Agent SDK's question picker count as one, or whether the stakeholder has to
+reply as a plain user turn.
+
+## 2026-12-13 (feature ideas)
+
+- Brainstormed 14 features that get evidence without the full benchmark harness, after the owner flagged it as
+  likely too costly and unrealistic (`backlog/2026-12-13-feature-ideas.md`, visual summary in
+  `docs/feature-ideas.html`). Each is rated on cost, effort, strength of evidence and value today.
+- Recommended: measure real work from Claude Code transcripts, score specs, and keep a small benchmark without
+  Docker; add method-enforcing hooks and an upstream tracker as quick wins. Nothing is on the roadmap yet;
+  adopting it would change the mission's scope.
+- The hub now renders dated `backlog/` notes and links the ideas page.
+
 ## 2026-12-11
 
 - Wrote the project constitution: SDD Bench, a library of spec-driven development methodologies packaged as templates plus a harness to benchmark them with a fixed coding agent.
@@ -70,6 +93,25 @@ correctly refuses. BMAD's `npx skills add …#v7.2.1` step was run by hand and i
 
 **Deviations from spec:** none.
 **Lessons → constitution:** none.
+
+## 2026-12-13
+
+- Studied the least-costly ways to run the benchmark (`docs/research/2026-12-13-benchmark-cost-options.md`).
+  The study ranks 14 options by savings and validity cost, gives a way to size runs against the owner's plan
+  limits, and recommends a path with $0 marginal cost: harness on the fake agent, pilot on the owner's plan,
+  free research credits before Phase 3.
+- Plan limits and prices were checked on Anthropic's pages. A claimed separate monthly pool for headless use
+  could not be confirmed and is not relied on.
+- Added hosted open-weight models to the cost study, after the owner asked why they had been dismissed.
+  DeepSeek V4 Pro on DeepSeek's API would cost about $80–160 for Phase 2. It scores 96.4% on Vals.ai's
+  SWE-bench Verified run, against Claude Opus 5's 97.0%, and it runs inside Claude Code through an
+  Anthropic-compatible endpoint. It is recommended for screening and as a second-model check. Free tiers, and
+  local models on the owner's laptop, stay rejected for scoring.
+- `docs/cost-options.html` explains the options visually: a cost chart, verdict cards, a decision flow and the
+  recommended path.
+
+**Deviations from spec:** none.
+**Lessons → constitution:** none yet. Protocol §9 and §10 edits wait for the review of PR #9.
 
 ## 2026-12-11 (protocol)
 
