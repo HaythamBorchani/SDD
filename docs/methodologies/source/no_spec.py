@@ -1,5 +1,5 @@
 METHOD = {
-    "order": 10,
+    "order": 11,
     "id": "no-spec",
     "short": "No-spec control",
     "name": "No-spec control",

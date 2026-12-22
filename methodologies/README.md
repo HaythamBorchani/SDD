@@ -23,6 +23,7 @@ Then follow the method's prompt sheet.
 | `superpowers` | skills fetched from git, plus a rules file | v7.0.2 | git | [PROMPTS](superpowers/PROMPTS.md) |
 | `prp` | commands and templates fetched from git | a2d84b0 | git | [PROMPTS](prp/PROMPTS.md) |
 | `anthropic` | files written here (interview, build, review) | page 2026-12-10 | — | [PROMPTS](anthropic/PROMPTS.md) |
+| `aidlc` | upstream `aidlc config` (Classic profile) | v2.12.0 | aidlc CLI, git | [PROMPTS](aidlc/PROMPTS.md) |
 | `no-spec` | a rules file with project facts only | — | — | [PROMPTS](no-spec/PROMPTS.md) |
 
 Where files go:

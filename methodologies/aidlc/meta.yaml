@@ -1,0 +1,48 @@
+id: aidlc
+name: AWS AI-DLC (AI-Driven Development Life Cycle), Classic profile
+dossier: docs/methodologies/aidlc.md
+upstream:
+  source: https://github.com/awslabs/aidlc-workflows
+  version: v2.12.0 (2026-12-09)
+  licence: MIT-0
+  checked: 2026-12-22
+prerequisites:
+  - tool: aidlc
+    install: >-
+      macOS/Linux/WSL: curl -fsSL https://github.com/awslabs/aidlc-workflows/releases/download/v2.12.0/install.sh | sh ;
+      Windows: irm https://github.com/awslabs/aidlc-workflows/releases/download/v2.12.0/install.ps1 | iex
+  - {tool: git, install: "https://git-scm.com/downloads"}
+install:
+  - run:
+      argv: [aidlc, config, --harness, "{agent}", --yes]
+  - run:
+      argv: [aidlc, config, --pin, "2.12.0", --yes]
+phases:
+  - name: Start an intent
+    prompt: "/aidlc classic <what to build>"
+    gate: "The plan it shows (stages and gates) matches the work."
+  - name: Practices Discovery
+    prompt: "(runs as the first Inception stage)"
+    gate: "Answer the interview; approve the practices it records."
+  - name: Requirements Analysis
+    prompt: "(next stage; answer its questions file)"
+    gate: "Every question answered; requirements match what you want."
+  - name: User Stories
+    prompt: "(next stage, when the work is user-facing)"
+    gate: "Stories cover the requirements."
+  - name: Domain and contract design
+    prompt: "(next stages)"
+    gate: "Components, decisions and contracts are sound."
+  - name: Units and delivery planning
+    prompt: "(next stages)"
+    gate: "Units and dependencies make sense; the verification command really runs your tests."
+  - name: Build each Unit
+    prompt: "(Construction, one Unit at a time)"
+    gate: "Approve each Unit's code plan; checkpoint unless you chose Continue automatically."
+  - name: Build and Test
+    prompt: "(last stage)"
+    gate: "Tests pass across all Units."
+deviations:
+  - "Nothing is authored here: the upstream installer writes everything. It overwrites .claude/settings.json, .mcp.json and a .gitignore block (use --force on an existing project)."
+  - "The project is pinned to 2.12.0 with aidlc config --pin; the aidlc command on your machine must be able to install that release."
+next: "Commit the files AI-DLC wrote, open Claude Code and run /aidlc classic <what to build>."
