@@ -13,8 +13,8 @@
 
 ## 3. Headless steps as data
 
-- [ ] 3.1 Write tests: each pilot arm's `meta.yaml` loads into the headless-steps model; placeholders render with brief and facts; an arm without a `headless` section is reported as not runnable; `instantiate.py` still validates the edited files. Confirm they fail
-- [ ] 3.2 Add the headless model and the `headless` sections for spec-kit, openspec and no-spec; verify the tests pass and the existing methodology tests still pass
+- [x] 3.1 Write tests: each pilot arm's `meta.yaml` loads into the headless-steps model; placeholders render with brief and facts; an arm without a `headless` section is reported as not runnable; `instantiate.py` still validates the edited files. Confirm they fail
+- [x] 3.2 Add the headless model and the `headless` sections for spec-kit, openspec and no-spec; verify the tests pass and the existing methodology tests still pass
 
 ## 4. Agent call and fake agent
 
