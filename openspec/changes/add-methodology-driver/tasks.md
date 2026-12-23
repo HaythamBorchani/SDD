@@ -2,8 +2,8 @@
 
 ## 1. Move the agent call into the driver
 
-- [ ] 1.1 Point the agent-call tests at `sddbench.driver.backend` and confirm they fail (module missing).
-- [ ] 1.2 Move `pilot/agent.py` to `driver/backend.py` with a `DriverError` base, and update the pilot's imports.
+- [x] 1.1 Point the agent-call tests at `sddbench.driver.backend` and confirm they fail (module missing).
+- [x] 1.2 Move `pilot/agent.py` to `driver/backend.py` with a `DriverError` base, and update the pilot's imports.
   Verify: the full suite passes.
 
 ## 2. Stakeholders

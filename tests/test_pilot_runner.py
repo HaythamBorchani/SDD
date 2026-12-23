@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 from conftest import REPO, write
 
-from sddbench.pilot.agent import Usage
+from sddbench.driver.backend import Usage
 from sddbench.pilot.models import load_arm, load_task
 from sddbench.pilot.prices import cost_usd, estimate_usd
 from sddbench.pilot.runner import GATE_REPLY, RunSettings, execute, prepare_workspace

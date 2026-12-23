@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from sddbench.pilot.agent import AgentStartError, call_agent
+from sddbench.driver.backend import AgentStartError, call_agent
 
 
 def call(command, tmp_path: Path, **kwargs):

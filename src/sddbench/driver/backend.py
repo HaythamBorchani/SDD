@@ -11,14 +11,14 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from sddbench.pilot.errors import PilotError
+from sddbench.driver.errors import DriverError
 
 log = logging.getLogger(__name__)
 
 DENIED_TOOLS = ["WebSearch", "WebFetch"]
 
 
-class AgentStartError(PilotError):
+class AgentStartError(DriverError):
     """The agent executable could not be started."""
 
 

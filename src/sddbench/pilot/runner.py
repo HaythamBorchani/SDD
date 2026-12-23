@@ -19,7 +19,7 @@ from typing import TYPE_CHECKING, Literal
 
 from pydantic import BaseModel
 
-from sddbench.pilot.agent import AgentResult, AgentStartError, Usage, call_agent
+from sddbench.driver.backend import AgentResult, AgentStartError, Usage, call_agent
 from sddbench.pilot.errors import PilotError
 from sddbench.pilot.models import Arm, Task, render
 from sddbench.pilot.prices import cost_usd
