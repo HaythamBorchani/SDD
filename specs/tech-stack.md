@@ -61,7 +61,7 @@ SDD/
 │   ├── cli.py             ← Typer entry point
 │   ├── schemas/           ← Pydantic schemas for methodology and task folders (`sddbench validate`)
 │   ├── harbor_agent.py    ← custom Harbor agent: installs the methodology template, starts the driver
-│   ├── driver/            ← runs a methodology's phases through the Claude Agent SDK, routes gates
+│   ├── driver/            ← runs a methodology's headless steps through Claude Code (`claude -p`; Agent SDK backend later), routes gates to the stakeholder
 │   ├── stakeholder/       ← simulated human service (runs outside the container) answering from the hidden brief
 │   ├── metrics/           ← scoring from a finished workspace + transcript
 │   └── report/            ← aggregation and report rendering
@@ -79,7 +79,7 @@ SDD/
    adding one never needs a change in `src/`.
 2. **Hidden stays hidden.** Neither `tasks/*/tests/` nor `tasks/*/stakeholder/` is present in an agent workspace during the run.
    Scoring runs in a separate step after the agent has finished.
-3. **One place talks to the agent.** Only `src/sddbench/driver/` calls Claude Code (through the Agent SDK);
+3. **One place talks to the agent.** Only `src/sddbench/driver/` calls Claude Code (`claude -p` or the Agent SDK);
    it reads each methodology's phases and gates from its `meta.yaml`, never from code.
 4. **Every run is a record.** A run writes one JSON record (inputs, versions, seed, metrics, paths to transcript
    and workspace archive) to `results/`. Reports are computed from records only, never from live state.
