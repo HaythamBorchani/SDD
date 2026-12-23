@@ -28,8 +28,8 @@
 
 ## 6. Scoring, contamination and records
 
-- [ ] 6.1 Write tests: scoring a copy of a workspace with a partial solution gives the right passed/total and leaves the workspace unchanged; a transcript naming the task's test folder marks the run contaminated; a completed run writes a record with every required field. Confirm they fail
-- [ ] 6.2 Implement scoring, the contamination scan and the run record; verify the tests pass
+- [x] 6.1 Write tests: scoring a copy of a workspace with a partial solution gives the right passed/total and leaves the workspace unchanged; a transcript naming the task's test folder marks the run contaminated; a completed run writes a record with every required field. Confirm they fail
+- [x] 6.2 Implement scoring, the contamination scan and the run record; verify the tests pass
 
 ## 7. CLI and report
 

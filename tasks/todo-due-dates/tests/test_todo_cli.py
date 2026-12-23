@@ -106,7 +106,7 @@ def test_empty_title_is_rejected(todo):
 
 
 def test_done_with_an_unknown_id_fails(todo):
-    todo("add", "Buy milk")
+    assert todo("add", "Buy milk").returncode == 0
     result = todo("done", "7")
     assert result.returncode == 1
     assert result.stderr.strip()

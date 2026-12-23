@@ -12,8 +12,9 @@ import tempfile
 import time
 from contextlib import redirect_stderr, redirect_stdout
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 from pathlib import Path
-from typing import Literal
+from typing import TYPE_CHECKING, Literal
 
 from pydantic import BaseModel
 
@@ -21,6 +22,9 @@ from sddbench.pilot.agent import AgentResult, AgentStartError, Usage, call_agent
 from sddbench.pilot.errors import PilotError
 from sddbench.pilot.models import Arm, Task, render
 from sddbench.pilot.prices import cost_usd
+
+if TYPE_CHECKING:
+    from sddbench.pilot.record import RunRecord
 
 log = logging.getLogger(__name__)
 
@@ -173,3 +177,52 @@ def execute(arm: Arm, task: Task, workspace: Path, transcripts: Path, settings: 
     finally:
         run.wall_seconds = time.monotonic() - started
     return run
+
+
+def _runner_commit() -> str:
+    done = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=Path(__file__).resolve().parent,
+                          capture_output=True, text=True)
+    return done.stdout.strip() or "unknown"
+
+
+def run_once(arm_id: str, task_id: str, rep: int, settings: RunSettings, *, tasks_dir: Path,
+             results_dir: Path) -> RunRecord:
+    """Install, drive, score and record one run."""
+    from sddbench.pilot.models import load_arm, load_task
+    from sddbench.pilot.record import RunRecord, write_record
+    from sddbench.pilot.scoring import is_contaminated, score
+
+    arm = load_arm(settings.methods_dir, arm_id)
+    task = load_task(tasks_dir, task_id)
+    started = datetime.now(timezone.utc)
+    run_id = f"{started:%Y%m%dT%H%M%SZ}-{arm_id}-{task_id}-r{rep}"
+    run_dir = settings.work_root / run_id
+    transcripts = run_dir / "transcripts"
+    execution = Execution()
+    workspace = run_dir / "workspace"
+    try:
+        workspace = prepare_workspace(arm, task, settings, run_id=run_id)
+        execution = execute(arm, task, workspace, transcripts, settings)
+    except InstallError as exc:
+        execution.outcome, execution.message = "infra_failure", str(exc)
+    passed = total = 0
+    contaminated = False
+    if execution.outcome != "infra_failure":
+        result = score(workspace, task, run_dir / "score")
+        passed, total = result.passed, result.total
+        contaminated = is_contaminated(sorted(transcripts.glob("*.jsonl")), task)
+    usage = execution.usage
+    record = RunRecord(
+        run_id=run_id, arm=arm.id, arm_version=arm.version, task=task.id, rep=rep, outcome=execution.outcome,
+        message=execution.message, started_at=started.isoformat(), wall_seconds=round(execution.wall_seconds, 1),
+        model=execution.model or settings.model, agent_version=execution.agent_version,
+        runner_commit=_runner_commit(), gate_reply=GATE_REPLY, calls=execution.calls,
+        tokens={"input": usage.input, "cache_write": usage.cache_write, "cache_read": usage.cache_read,
+                "output": usage.output},
+        cost_usd=round(cost_usd(usage, settings.model), 4), turns=sum(c.num_turns for c in execution.calls),
+        interventions=execution.interventions, tests_passed=passed, tests_total=total,
+        partial_credit=round(passed / total, 4) if total else 0.0, resolved=total > 0 and passed == total,
+        contaminated=contaminated, workspace=str(workspace), transcripts_dir=str(transcripts))
+    write_record(record, results_dir)
+    log.info("run %s: %s, %d/%d hidden tests", run_id, record.outcome, passed, total)
+    return record
