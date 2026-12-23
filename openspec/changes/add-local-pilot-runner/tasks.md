@@ -18,8 +18,8 @@
 
 ## 4. Agent call and fake agent
 
-- [ ] 4.1 Add `tests/fixtures/fake_claude.py` (emits recorded stream-json, can write files, ask a question, report a usage limit or an error, and logs its argv and environment) and tests for the agent call: argument list, resume flag, token passed and API key removed, transcript kept, result parsed, missing binary reported. Confirm they fail
-- [ ] 4.2 Implement the agent call; verify the tests pass
+- [x] 4.1 Add `tests/fixtures/fake_claude.py` (emits recorded stream-json, can write files, ask a question, report a usage limit or an error, and logs its argv and environment) and tests for the agent call: argument list, resume flag, token passed and API key removed, transcript kept, result parsed, missing binary reported. Confirm they fail
+- [x] 4.2 Implement the agent call; verify the tests pass
 
 ## 5. Runner, gates, caps and outcomes
 

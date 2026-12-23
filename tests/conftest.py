@@ -35,3 +35,28 @@ def git(cwd: Path, *args: str) -> str:
         cwd=cwd, check=True, capture_output=True, text=True,
     )
     return out.stdout.strip()
+
+
+FAKE_CLAUDE = Path(__file__).resolve().parent / "fixtures" / "fake_claude.py"
+
+
+@pytest.fixture
+def fake_agent(tmp_path, monkeypatch):
+    """Point the agent at the fake CLI; returns (command, set_script, read_log)."""
+    import json
+
+    script = tmp_path / "fake-script.json"
+    log = tmp_path / "fake-log.jsonl"
+    monkeypatch.setenv("FAKE_CLAUDE_SCRIPT", str(script))
+    monkeypatch.setenv("FAKE_CLAUDE_LOG", str(log))
+    script.write_text(json.dumps([{}]), encoding="utf-8")
+
+    def set_script(turns):
+        script.write_text(json.dumps(turns), encoding="utf-8")
+
+    def read_log():
+        if not log.exists():
+            return []
+        return [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines()]
+
+    return [sys.executable, str(FAKE_CLAUDE)], set_script, read_log
