@@ -12,12 +12,12 @@
 
 ## 2. Task schema and the pilot task's Harbor files
 
-- [ ] 2.1 Write tests for the task check: the real pilot task passes, plus one test for each problem: missing
+- [x] 2.1 Write tests for the task check: the real pilot task passes, plus one test for each problem: missing
   `tests/test.sh`, missing Dockerfile, empty instruction, missing facts, id/folder mismatch, non-positive timeout,
   a gap in `steps/step-N`, a step without instruction. Also check that unknown Harbor keys are accepted. Add the
   verifier tests: reward 1 on the reference solution, 0 on an empty folder, skipped without `bash`. Confirm they
   fail.
-- [ ] 2.2 Implement `src/sddbench/schemas/task.py`, and add `tasks/todo-due-dates/environment/Dockerfile` and
+- [x] 2.2 Implement `src/sddbench/schemas/task.py`, and add `tasks/todo-due-dates/environment/Dockerfile` and
   `tasks/todo-due-dates/tests/test.sh`, until the tests in 2.1 pass.
 
 ## 3. Validate command and pilot loaders
