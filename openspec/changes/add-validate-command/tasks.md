@@ -22,11 +22,11 @@
 
 ## 3. Validate command and pilot loaders
 
-- [ ] 3.1 Write CLI tests for `sddbench validate`: exit 0 with one ok line per folder on the repository; non-zero
+- [x] 3.1 Write CLI tests for `sddbench validate`: exit 0 with one ok line per folder on the repository; non-zero
   exit with a line per folder when one methodology is broken (in a copied temp directory); `--methods-dir` and
   `--tasks-dir` are honoured. Confirm they fail.
-- [ ] 3.2 Implement `validate_all` and the `validate` command until 3.1 passes.
-- [ ] 3.3 Switch `load_arm` and `load_task` in the pilot to the shared schemas. Verify: all existing pilot tests
+- [x] 3.2 Implement `validate_all` and the `validate` command until 3.1 passes.
+- [x] 3.3 Switch `load_arm` and `load_task` in the pilot to the shared schemas. Verify: all existing pilot tests
   pass unchanged.
 
 ## 4. Finish

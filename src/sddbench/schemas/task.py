@@ -49,7 +49,9 @@ def _check_steps(folder: Path) -> list[str]:
     if not steps.is_dir():
         return []
     numbers = {int(m.group(1)) for p in steps.iterdir() if p.is_dir() and (m := STEP.fullmatch(p.name))}
-    problems = [f"steps/step-{n} is missing" for n in range(1, max(numbers, default=0) + 1) if n not in numbers]
+    problems = [
+        f"steps/step-{n} is missing" for n in range(1, max(numbers, default=0) + 1) if n not in numbers
+    ]
     problems += [
         f"steps/step-{n} has no instruction.md, or it is empty"
         for n in sorted(numbers)
@@ -67,7 +69,9 @@ def check_task(folder: Path) -> list[str]:
         try:
             meta = read_task_toml(folder)
             if meta.metadata.id != folder.name:
-                problems.append(f"metadata id '{meta.metadata.id}' does not match the folder name '{folder.name}'")
+                problems.append(
+                    f"metadata id '{meta.metadata.id}' does not match the folder name '{folder.name}'"
+                )
         except tomllib.TOMLDecodeError as exc:
             problems.append(f"task.toml cannot be read: {exc}")
         except ValidationError as exc:

@@ -130,7 +130,9 @@ def check_methodology(folder: Path, root: Path) -> list[str]:
     if not sheet.is_file():
         problems.append("PROMPTS.md is missing")
     else:
-        headings = [ln.lower() for ln in sheet.read_text(encoding="utf-8").splitlines() if ln.startswith("## ")]
+        headings = [
+            ln.lower() for ln in sheet.read_text(encoding="utf-8").splitlines() if ln.startswith("## ")
+        ]
         problems += [
             f"phase '{p.name}' has no section in PROMPTS.md"
             for p in meta.phases

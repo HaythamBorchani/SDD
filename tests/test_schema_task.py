@@ -18,7 +18,9 @@ def copy_task(tmp_path: Path, name: str = "todo-due-dates") -> Path:
     folder = tmp_path / name
     shutil.copytree(PILOT, folder, ignore=shutil.ignore_patterns("__pycache__"))
     toml = folder / "task.toml"
-    toml.write_text(toml.read_text(encoding="utf-8").replace('"todo-due-dates"', f'"{name}"'), encoding="utf-8")
+    toml.write_text(
+        toml.read_text(encoding="utf-8").replace('"todo-due-dates"', f'"{name}"'), encoding="utf-8"
+    )
     return folder
 
 
@@ -81,7 +83,7 @@ def test_unreadable_toml_is_reported(tmp_path: Path) -> None:
 def test_harbor_settings_we_do_not_read_are_accepted(tmp_path: Path) -> None:
     folder = copy_task(tmp_path)
     with (folder / "task.toml").open("a", encoding="utf-8") as f:
-        f.write('\n[environment]\ncpus = 4\nmemory_mb = 8192\nallow_internet = false\n')
+        f.write("\n[environment]\ncpus = 4\nmemory_mb = 8192\nallow_internet = false\n")
     edit_toml(folder, 'kind = "greenfield"', 'kind = "greenfield"\nauthor = "someone"')
     assert check_task(folder) == []
 
