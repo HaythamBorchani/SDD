@@ -24,6 +24,7 @@ SOURCES = [
     *sorted(str(p.relative_to(REPO)).replace("\\", "/") for p in (DOCS / "decisions").glob("*.md")),
     "docs/harness/harness-options.md",
     "docs/protocol.md",
+    "docs/pilot.md",
     *sorted(str(p.relative_to(REPO)).replace("\\", "/") for p in (DOCS / "research").rglob("*.md")),
     "methodologies/README.md",
     *sorted(str(p.relative_to(REPO)).replace("\\", "/") for p in (REPO / "backlog").glob("2*.md")),
@@ -234,6 +235,7 @@ def hub(mapping: dict[Path, Path]) -> str:
 <div class="card c-anchored"><span class="eyebrow">Research</span><a class="title" href="{rel('docs/research/reports/SDD methodologies literature review.md')}">Literature review</a><span>The SDD methods as of December 2026, pinned versions, taxonomy, evidence, recommended benchmark arms.</span></div>
 <div class="card c-anchored"><span class="eyebrow">Research</span><a class="title" href="{rel('docs/research/reports/Evaluating SDD methodologies.md')}">How to evaluate SDD methods</a><span>Task design, metrics, simulated stakeholder, statistics, threats to validity, recommended protocol.</span></div>
 <div class="card c-execution"><span class="eyebrow">Protocol</span><a class="title" href="{rel('docs/protocol.md')}">Evaluation protocol</a><span>How every benchmark runs: fixed conditions, tasks, simulated stakeholder, metrics, analysis, stages and budget.</span></div>
+<div class="card c-execution"><span class="eyebrow">Run</span><a class="title" href="{rel('docs/pilot.md')}">Pilot on your Claude Code plan</a><span>Docker-free smoke test of Spec Kit, OpenSpec and no-spec on one task: setup, commands, safety, how to read the report.</span></div>
 <div class="card c-anchored"><span class="eyebrow">Research</span><a class="title" href="{rel('docs/research/2026-12-13-benchmark-cost-options.md')}">Least-costly ways to run the benchmark</a><span>Fourteen cost options ranked by savings and validity, plan sizing, and the recommended $0-marginal path.</span><span class="cardlinks"><a href="cost-options.html">explained visually</a></span></div>
 <div class="card c-execution"><span class="eyebrow">Harness</span><a class="title" href="{rel('docs/harness/harness-options.md')}">Benchmark harness options</a><span>Harbor, Inspect AI, a custom Agent SDK runner and the chosen hybrid, against ten needs.</span></div>
 <div class="card c-anchored"><span class="eyebrow">Ideas</span><a class="title" href="feature-ideas.html">Feature ideas without the full harness</a><span>14 cheaper ways to get evidence, plus library and guardrail features, rated and with a recommendation. For review, not planned.</span><span class="cardlinks"><a href="{rel('backlog/2026-12-13-feature-ideas.md')}">full note</a></span></div>

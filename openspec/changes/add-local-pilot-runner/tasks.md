@@ -33,9 +33,9 @@
 
 ## 7. CLI and report
 
-- [ ] 7.1 Write CLI tests: without `--live` the plan and estimate are printed and no agent starts; an unknown arm or task exits non-zero with one line; `pilot report` over three completed runs and one infrastructure failure shows n = 3 and the failure count. Confirm they fail
-- [ ] 7.2 Implement `pilot run` and `pilot report` (Markdown table to stdout and `results/reports/pilot.md`); verify the tests pass
-- [ ] 7.3 Document the pilot in `docs/pilot.md` (owner prerequisites, the commands, safety notes, how to read the report) and link it from the hub; verify the hub page builds
+- [x] 7.1 Write CLI tests: without `--live` the plan and estimate are printed and no agent starts; an unknown arm or task exits non-zero with one line; `pilot report` over three completed runs and one infrastructure failure shows n = 3 and the failure count. Confirm they fail
+- [x] 7.2 Implement `pilot run` and `pilot report` (Markdown table to stdout and `results/reports/pilot.md`); verify the tests pass
+- [x] 7.3 Document the pilot in `docs/pilot.md` (owner prerequisites, the commands, safety notes, how to read the report) and link it from the hub; verify the hub page builds
 
 ## 8. Integration and wrap-up
 

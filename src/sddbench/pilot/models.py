@@ -61,6 +61,7 @@ class HeadlessStep(BaseModel):
 class Arm(BaseModel):
     id: str
     version: str
+    baseline: bool = False
     steps: list[HeadlessStep] = Field(min_length=1)
 
 
@@ -74,7 +75,7 @@ def load_arm(methods_dir: Path, arm_id: str) -> Arm:
         raise PilotError(f"arm '{arm_id}' has no headless steps in its meta.yaml, so it cannot run in the pilot")
     try:
         arm = Arm(id=arm_id, version=str(meta.get("upstream", {}).get("version", "")),
-                  steps=headless.get("steps", []))
+                  steps=headless.get("steps", []), baseline=bool(headless.get("baseline", False)))
     except ValidationError as exc:
         raise PilotError(f"arm '{arm_id}' has invalid headless steps: {exc}") from exc
     if arm.steps[0].session != "new":
