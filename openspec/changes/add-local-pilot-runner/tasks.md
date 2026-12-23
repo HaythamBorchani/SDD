@@ -2,8 +2,8 @@
 
 ## 1. Package skeleton
 
-- [ ] 1.1 Add `pyproject.toml` (package `sddbench`, Typer/Pydantic/PyYAML, pytest `pythonpath = ["src"]`, ruff and mypy settings), `src/sddbench/__init__.py`, `__main__.py` and an empty Typer app; verify `python -m sddbench --help` prints the `pilot` group
-- [ ] 1.2 Git-ignore `results/` except `results/reports/`; verify with `git check-ignore results/pilot/x.json`
+- [x] 1.1 Add `pyproject.toml` (package `sddbench`, Typer/Pydantic/PyYAML, pytest `pythonpath = ["src"]`, ruff and mypy settings), `src/sddbench/__init__.py`, `__main__.py` and an empty Typer app; verify `python -m sddbench --help` prints the `pilot` group
+- [x] 1.2 Git-ignore `results/` except `results/reports/`; verify with `git check-ignore results/pilot/x.json`
 
 ## 2. Pilot task
 
