@@ -81,6 +81,16 @@ protocol's mitigations.
 whether answers given through the Agent SDK's question picker count as one, or whether the stakeholder has to
 reply as a plain user turn.
 
+## 2026-12-16
+
+- Added self-hosting to the cost study, after the owner asked about running the agent locally or in Google Cloud
+  at no cost.
+  - The laptop can't run a useful model.
+  - A Google Cloud GPU serving Qwen 3.8 27B costs about as much as the DeepSeek API, for a weaker model.
+  - It is free only with Google's $300 trial credit (GPU quota needs a paid-account upgrade) or the TPU Research
+    Cloud.
+  - The Gemini CLI free tier is noted but rejected for scoring, because it changes the agent.
+
 ## 2026-12-13 (feature ideas)
 
 - Brainstormed 14 features that get evidence without the full benchmark harness, after the owner flagged it as

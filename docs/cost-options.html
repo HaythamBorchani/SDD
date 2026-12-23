@@ -43,7 +43,7 @@ details { margin-top:.8rem; }
 <header class="hero" style="--c:#0f8a7e"><div class="wrap" style="padding-bottom:0">
 <p class="eyebrow">SDD Bench · cost options explained</p>
 <h1>Running the benchmark for less</h1>
-<p class="tagline">Which ways of cutting cost are safe, which change what we measure, and which to avoid: the 16 options from the cost study, on one page.</p>
+<p class="tagline">Which ways of cutting cost are safe, which change what we measure, and which to avoid: the 18 options from the cost study, on one page.</p>
 </div></header>
 
 <main class="wrap">
@@ -105,6 +105,7 @@ methods use about 40% more than the no-spec baseline. The first real runs replac
 <tr><td>GLM 5.3 (open weights), OpenCode Console</td><td>≈ $100–260</td><td>≈ $0.71–1.78</td><td>GLM 5.3 (and OpenCode, if run there)</td></tr>
 <tr><td>DeepSeek V4 Pro (open weights), DeepSeek API</td><td>≈ $80–160</td><td>≈ $0.55–1.10</td><td>DeepSeek V4 Pro inside Claude Code</td></tr>
 <tr><td>DeepSeek V4.1 Flash (open weights), DeepSeek API</td><td>≈ $20–40</td><td>≈ $0.14–0.29</td><td>DeepSeek Flash (88.8% on Vals, weaker)</td></tr>
+<tr><td>Qwen 3.8 27B (open weights), self-hosted on a Google Cloud A100</td><td>≈ $70–170 of GPU time, or $0 if the $300 trial credit covers it</td><td>shared GPU, 4–6 runs in parallel</td><td>Qwen 3.8 27B (86% on Vals, weaker)</td></tr>
 <tr><td>Your Claude Code plan</td><td>$0 beyond the subscription</td><td>Share of weekly limit (to measure)</td><td>Your plan's model</td></tr>
 </tbody></table></details>
 </section>
@@ -132,12 +133,13 @@ question we set out to answer.</p>
 <div class="opt v-call"><span class="verdict">Screening + second model</span><h4>Hosted open-weight model (DeepSeek V4 Pro)</h4><dl><dt>Saves</dt><dd>80–90% versus Opus 5.5 (pilot ≈ $80–160)</dd><dt>Trust</dt><dd>Close to the top Claude models on SWE-bench Verified (96.4% vs 97.0%). Claude Code stays the agent through DeepSeek's Anthropic-compatible endpoint. Results describe DeepSeek; data is processed in China; the dated model version must be pinned</dd></dl></div>
 <div class="opt v-call"><span class="verdict">Your call</span><h4>Lower Claude Code effort</h4><dl><dt>Saves</dt><dd>Tokens, likely 20–50% (not yet measured)</dd><dt>Trust</dt><dd>Fair if fixed for every method, but conclusions hold only for that effort</dd></dl></div>
 <div class="opt v-call"><span class="verdict">Only if limits are tight</span><h4>One method instead of two in the pilot</h4><dl><dt>Saves</dt><dd>33% of Phase 2</dd><dt>Trust</dt><dd>The pilot learns about only one method's cost and noise</dd></dl></div>
+<div class="opt v-call"><span class="verdict">Only with free credits</span><h4>Self-host a model on a Google Cloud GPU</h4><dl><dt>Saves</dt><dd>Nothing versus the DeepSeek API (≈ $70–170 for the pilot), or everything if Google's $300 trial credit or the TPU Research Cloud pays</dd><dt>Trust</dt><dd>Qwen 3.8 27B, the best one-GPU model, is weaker (86% vs 96% on Vals). Needs GPU quota (not available on trial accounts until upgraded), serving setup and reruns when spot machines are reclaimed</dd></dl></div>
 </div>
 
 <h3>Avoid: they break the comparison</h3>
 <div class="groups">
 <div class="opt v-no"><span class="verdict">Avoid</span><h4>Reuse one spec across repeats</h4><dl><dt>Saves</dt><dd>≈ 30% of each method run</dd><dt>Why not</dt><dd>Hides how much the spec-writing step varies, which is a core part of what we compare</dd></dl></div>
-<div class="opt v-no"><span class="verdict">Avoid</span><h4>Free tiers and local models</h4><dl><dt>Saves</dt><dd>All token cost</dd><dt>Why not</dt><dd>Free tiers are rate-limited, temporary and may train on inputs. On this laptop (16 GB RAM, no GPU) only small models fit, and they call tools unreliably. Fine for debugging the harness only</dd></dl></div>
+<div class="opt v-no"><span class="verdict">Avoid</span><h4>Free tiers and local models</h4><dl><dt>Saves</dt><dd>All token cost</dd><dt>Why not</dt><dd>Free tiers are rate-limited, temporary and may train on inputs. On this laptop (16 GB RAM, no GPU) the best one-GPU model doesn't fit; small models take 4–8 hours per run and are too weak, so every method would score near zero. Gemini CLI's free tier also changes the agent. Fine for debugging the harness only</dd></dl></div>
 <div class="opt v-no"><span class="verdict">Avoid</span><h4>Smaller, issue-sized tasks</h4><dl><dt>Saves</dt><dd>50%+ per run</dd><dt>Why not</dt><dd>Research shows issue-sized tasks can't tell methods apart: everything looks the same</dd></dl></div>
 </div>
 </section>
@@ -170,7 +172,7 @@ question we set out to answer.</p>
 <section>
 <h2>More detail</h2>
 <ul>
-<li><a href="pages/docs-research-2026-12-13-benchmark-cost-options.html">The full cost study</a>, with all 16 options and the open-weight model comparison, sizing and sources</li>
+<li><a href="pages/docs-research-2026-12-13-benchmark-cost-options.html">The full cost study</a>, with all 18 options, the open-weight model comparison, self-hosting, sizing and sources</li>
 <li><a href="https://github.com/HaythamBorchani/SDD/pull/9">Evaluation protocol (PR #9)</a>: stages and budget this would change</li>
 <li><a href="https://github.com/HaythamBorchani/SDD/pull/10">Running on your plan (PR #10)</a></li>
 <li>Anthropic: <a href="https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan">Claude Code on Pro/Max plans</a> · <a href="https://claude.com/pricing">plans and prices</a> · <a href="https://support.claude.com/en/articles/11199177-anthropic-s-ai-for-science-program">AI for Science programme</a></li>

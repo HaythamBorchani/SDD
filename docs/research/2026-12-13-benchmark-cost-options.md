@@ -27,7 +27,12 @@
    - DeepSeek offers an Anthropic-compatible endpoint, so Claude Code itself can run on it with no new adapter.
    - The cost in validity is the same as for Haiku: results describe that model.
    - Use it for screening and as a second-model robustness check (roadmap 4.2), not instead of your plan's model.
-6. **Apply for free credits** if you are attached to a research institution. Anthropic's AI for Science programme
+6. **Self-hosting a model doesn't beat your plan** (added 2026-12-16; see
+   [Self-hosting a model](#self-hosting-a-model)).
+   - This laptop can't run a useful model.
+   - A rented Google Cloud GPU costs about as much as the DeepSeek API, for a weaker model and more work.
+   - It is $0 only if Google's $300 new-account credit, or its TPU research programme, covers the GPU time.
+7. **Apply for free credits** if you are attached to a research institution. Anthropic's AI for Science programme
    lists up to $20,000 in API credits and includes computer science.
 
 ## How this study was done
@@ -101,7 +106,9 @@ sessions often do, and Stage 0 will show how often.
 | 12 | **Reuse an SDD arm's spec across its repeats** (write the spec once, implement 3 times) | About 30% of each methodology episode | Hides spec-phase variance, a core part of what is compared | **Reject** for scoring |
 | 13a | **Hosted open-weight model, paid API**: DeepSeek V4 Pro via DeepSeek's Anthropic-compatible endpoint (Claude Code unchanged), or GLM 5.3 / DeepSeek via OpenCode | 80–90% versus Opus 5.5 (Phase 2 ≈ $80–160) | Results describe that model. Prompts and code go to a provider in China (no task secrets are sent, since hidden tests stay on the host). Model aliases change, so the dated version must be pinned | **Do for screening** and as the second-model check; confirm conclusions on your plan's model |
 | 13b | **Free tiers** (OpenCode's free models, OpenRouter `:free`) | All token cost | Rate-limited, offered "for a limited time", models can change without notice, and inputs may be used for training | **Reject** for scoring; acceptable for debugging the harness |
-| 13c | **Local models** on this laptop (i7-1255U, 16 GB RAM, integrated GPU) | All token cost | Only small models fit, and they call tools unreliably; a 60-minute episode would run for many hours. Renting a GPU costs more than the DeepSeek API | **Reject** on this hardware |
+| 13c | **Local models** on this laptop (i7-1255U, 16 GB RAM, integrated GPU) | All token cost | The best single-GPU model doesn't fit; models that fit take about 4–8 hours per episode and are too weak for multi-phase work, so every arm would score near zero | **Reject** on this hardware |
+| 13d | **Self-hosted model on a Google Cloud GPU** (Qwen 3.8 27B with vLLM) | Nothing versus the DeepSeek API (Phase 2 ≈ $70–170), or all of it if credits pay | Results describe a model that is weaker than the hosted open models (86.0% vs 96.4%). Needs GPU quota, serving setup and handling of preempted spot machines | **Only with free credits** ($300 trial credit, or TPU Research Cloud) |
+| 13e | **Gemini CLI free tier** (1,000 requests a day with a Google sign-in) | All token cost, at about 3–10 episodes a day | A different agent *and* model, so it needs a third agent adapter. Free tiers may switch to a smaller model at limits, and inputs may be used by Google | **Reject** for scoring; a possible later robustness arm |
 | 14 | **Smaller tasks** (issue-sized instead of feature-sized) | 50%+ per episode | The research shows issue-sized tasks don't separate methodologies | **Reject** |
 
 ## Open-weight models
@@ -184,6 +191,59 @@ evenings and nights. DeepSeek bills no cache writes, and its caching is automati
   version the API reports (e.g. `DeepSeek-V4-Pro-0813`) in every run record. Because the weights are open, a
   third party can still reproduce a sweep after the API changes; with a closed model, nobody can.
 
+## Self-hosting a model
+
+Added 2026-12-16, after the owner asked about running a coding agent locally or in Google Cloud so that it costs
+nothing.
+
+The agent (Claude Code or OpenCode) already runs locally at no cost. What costs money is the **model**, so
+"running locally" means serving an open-weight model yourself. Ollama (from v0.14, January 2026), llama.cpp and
+LM Studio accept Claude Code's requests directly: set `ANTHROPIC_BASE_URL` to the local server. No adapter is
+needed.
+
+### Which model
+
+The strongest open models are too large to self-host cheaply. GLM 5.3 Flash, for example, has 320 B parameters
+(about 330 GB at 8-bit). The best model that fits on one GPU is **Qwen 3.8 27B**:
+- 86.0% on the same Vals.ai run, against 96.4% for DeepSeek V4 Pro and 97.0% for Claude Opus 5;
+- Apache 2.0 licence;
+- about 17 GB at 4-bit, or about 31 GB at 8-bit, before the context cache.
+
+### Where to run it
+
+The planning figure is about 150 k output tokens per episode. With prefix caching, the long repeated prompt is
+cheap to re-read, so time per episode is mostly output speed. All speeds and hours below are estimates from
+memory bandwidth, not measurements.
+
+| Where | Per episode | Phase 2 (≈ 92 episodes, +30%) | Verdict |
+|-------|-------------|-------------------------------|---------|
+| This laptop (16 GB RAM, CPU only) | Qwen 3.8 27B doesn't fit. A small model takes about 4–8 h | About 400+ hours with the laptop unusable, and a model too weak for the tasks | Reject |
+| Google Cloud, one L4 (24 GB), one episode at a time | About 2–3 h; ≈ $0.6 on spot, ≈ $1.8 on demand | ≈ $100–270 and about 2 weeks on one GPU. Weights leave little room for long contexts | Possible, not attractive |
+| Google Cloud, one A100 80 GB, 4–6 episodes in parallel | Shares the GPU | ≈ 35–45 GPU hours: ≈ $70–90 on spot, ≈ $130–170 on demand | Best self-hosted setup |
+| *DeepSeek V4 Pro API, for comparison* | ≈ $0.55–1.10 | ≈ $80–160, with a stronger model and no setup | — |
+
+Spot machines can be reclaimed at any time. A reclaimed episode is an infrastructure failure and is rerun, as
+for a plan usage limit.
+
+### When it is free
+
+- **Google Cloud's $300 new-account credit, valid 90 days.** Free-trial accounts can't use GPUs or request quota.
+  You must upgrade to a paid account first; the remaining credit carries over. Users report that GPU quota can
+  stay at zero for days after upgrading, or be refused. If quota is granted, $300 covers Phase 2 on a spot A100.
+- **TPU Research Cloud.** Google gives free Cloud TPU time to accepted research projects; other Google Cloud
+  services are still billed. Serving a model on TPUs takes more setup than on GPUs. The programme's GitHub
+  repository was archived in April 2026, so check that it still accepts applications.
+
+### Verdict
+
+Self-hosting is worth doing only as a free second-model arm, paid by credits. Otherwise:
+- **for $0 marginal cost and the strongest model,** your Claude plan stays first;
+- **for a cheap open model,** the DeepSeek API is cheaper per unit of quality.
+
+If the $300 credit is used, record the exact weights (Hugging Face revision), quantisation and vLLM version in
+every run record. Self-hosted open weights are the most reproducible option of all, because anyone can rerun
+the same files.
+
 ## Plan sizing: what to measure first
 
 Anthropic's help pages confirm the following, but publish no token allowance per plan, so capacity must be
@@ -236,5 +296,13 @@ capacity measured first). Those edits wait until PR #9 is reviewed.
 - GLM with Claude Code: https://docs.z.ai/devpack/tool/claude
 - OpenCode providers, models and Console prices: https://opencode.ai/docs/providers/ ·
   https://opencode.ai/docs/models/ · https://opencode.ai/docs/zen/
-- All web pages read 2026-12-13.
+- Self-hosting: Ollama with Claude Code, https://docs.ollama.com/integrations/claude-code ·
+  Google Cloud free trial, https://docs.cloud.google.com/free/docs/free-cloud-features ·
+  Google Cloud GPU and spot prices, https://cloud.google.com/products/compute/gpus-pricing and
+  https://cloud.google.com/spot-vms/pricing ·
+  TPU Research Cloud, https://sites.research.google/trc/about/ ·
+  Gemini CLI quotas, https://geminicli.com/docs/resources/quota-and-pricing ·
+  GLM 5.3 Flash, https://huggingface.co/zai-org/GLM-5.3-Flash ·
+  Qwen 3.8 27B (secondary source), https://www.morphllm.com/qwen-3-8
+- Web pages read 2026-12-13; self-hosting sources read 2026-12-16.
 - Issue-sized tasks don't separate workflows: [How to evaluate SDD methods](reports/Evaluating%20SDD%20methodologies.md)
