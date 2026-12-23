@@ -7,9 +7,9 @@
 
 ## 2. Pilot task
 
-- [ ] 2.1 Write a test that runs the task's hidden tests against its reference solution and expects all to pass; run it and confirm it fails because the task does not exist
-- [ ] 2.2 Add `tasks/todo-due-dates/` (`task.toml` with facts and timeouts, `instruction.md` with the fixed CLI contract, `tests/` hidden black-box tests, `solution/todo/`); verify the test from 2.1 passes
-- [ ] 2.3 Write a test that loads the task through the task model and rejects a task folder missing `instruction.md`; implement the task model and verify it passes
+- [x] 2.1 Write a test that runs the task's hidden tests against its reference solution and expects all to pass; run it and confirm it fails because the task does not exist
+- [x] 2.2 Add `tasks/todo-due-dates/` (`task.toml` with facts and timeouts, `instruction.md` with the fixed CLI contract, `tests/` hidden black-box tests, `solution/todo/`); verify the test from 2.1 passes
+- [x] 2.3 Write a test that loads the task through the task model and rejects a task folder missing `instruction.md`; implement the task model and verify it passes
 
 ## 3. Headless steps as data
 
