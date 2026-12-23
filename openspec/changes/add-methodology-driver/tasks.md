@@ -8,10 +8,10 @@
 
 ## 2. Stakeholders
 
-- [ ] 2.1 Write tests: the fixed-reply stakeholder answers questions with its text and approves every approval
+- [x] 2.1 Write tests: the fixed-reply stakeholder answers questions with its text and approves every approval
   request; the HTTP stakeholder posts the request to a local test server and returns its reply; an unreachable
   address, a 500 status and an unreadable body each raise a stakeholder error naming the URL. Confirm they fail.
-- [ ] 2.2 Implement `driver/stakeholder.py` until 2.1 passes.
+- [x] 2.2 Implement `driver/stakeholder.py` until 2.1 passes.
 
 ## 3. The driver loop
 
