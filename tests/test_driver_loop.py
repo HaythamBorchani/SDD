@@ -81,7 +81,12 @@ def test_per_step_question_limit_is_respected(fake_agent, workspace, settings):
     _, set_script, read_log = fake_agent
     set_script([{"result": "Why?"}])
     settings.max_question_replies_per_step = 2
-    run = go(steps({"name": "A", "prompt": "a"}, {"name": "B", "prompt": "b"}), workspace, settings, Scripted(ANSWER))
+    run = go(
+        steps({"name": "A", "prompt": "a"}, {"name": "B", "prompt": "b"}),
+        workspace,
+        settings,
+        Scripted(ANSWER),
+    )
     assert len(read_log()) == 6
     assert run.outcome == "completed"
     assert run.stakeholder_turns == 4
@@ -121,7 +126,12 @@ def test_rejection_is_sent_back_and_counted_as_one_correction(fake_agent, worksp
 def test_third_rejection_at_one_gate_ends_the_run(fake_agent, workspace, settings):
     _, set_script, _ = fake_agent
     set_script([{"result": "Spec written."}])
-    run = go(steps({"name": "Specify", "prompt": "spec", "gate": "approval"}), workspace, settings, Scripted(REJECT))
+    run = go(
+        steps({"name": "Specify", "prompt": "spec", "gate": "approval"}),
+        workspace,
+        settings,
+        Scripted(REJECT),
+    )
     assert run.outcome == "cap_hit"
     assert "Specify" in run.message and "three" in run.message
     assert run.corrective_interventions == 3
@@ -131,7 +141,12 @@ def test_corrective_cap_ends_the_run(fake_agent, workspace, settings):
     _, set_script, read_log = fake_agent
     set_script([{"result": "Spec written."}])
     settings.max_corrective = 1
-    run = go(steps({"name": "Specify", "prompt": "spec", "gate": "approval"}), workspace, settings, Scripted(REJECT))
+    run = go(
+        steps({"name": "Specify", "prompt": "spec", "gate": "approval"}),
+        workspace,
+        settings,
+        Scripted(REJECT),
+    )
     assert run.outcome == "cap_hit"
     assert "corrective" in run.message
     assert len(read_log()) == 2

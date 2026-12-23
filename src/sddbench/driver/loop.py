@@ -231,7 +231,9 @@ def drive(
             artifacts = collect_artifacts(
                 workspace, settings.artifact_file_limit, settings.artifact_total_limit
             )
-            reply = ask(GateRequest(step=step.name, kind="approval", message=result.text, artifacts=artifacts))
+            reply = ask(
+                GateRequest(step=step.name, kind="approval", message=result.text, artifacts=artifacts)
+            )
             if reply.verdict == "approve":
                 return
             run.corrective_interventions += 1
@@ -258,7 +260,12 @@ def drive(
                 approve(step, result)
             elif step.gate == "review":
                 run.exchanges.append(
-                    Exchange(step=step.name, kind="review", message=result.text[:MESSAGE_LOG_CHARS], verdict="logged")
+                    Exchange(
+                        step=step.name,
+                        kind="review",
+                        message=result.text[:MESSAGE_LOG_CHARS],
+                        verdict="logged",
+                    )
                 )
     except Stop as stop:
         run.outcome, run.message = stop.outcome, stop.message

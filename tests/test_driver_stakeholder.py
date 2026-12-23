@@ -14,7 +14,9 @@ from sddbench.driver.stakeholder import (
 
 
 def test_fixed_reply_answers_questions_with_its_text() -> None:
-    reply = FixedReplyStakeholder("Go ahead.").respond(GateRequest(step="Specify", kind="question", message="A?"))
+    reply = FixedReplyStakeholder("Go ahead.").respond(
+        GateRequest(step="Specify", kind="question", message="A?")
+    )
     assert reply.verdict == "answer"
     assert reply.text == "Go ahead."
 

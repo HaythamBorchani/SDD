@@ -23,7 +23,7 @@ headless:
   steps:
     - name: Project context
       prompt: "Add these project facts to the context field of openspec/config.yaml, and change nothing else: {facts}"
-    - {name: Propose, prompt: "/openspec-propose {brief}"}
+    - {name: Propose, prompt: "/openspec-propose {brief}", gate: approval}
     - {name: Apply, prompt: "/openspec-apply-change"}
     - name: Archive
       prompt: "Archive the finished change with the OpenSpec CLI: openspec archive <change-id> --yes"

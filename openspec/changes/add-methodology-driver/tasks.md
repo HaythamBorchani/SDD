@@ -31,14 +31,14 @@
 
 ## 4. Pilot on the driver
 
-- [ ] 4.1 Write tests: a pilot run that answers one question records one question exchange, one stakeholder
+- [x] 4.1 Write tests: a pilot run that answers one question records one question exchange, one stakeholder
   turn and no correction; a record JSON without the new fields still loads. Confirm they fail.
-- [ ] 4.2 Make `pilot/runner.py` delegate to the driver, add the record fields, and mark the Spec Kit (Specify,
+- [x] 4.2 Make `pilot/runner.py` delegate to the driver, add the record fields, and mark the Spec Kit (Specify,
   Plan) and OpenSpec (Propose) approval gates. Verify: every existing pilot test still passes.
 
 ## 5. Finish
 
-- [ ] 5.1 Run `python -m pytest`, `ruff check .`, `ruff format --check .`, `mypy --strict src` and `sddbench
+- [x] 5.1 Run `python -m pytest`, `ruff check .`, `ruff format --check .`, `mypy --strict src` and `sddbench
   validate`; all clean.
 - [ ] 5.2 Split roadmap row 2.2 into 2.2a (this, done) and 2.2b (spikes and the Harbor agent, needs Docker), add
   the CHANGELOG entry, update the protocol's gate-mapping note, and rebuild the hub.

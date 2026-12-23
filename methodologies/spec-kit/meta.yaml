@@ -30,9 +30,9 @@ headless:
   # Pilot steps: one fresh session per command, as the dossier prescribes.
   steps:
     - {name: Constitution, prompt: "/speckit-constitution Principles for this project. Project facts: {facts}"}
-    - {name: Specify, prompt: "/speckit-specify {brief}"}
+    - {name: Specify, prompt: "/speckit-specify {brief}", gate: approval}
     - {name: Clarify, prompt: "/speckit-clarify"}
-    - {name: Plan, prompt: "/speckit-plan {facts}"}
+    - {name: Plan, prompt: "/speckit-plan {facts}", gate: approval}
     - {name: Tasks, prompt: "/speckit-tasks"}
     - {name: Analyze, prompt: "/speckit-analyze"}
     - {name: Implement, prompt: "/speckit-implement"}
