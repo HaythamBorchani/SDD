@@ -40,7 +40,7 @@
 
 - [x] 5.1 Run `python -m pytest`, `ruff check .`, `ruff format --check .`, `mypy --strict src` and `sddbench
   validate`; all clean.
-- [ ] 5.2 Split roadmap row 2.2 into 2.2a (this, done) and 2.2b (spikes and the Harbor agent, needs Docker), add
+- [x] 5.2 Split roadmap row 2.2 into 2.2a (this, done) and 2.2b (spikes and the Harbor agent, needs Docker), add
   the CHANGELOG entry, update the protocol's gate-mapping note, and rebuild the hub.
 
 ## Workflow follow-up

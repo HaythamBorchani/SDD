@@ -119,6 +119,11 @@ second-family sensitivity run measures the effect if the owner provides a second
 | "go" or "continue" | automatic continue |
 | per-task review | automatic continue; logged as an intervention of type review |
 
+**As built (2026-12-23):** questions are answered after every step, not only at steps marked as questions,
+because any step can end on one and every arm gets the same channel. Each headless step in `meta.yaml` carries
+`gate: continue | approval | review` (default `continue`). The cap on a third rejection counts rejections per gate,
+until the stakeholder returns reason codes that identify "the same issue" (row 2.5).
+
 Every stakeholder reply reaches the agent as a user turn or as the answer to its question tool, never through a flag
 that switches a method's human checks off. For AI-DLC this means `AIDLC_UNATTENDED` and
 `AIDLC_SKIP_HUMAN_PRESENCE_GUARD` stay unset; the dossier lists this as a deviation (the guard proves a reply came,
