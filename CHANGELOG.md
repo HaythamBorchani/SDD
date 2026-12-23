@@ -21,6 +21,36 @@ directly under the date heading.
 -->
 
 
+## 2026-12-23 (methodology driver)
+
+### Methodology driver — `openspec/changes/archive/2026-12-23-add-methodology-driver/`
+
+- New `src/sddbench/driver/`, the only code that talks to the agent. The headless Claude Code call moved here
+  from the pilot.
+- **Stakeholders plug in through one interface:**
+  - a fixed-reply stakeholder, which is the pilot's policy and the protocol's rubber-stamp control;
+  - an HTTP client for the stakeholder service that row 2.5 will build. It posts the gate request as JSON and
+    reads the reply as JSON.
+- **The driver loop:**
+  - answers the agent's questions through the stakeholder at every step;
+  - at approval gates, sends the files changed so far for approval (100 KB per file, 400 KB per request) and
+    returns each rejection to the agent as a correction;
+  - logs review gates without calling anyone;
+  - enforces the protocol's caps: 8 corrective interventions, a third rejection at one gate, 60 stakeholder
+    turns, plus the wall-time and cost caps;
+  - treats an unreachable stakeholder as an infrastructure failure.
+- Headless steps take `gate: continue | approval | review`. Spec Kit's Specify and Plan, and OpenSpec's Propose,
+  are approval gates.
+- The pilot runs through the driver with the fixed reply, and its agent calls are unchanged. Run records gain
+  the exchange log and counts of stakeholder turns and corrective interventions. Older records still load.
+- 19 new tests; ruff and `mypy --strict` clean.
+
+**Deviations from spec:** none. Against the protocol's gate table, questions are handled at every step rather
+than as a per-phase action. The third-rejection rule counts rejections per gate until reason codes exist. Both are
+recorded in `docs/protocol.md` §5.
+**Next:** row 2.2b needs Docker. The first live pilot transcripts will show whether Spec Kit asks its questions as
+text or through the question tool.
+
 ## 2026-12-23 (validate command)
 
 ### Folder schemas and `sddbench validate` — `openspec/changes/archive/2026-12-23-add-validate-command/`

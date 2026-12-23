@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
-from sddbench.pilot.runner import Call
+from sddbench.driver.loop import Call, Exchange
 
 
 class RunRecord(BaseModel):
@@ -28,6 +28,9 @@ class RunRecord(BaseModel):
     cost_usd: float
     turns: int
     interventions: int
+    corrective_interventions: int = 0
+    stakeholder_turns: int = 0
+    exchanges: list[Exchange] = Field(default_factory=list)
     tests_passed: int
     tests_total: int
     partial_credit: float

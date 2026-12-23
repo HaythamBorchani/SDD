@@ -5,21 +5,18 @@ from __future__ import annotations
 import importlib.util
 import io
 import logging
-import re
 import subprocess
 import sys
 import tempfile
-import time
 from contextlib import redirect_stderr, redirect_stdout
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 from types import ModuleType
-from typing import TYPE_CHECKING, Literal
+from typing import TYPE_CHECKING
 
-from pydantic import BaseModel
-
-from sddbench.pilot.agent import AgentResult, AgentStartError, Usage, call_agent
+from sddbench.driver.loop import DriverSettings, Execution, drive
+from sddbench.driver.stakeholder import FixedReplyStakeholder
 from sddbench.pilot.errors import PilotError
 from sddbench.pilot.models import Arm, Task, render
 from sddbench.pilot.prices import cost_usd
@@ -31,9 +28,6 @@ log = logging.getLogger(__name__)
 
 GATE_REPLY = "Use your recommended options; I approve. Continue."
 MAX_GATE_REPLIES = 2
-LIMIT_PATTERN = re.compile(r"usage limit|rate limit|limit reached|overloaded", re.IGNORECASE)
-
-Outcome = Literal["completed", "cap_hit", "agent_error", "infra_failure"]
 
 
 class InstallError(PilotError):
@@ -50,34 +44,6 @@ class RunSettings:
     max_turns: int = 200
     wall_cap_sec: float = 3600.0
     cost_cap_usd: float = 15.0
-
-
-class Call(BaseModel):
-    step: str
-    kind: Literal["step", "gate_reply"]
-    session_id: str
-    num_turns: int
-    duration_ms: int
-    is_error: bool
-    subtype: str
-    input_tokens: int
-    cache_write_tokens: int
-    cache_read_tokens: int
-    output_tokens: int
-    reported_cost_usd: float | None
-    transcript: str
-
-
-@dataclass
-class Execution:
-    outcome: Outcome = "completed"
-    message: str = ""
-    calls: list[Call] = field(default_factory=list)
-    interventions: int = 0
-    usage: Usage = field(default_factory=Usage)
-    model: str = ""
-    agent_version: str = ""
-    wall_seconds: float = 0.0
 
 
 def _load_instantiate(methods_dir: Path) -> ModuleType:
@@ -132,85 +98,26 @@ def prepare_workspace(arm: Arm, task: Task, settings: RunSettings, *, run_id: st
     return workspace
 
 
-def _asks(text: str) -> bool:
-    return text.rstrip().endswith("?")
-
-
 def execute(arm: Arm, task: Task, workspace: Path, transcripts: Path, settings: RunSettings) -> Execution:
-    """Run every headless step of `arm` in `workspace`, answering questions and enforcing the caps."""
-    run = Execution()
-    started = time.monotonic()
-    session: str | None = None
-
-    def call(step: str, kind: Literal["step", "gate_reply"], prompt: str, resume: str | None) -> AgentResult:
-        remaining = settings.wall_cap_sec - (time.monotonic() - started)
-        result = call_agent(
-            settings.command,
-            prompt=prompt,
-            cwd=workspace,
-            transcript=transcripts / f"{len(run.calls) + 1:02d}.jsonl",
-            model=settings.model,
-            max_turns=settings.max_turns,
-            timeout=max(remaining, 1.0),
-            resume=resume,
-            token=settings.token,
-        )
-        run.usage.add(result.usage)
-        run.model = run.model or result.model
-        run.agent_version = run.agent_version or result.agent_version
-        run.calls.append(
-            Call(
-                step=step,
-                kind=kind,
-                session_id=result.session_id,
-                num_turns=result.num_turns,
-                duration_ms=result.duration_ms,
-                is_error=result.is_error,
-                subtype=result.subtype,
-                input_tokens=result.usage.input,
-                cache_write_tokens=result.usage.cache_write,
-                cache_read_tokens=result.usage.cache_read,
-                output_tokens=result.usage.output,
-                reported_cost_usd=result.reported_cost_usd,
-                transcript=str(result.transcript),
-            )
-        )
-        return result
-
-    def stop_reason(result: AgentResult) -> tuple[Outcome, str] | None:
-        if result.subtype == "timeout" or time.monotonic() - started > settings.wall_cap_sec:
-            return "cap_hit", f"wall time cap of {settings.wall_cap_sec:.0f} s reached"
-        if result.is_error and LIMIT_PATTERN.search(result.text):
-            return "infra_failure", f"usage limit: {result.text[:200]}"
-        if result.is_error:
-            return "agent_error", f"{result.subtype}: {result.text[:200]}"
-        if cost_usd(run.usage, settings.model) > settings.cost_cap_usd:
-            return "cap_hit", f"cost cap of ${settings.cost_cap_usd:.2f} reached"
-        return None
-
-    try:
-        for step in arm.steps:
-            for _ in range(step.max_repeats):
-                resume = session if step.session == "continue" else None
-                result = call(step.name, "step", render(step.prompt, task.instruction, task.facts), resume)
-                session = result.session_id
-                stop = stop_reason(result)
-                replies = 0
-                while stop is None and _asks(result.text) and replies < MAX_GATE_REPLIES:
-                    result = call(step.name, "gate_reply", GATE_REPLY, session)
-                    replies += 1
-                    run.interventions += 1
-                    stop = stop_reason(result)
-                if stop is not None:
-                    run.outcome, run.message = stop
-                    return run
-                if step.repeat_until is None or re.search(step.repeat_until, result.text):
-                    break
-    except AgentStartError as exc:
-        run.outcome, run.message = "infra_failure", str(exc)
-    finally:
-        run.wall_seconds = time.monotonic() - started
-    return run
+    """Run every headless step of `arm` in `workspace` with the fixed reply at every gate."""
+    driver = DriverSettings(
+        command=settings.command,
+        model=settings.model,
+        token=settings.token,
+        max_turns=settings.max_turns,
+        wall_cap_sec=settings.wall_cap_sec,
+        cost_cap_usd=settings.cost_cap_usd,
+        cost_of=lambda usage: cost_usd(usage, settings.model),
+        max_question_replies_per_step=MAX_GATE_REPLIES,
+    )
+    return drive(
+        arm.steps,
+        render=lambda prompt: render(prompt, task.instruction, task.facts),
+        workspace=workspace,
+        transcripts=transcripts,
+        settings=driver,
+        stakeholder=FixedReplyStakeholder(GATE_REPLY),
+    )
 
 
 def _runner_commit() -> str:
@@ -275,6 +182,9 @@ def run_once(
         cost_usd=round(cost_usd(usage, settings.model), 4),
         turns=sum(c.num_turns for c in execution.calls),
         interventions=execution.interventions,
+        corrective_interventions=execution.corrective_interventions,
+        stakeholder_turns=execution.stakeholder_turns,
+        exchanges=execution.exchanges,
         tests_passed=passed,
         tests_total=total,
         partial_credit=round(passed / total, 4) if total else 0.0,

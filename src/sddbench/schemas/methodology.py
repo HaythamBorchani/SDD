@@ -76,6 +76,7 @@ class HeadlessStep(Strict):
     session: Literal["new", "continue"] = "new"
     repeat_until: str | None = None
     max_repeats: int = Field(default=1, ge=1)
+    gate: Literal["continue", "approval", "review"] = "continue"
 
     @model_validator(mode="after")
     def loop_has_an_end(self) -> HeadlessStep:
