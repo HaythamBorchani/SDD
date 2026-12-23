@@ -15,7 +15,7 @@
 
 ## 3. The driver loop
 
-- [ ] 3.1 Write tests with the fake agent and a scripted stakeholder:
+- [x] 3.1 Write tests with the fake agent and a scripted stakeholder:
   - a question is answered in the same session and logged;
   - the per-step limit is respected;
   - an approval on the first request makes no agent call;
@@ -27,7 +27,7 @@
   - an unreachable stakeholder gives an infrastructure failure.
 
   Add schema tests for the `gate` field. Confirm they fail.
-- [ ] 3.2 Implement `driver/loop.py` and the `gate` field until 3.1 passes.
+- [x] 3.2 Implement `driver/loop.py` and the `gate` field until 3.1 passes.
 
 ## 4. Pilot on the driver
 
