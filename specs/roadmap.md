@@ -18,26 +18,28 @@ Everything needed to benchmark is written down before any harness code exists.
 | 1.3   | Methodology dossiers: one document per methodology to benchmark (Markdown, HTML and slides). Each gives the pinned version, workflow step by step, artifacts, human gates, and exactly how to run it headless with the fixed agent (files to install, prompts per step, gate policy) | done | `docs/methodologies/` |
 | 1.4   | Benchmark harness options: document Harbor, Inspect AI and a custom runner (isolation, agent support, multi-step tasks, cost) and pick one. Decided: Harbor + Claude Agent SDK driver; stakeholder outside the container; local Docker first | done | `docs/harness/`, `docs/decisions/` |
 | 1.4b  | Ready-to-use templates: every method installable at its pinned version with one command, plus a prompt sheet per method | done | `methodologies/` |
-| 1.5   | Evaluation protocol: task suite design, metrics, simulated stakeholder, runs per cell, analysis plan, pilot plan and budget; settle the open decisions from 1.2 | current | `docs/protocol.md` |
-| 1.6   | Pick the first two methodologies to benchmark and replan Phases 2–4                            | planned | —                    |
+| 1.5   | Evaluation protocol: task suite design, metrics, simulated stakeholder, runs per cell, analysis plan, pilot plan and budget; settle the open decisions from 1.2 | done | `docs/protocol.md` |
+| 1.6   | Pick the first two methodologies to benchmark and replan Phases 2–4. Decided: Spec Kit + OpenSpec vs no-spec | done | `docs/decisions/2026-12-23-first-methods.md` |
 
 **Phase 1 is done when** every methodology to benchmark has a dossier, the harness is chosen,
 and the evaluation protocol is written.
 
 ## Phase 2 — Benchmark two methodologies (MVP)
 
-Provisional until 1.6. The two methodologies are chosen in 1.6.
+Arms: GitHub Spec Kit v1.5.0, OpenSpec v2.3.0 and the no-spec baseline (decision 2026-12-23). Runs bill the owner's
+Claude Code plan and the owner launches each batch (decision 2026-12-11, agent billing).
 
 | Order | Feature                                                                                  | Status  | Change |
 |-------|------------------------------------------------------------------------------------------|---------|-------------|
-| 2.0   | **Owner action:** install Docker Desktop (Linux containers) and provide an Anthropic API key for paid runs | planned | — |
+| 2.0   | **Owner action:** install the Claude Code CLI and `uv`, run `claude setup-token`, and install Docker Desktop (Linux containers) | current | — |
 | 2.1   | Project skeleton: uv package, CLI, schemas for methodology `meta.yaml` and Harbor tasks, `validate` command | planned | —           |
-| 2.2   | Harness spikes (host stakeholder reachable from a custom Harbor agent; Spec Kit questions through the SDK), then the custom Harbor agent + methodology driver, budgets, fake agent, run records | planned | — |
-| 2.3   | The two methodologies as templates, following their dossiers                              | planned | —           |
-| 2.4   | Pilot tasks (2–3) with visible brief, hidden brief and hidden acceptance tests             | planned | —           |
+| 2.1b  | Docker-free local pilot (accepted by the owner 2026-12-23): `sddbench pilot run/report`, each arm in a fresh temp folder, `claude -p` on the owner's token, hidden tests run afterwards; one task, no stakeholder. A smoke test, not evidence | done | `add-local-pilot-runner` |
+| 2.2   | Harness spikes (host stakeholder reachable from a custom Harbor agent; Spec Kit clarify questions through the driver), then the custom Harbor agent + methodology driver (`plan` backend first), budgets, fake agent, run records | planned | — |
+| 2.3   | Spec Kit, OpenSpec and the no-spec baseline baked into run images at their pins, following their dossiers | planned | —           |
+| 2.4   | Pilot tasks: 2 development + 6 pilot items (one a 3-step chain) with visible brief, hidden fact brief and hidden acceptance tests, per protocol §4 | planned | —           |
 | 2.5   | Simulated stakeholder answering from the hidden brief; intervention logging                | planned | —           |
 | 2.6   | Scoring and report: metrics and analysis from the protocol                                 | planned | —           |
-| 2.7   | Noise baseline (same setup run twice) and first benchmark of the two methodologies         | planned | —           |
+| 2.7   | Stage 0 smoke test (2 episodes), then the Stage 1 pilot: 3 arms × 8 items × K=3 (72 episodes), launched by the owner | planned | —           |
 
 **MVP is done when** the two methodologies are benchmarked on the pilot tasks with the repetitions the protocol
 requires, and the report shows every protocol metric with uncertainty, with every feature tested.
@@ -46,7 +48,7 @@ requires, and the report shows every protocol metric with uncertainty, with ever
 
 | Order | Feature                                                                              | Status | Notes                                 |
 |-------|--------------------------------------------------------------------------------------|--------|---------------------------------------|
-| 3.1   | Remaining methodology templates, one feature each, from their dossiers                | idea   | List and order fixed in 1.6           |
+| 3.1   | Remaining methods as harness arms, one feature each, from their dossiers              | idea   | Order: Superpowers, Pocock, Kiro, BMAD, PRP, Anthropic, DLAI template, AI-DLC; screening may cut |
 | 3.2   | Full task suite: greenfield, brownfield, multi-feature chains, controlled ambiguity   | idea   | Size from the protocol                |
 | 3.3   | Full benchmark and analysis report across all methodologies                           | idea   |                                       |
 | 3.4   | Upstream tracking: `check-upstream` flags changed sources in `meta.yaml`              | idea   |                                       |

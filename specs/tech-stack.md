@@ -15,7 +15,7 @@
 | Harness         | Harbor                         | 0.28.x  | Task format, containers, hidden-test verifier, multi-step chains, parallel runs (decision: `docs/decisions/2026-12-11-harness.md`) |
 | Isolation       | Docker Desktop (Linux containers) | 24+  | Harbor's local runtime; every run in a fresh container       |
 | Agent           | Claude Code, pinned version    | pinned  | The fixed agent under test                                   |
-| Agent driver    | Claude Agent SDK (Python)      | pinned  | Runs methodology phases (fresh or resumed sessions) and answers gates programmatically |
+| Agent driver    | Claude Code CLI headless (`claude -p`, owner's plan) or Claude Agent SDK (Python, API key) | pinned | Runs methodology phases (fresh or resumed sessions) and answers gates programmatically; backend choice in `docs/decisions/2026-12-11-agent-billing.md` |
 | Dev workflow    | OpenSpec CLI                   | 2.3.0   | Develops this repo (not a runtime dependency); see `AGENTS.md` |
 | Results store   | JSONL (raw) + SQLite (stdlib)  | —       | Append-only raw records; SQL for aggregation                 |
 | Reports         | Jinja2 → Markdown/HTML         | 3.x     | Static, diffable reports with no server                      |

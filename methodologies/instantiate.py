@@ -57,6 +57,7 @@ class InstallError(Exception):
 
 # ---------- loading and validation ----------
 
+
 def available(methods_dir: Path) -> list[str]:
     return sorted(p.parent.name for p in methods_dir.glob("*/meta.yaml"))
 
@@ -130,8 +131,10 @@ def _validate_step(step: object, folder: Path) -> list[str]:
         if not body.get("repo") or not body.get("ref"):
             problems.append("git needs 'repo' and 'ref'")
         paths = body.get("paths")
-        if not isinstance(paths, list) or not paths or not all(
-            isinstance(p, dict) and p.get("from") and p.get("to") for p in paths
+        if (
+            not isinstance(paths, list)
+            or not paths
+            or not all(isinstance(p, dict) and p.get("from") and p.get("to") for p in paths)
         ):
             problems.append("git needs 'paths', a list of {from, to}")
     elif kind == "run":
@@ -145,10 +148,13 @@ def _validate_step(step: object, folder: Path) -> list[str]:
 
 # ---------- planning ----------
 
+
 @dataclass
 class Plan:
     writes: list[tuple[str, Path]] = field(default_factory=list)  # (target-relative path, source file)
-    steps: list[tuple[str, object]] = field(default_factory=list)  # ordered ("write", idx) / ("run", (argv, env))
+    steps: list[tuple[str, object]] = field(
+        default_factory=list
+    )  # ordered ("write", idx) / ("run", (argv, env))
     tools: dict[str, str] = field(default_factory=dict)  # tool -> install hint
     notes: list[str] = field(default_factory=list)
 
@@ -220,6 +226,7 @@ def make_plan(meta: dict, folder: Path, agent: str, workdir: Path | None) -> Pla
 
 # ---------- execution ----------
 
+
 def missing_tools(plan: Plan) -> list[str]:
     return [f"{tool} (install: {hint})" for tool, hint in plan.tools.items() if shutil.which(tool) is None]
 
@@ -259,6 +266,7 @@ def execute(plan: Plan, target: Path) -> None:
 
 
 # ---------- command line ----------
+
 
 def main(argv: list[str] | None = None) -> int:
     for stream in (sys.stdout, sys.stderr):
@@ -307,8 +315,7 @@ def main(argv: list[str] | None = None) -> int:
                     clash = conflicts(plan, target)
                     if clash and not args.force:
                         raise InstallError(
-                            "these files already exist (use --force to overwrite):\n  "
-                            + "\n  ".join(clash)
+                            "these files already exist (use --force to overwrite):\n  " + "\n  ".join(clash)
                         )
                     print("\n".join(describe(plan)))
                     execute(plan, target)

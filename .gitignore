@@ -1,2 +1,6 @@
 __pycache__/
 *.pyc
+
+# Run outputs; only published reports are kept.
+results/*
+!results/reports/

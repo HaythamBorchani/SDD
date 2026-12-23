@@ -17,3 +17,8 @@ phases:
     prompt: "(same session)"
     gate: "Answer questions if the agent asks."
 next: "Fill in the project facts in the rules file, then describe the task to the agent."
+headless:
+  baseline: true
+  steps:
+    - name: Prompt and build
+      prompt: "{brief}\n\nProject facts: {facts}"

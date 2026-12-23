@@ -21,6 +21,65 @@ directly under the date heading.
 -->
 
 
+## 2026-12-23 (local pilot runner)
+
+### Local pilot runner — `openspec/changes/archive/2026-12-23-add-local-pilot-runner/`
+
+- First harness code: the `sddbench` package with `sddbench pilot run` and `sddbench pilot report`. A run installs
+  Spec Kit, OpenSpec or the no-spec baseline into a fresh temp folder, drives its steps with `claude -p` on the
+  owner's subscription token (the API key is removed), answers any question with one fixed approval, scores the
+  result with hidden tests in a separate copy, and writes one JSON record. Without `--live` it only prints the plan
+  and an estimate.
+- The arms' headless steps live in their `meta.yaml` (new `headless` section), so adding an arm needs no code.
+- First pilot task, `tasks/todo-due-dates/`: a fixed CLI contract, 15 hidden black-box tests and a reference
+  solution they pass on.
+- Transcripts are scanned for any tool call naming the task folder; such runs are marked contaminated.
+- Owner guide: `docs/pilot.md` (setup, commands, safety, reading the report), linked from the hub.
+- 44 new tests on a fake Claude CLI; ruff and `mypy --strict` clean.
+
+**Deviations from spec:** none. While scoring an empty workspace, one hidden test turned out to pass with no code at
+all (a missing module also exits with code 1); it now checks that `add` works first.
+**Lessons → constitution:** prompts go to `claude -p` on standard input, because npm's Windows `.cmd` shim mangles
+multi-line arguments. Python 3.11 is accepted until `uv` provides 3.12.
+**Next:** the owner installs the Claude Code CLI and `uv`, runs `claude setup-token`, and launches the first runs
+(roadmap 2.0); the measured plan usage per run then sizes Stage 1.
+
+## 2026-12-23 (first methods)
+
+- Picked the first two methods to benchmark: GitHub Spec Kit v1.5.0 and OpenSpec v2.3.0, against the no-spec
+  baseline (`docs/decisions/2026-12-23-first-methods.md`). They are the widest heavy-vs-light contrast, both were
+  arms in the Uvik benchmark, and both install with their own pinned installers.
+- Replanned the roadmap: Phase 2 rows now name these arms and the 72-episode pilot on the owner's plan; row 2.0
+  lists the owner's installs (Claude Code CLI, `uv`, `claude setup-token`, Docker Desktop). A Docker-free local
+  pilot is proposed as row 2.1b for the owner to accept or drop. Phase 3 fixes the order of the other eight arms.
+
+**Lessons → constitution:** this repo is built with OpenSpec, a benchmarked arm; recorded as a threat with the
+protocol's mitigations.
+
+## 2026-12-22 (protocol update)
+
+- Updated the evaluation protocol (`docs/protocol.md`) with the cost study's changes: the separate A/A stage is
+  folded into the pilot (Stage 0 is now a 2-episode smoke test), Stage 0 measures how much of the owner's plan
+  limit one episode uses, and Stage 3 gets a pre-registered sequential stopping rule. Phase 2 drops from 92 to
+  74 episodes (about $610 on Opus 5.5, $300 on Sonnet 5.5, or $0 extra on the owner's plan).
+- AI-DLC is listed as a candidate arm (eleven arms in all), and the no-screening Phase 3 row is repriced for it.
+- The intervention cap now counts only corrective interventions (rejections, corrections). Questions and
+  approvals a method asks for are counted and priced but not capped, so gate-heavy methods are not cut off by
+  design; a 60-turn guard stops runaway loops.
+
+**Deviations from spec:** none.
+
+## 2026-12-22 (AI-DLC)
+
+- Added AWS AI-DLC (AI-Driven Development Life Cycle) v2.12.0 as a tenth method: a dossier (Markdown, HTML,
+  slides) and a template, `python methodologies/instantiate.py aidlc <repo>`, which runs the upstream
+  `aidlc config` and pins the project to 2.12.0. The benchmark arm uses the Classic profile (Inception and
+  Construction, ending at Build and Test), with Express as its gate-free ablation.
+- It is a candidate arm only; row 1.6 decides whether it is benchmarked.
+
+**Lessons → constitution:** AI-DLC's gates need a recorded human turn. The row 2.2 harness spike must also check
+whether answers given through the Agent SDK's question picker count as one, or whether the stakeholder has to
+reply as a plain user turn.
 
 ## 2026-12-16
 
@@ -111,3 +170,29 @@ correctly refuses. BMAD's `npx skills add …#v7.2.1` step was run by hand and i
 
 **Deviations from spec:** none.
 **Lessons → constitution:** none yet. Protocol §9 and §10 edits wait for the review of PR #9.
+
+## 2026-12-11 (protocol)
+
+- Wrote the evaluation protocol (`docs/protocol.md`): fixed conditions for every arm, task rules and strata,
+  the fact-brief stakeholder, primary and secondary metrics, the analysis model, the four stages with exit
+  criteria, and a budget (Phase 2 about $730 on Opus 5.5, about $370 on Sonnet 5.5).
+- Settled the ten open decisions from the evaluation report.
+- Scored tasks will live in a separate private repository, because this repository is now public.
+- WebSearch and WebFetch are denied to every arm, to prevent contamination.
+
+**Deviations from spec:** the simulator defaults to a different Claude model rather than a different model
+family (one API key); a second-family sensitivity run covers it when a second key is available.
+**Lessons → constitution:** none yet. The analysis libraries are added to `tech-stack.md` with roadmap 2.6.
+**Next:** roadmap 1.6, pick the first two methods and replan Phase 2 with the protocol's numbers.
+
+## 2026-12-11 (plan billing)
+
+- Benchmark runs use the owner's Claude Code plan, through a `claude setup-token` token, and the owner launches
+  each batch. The simulated stakeholder stays automated.
+- The driver gets two backends: Claude Code headless on the owner's plan, and the Agent SDK with an API key for
+  anyone else.
+- A run cut off by a usage limit counts as an infrastructure failure and is rerun.
+- Dollar costs are still computed from tokens for comparison.
+
+**Deviations from spec:** none. Decision recorded in `docs/decisions/2026-12-11-agent-billing.md`.
+**Lessons → constitution:** `tech-stack.md` driver row lists both backends.

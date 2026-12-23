@@ -26,3 +26,14 @@ phases:
 deviations:
   - "--script py is used so the helper scripts run on Windows without PowerShell 7; use --script sh on macOS/Linux if preferred."
 next: "Run /speckit-constitution with your project's principles."
+headless:
+  # Pilot steps: one fresh session per command, as the dossier prescribes.
+  steps:
+    - {name: Constitution, prompt: "/speckit-constitution Principles for this project. Project facts: {facts}"}
+    - {name: Specify, prompt: "/speckit-specify {brief}"}
+    - {name: Clarify, prompt: "/speckit-clarify"}
+    - {name: Plan, prompt: "/speckit-plan {facts}"}
+    - {name: Tasks, prompt: "/speckit-tasks"}
+    - {name: Analyze, prompt: "/speckit-analyze"}
+    - {name: Implement, prompt: "/speckit-implement"}
+    - {name: Converge, prompt: "/speckit-converge", repeat_until: "Converged", max_repeats: 3}

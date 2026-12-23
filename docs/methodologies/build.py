@@ -309,7 +309,7 @@ def render_overview_html(methods: list[dict], ov: dict) -> str:
 
 def render_overview_slides(methods: list[dict], ov: dict) -> str:
     s = [slide(f'<p class="eyebrow">{html.escape(ov["eyebrow"])}</p><h1>{html.escape(ov["title"])}</h1><p class="lead">{inline(ov["lead"])}</p>', "title c-baseline")]
-    s.append(slide("<h2>Ten benchmark arms</h2>" + table(["Method", "Version", "Family", "In one line"],
+    s.append(slide(f"<h2>{len(methods)} benchmark arms</h2>" + table(["Method", "Version", "Family", "In one line"],
                    [[m["short"], m["version"], CLUSTERS[m["cluster"]][0], m["tagline"]] for m in methods], "dense")))
     s.append(slide("<h2>Three families and a floor</h2>" + table(["Family", "What defines it", "Members"], [
         [name, desc, ", ".join(m["short"] for m in methods if m["cluster"] == key)] for key, (name, desc) in CLUSTERS.items()], "dense")))
