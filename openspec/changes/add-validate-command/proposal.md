@@ -30,7 +30,8 @@ pilot tasks (2.4) will add many folders, so that rule needs a check before they 
   - for chained tasks, `steps/step-N/` numbered from 1 without gaps, each with its own instruction.
 - The pilot task `tasks/todo-due-dates/` becomes a complete Harbor task. It gains an `environment/Dockerfile`
   (Python 3.12 with pytest) and a `tests/test.sh` verifier that writes the hidden-test pass fraction as the reward.
-- The pilot's arm and task loaders read through the same schemas, so a folder that validates also loads.
+- The pilot's arm and task loaders read the headless steps and `task.toml` through the same models, so the
+  pilot and `validate` apply the same rules to them.
 
 ## Capabilities
 

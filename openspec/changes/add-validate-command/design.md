@@ -44,9 +44,11 @@
    Harbor files, step numbering) run only after the model parses, and add their own sentences.
 5. **Prompt sheet rule.** A phase matches a `## ` heading that contains its name, ignoring case. This is the same
    rule the existing folder test uses, so no prompt sheet needs editing.
-6. **Pilot loaders reuse the schemas.** `load_arm` parses the whole `meta.yaml` with the methodology model. It
-   still raises `PilotError("... has no headless steps ...")` when the section is missing, and "invalid headless
-   steps" for schema errors inside it. Moving the first-step rule into the schema keeps the existing message.
+6. **Pilot loaders reuse the schemas.** `load_arm` parses the `headless` section with the shared headless
+   model, which includes the first-step rule, and keeps its existing messages ("has no headless steps", "invalid
+   headless steps", "first step"). It does not parse the whole file strictly. The pilot tests build arms from
+   minimal `meta.yaml` files, and rejecting those would weaken existing tests. A full check is `sddbench
+   validate`'s job.
    `load_task` parses `task.toml` with the task model, but keeps its own lighter folder check (`instruction.md`,
    `tests/`), so a run is not blocked on a missing Dockerfile it does not use.
 7. **The verifier script is parameterized.** `tests/test.sh` reads `TESTS_DIR` (default `/tests`), `APP_DIR`
@@ -69,5 +71,6 @@
   runs a real Harbor job and tightens the schema if needed.
 - [Git Bash path handling on Windows] → The test passes absolute paths through environment variables (not
   arguments), and is skipped when `bash` cannot be found.
-- [Making the whole `meta.yaml` strict can break the pilot on unrelated typos] → This is intended: a folder that
-  fails `validate` should not be run.
+- [The pilot can still run an arm whose `meta.yaml` fails `validate` outside the headless section] → `docs/pilot.md`
+  tells the owner to run `sddbench validate` first. Strict loading in the pilot would break its minimal test
+  fixtures.

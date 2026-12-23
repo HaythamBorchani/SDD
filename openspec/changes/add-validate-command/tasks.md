@@ -2,12 +2,12 @@
 
 ## 1. Methodology schema
 
-- [ ] 1.1 Write tests for the methodology check: every real methodology folder passes, plus one test for each
+- [x] 1.1 Write tests for the methodology check: every real methodology folder passes, plus one test for each
   problem: unknown key, missing field, unknown install step kind, missing template file, missing dossier, id/folder
   mismatch, phase without a prompt sheet section, first headless step continuing a session, a repeating step
   without an end text. Also a test that `instantiate.validate` and the schema both reject the shared broken
   examples. Run them and confirm they fail because the module does not exist yet.
-- [ ] 1.2 Implement `src/sddbench/schemas/methodology.py` (models and `check_methodology`) until the tests in 1.1
+- [x] 1.2 Implement `src/sddbench/schemas/methodology.py` (models and `check_methodology`) until the tests in 1.1
   pass.
 
 ## 2. Task schema and the pilot task's Harbor files
