@@ -2,8 +2,8 @@ from pathlib import Path
 
 import pytest
 import yaml
-
 from conftest import METHODS, write
+
 from sddbench.pilot.errors import PilotError
 from sddbench.pilot.models import load_arm, render
 
@@ -47,12 +47,15 @@ def test_unknown_arm_is_rejected() -> None:
 
 
 def test_first_step_continuing_a_session_is_rejected(tmp_path: Path) -> None:
-    write(tmp_path / "bad" / "meta.yaml", """
+    write(
+        tmp_path / "bad" / "meta.yaml",
+        """
         id: bad
         upstream: {version: "1"}
         headless:
           steps:
             - {name: One, prompt: "{brief}", session: continue}
-        """)
+        """,
+    )
     with pytest.raises(PilotError, match="first step"):
         load_arm(tmp_path, "bad")

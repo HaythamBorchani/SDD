@@ -12,8 +12,9 @@ import tempfile
 import time
 from contextlib import redirect_stderr, redirect_stdout
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
+from types import ModuleType
 from typing import TYPE_CHECKING, Literal
 
 from pydantic import BaseModel
@@ -79,7 +80,7 @@ class Execution:
     wall_seconds: float = 0.0
 
 
-def _load_instantiate(methods_dir: Path) -> object:
+def _load_instantiate(methods_dir: Path) -> ModuleType:
     spec = importlib.util.spec_from_file_location("sddbench_instantiate", methods_dir / "instantiate.py")
     if spec is None or spec.loader is None:
         raise InstallError(f"cannot load {methods_dir / 'instantiate.py'}")
@@ -91,8 +92,13 @@ def _load_instantiate(methods_dir: Path) -> object:
 
 
 def _git(cwd: Path, *args: str) -> None:
-    subprocess.run(["git", "-c", "user.name=sddbench", "-c", "user.email=sddbench@example.invalid", *args],
-                   cwd=cwd, check=True, capture_output=True, text=True)
+    subprocess.run(
+        ["git", "-c", "user.name=sddbench", "-c", "user.email=sddbench@example.invalid", *args],
+        cwd=cwd,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
 
 
 def prepare_workspace(arm: Arm, task: Task, settings: RunSettings, *, run_id: str) -> Path:
@@ -101,13 +107,23 @@ def prepare_workspace(arm: Arm, task: Task, settings: RunSettings, *, run_id: st
     workspace.mkdir(parents=True)
     (workspace / "BRIEF.md").write_text(task.instruction, encoding="utf-8")
     # The installer lives beside the methods; fall back to the repository's copy for test method folders.
-    installer_dir = settings.methods_dir if (settings.methods_dir / "instantiate.py").exists() else (
-        Path(__file__).resolve().parents[3] / "methodologies")
+    installer_dir = (
+        settings.methods_dir
+        if (settings.methods_dir / "instantiate.py").exists()
+        else (Path(__file__).resolve().parents[3] / "methodologies")
+    )
     instantiate = _load_instantiate(installer_dir)
     out = io.StringIO()
     with redirect_stdout(out), redirect_stderr(out):
-        code = instantiate.main([arm.id, str(workspace), "--force",  # type: ignore[attr-defined]
-                                 "--methods-dir", str(settings.methods_dir)])
+        code = instantiate.main(
+            [
+                arm.id,
+                str(workspace),
+                "--force",
+                "--methods-dir",
+                str(settings.methods_dir),
+            ]
+        )
     if code != 0:
         raise InstallError(f"installing '{arm.id}' failed:\n{out.getvalue().strip()}")
     _git(workspace, "init", "-q")
@@ -128,19 +144,37 @@ def execute(arm: Arm, task: Task, workspace: Path, transcripts: Path, settings: 
 
     def call(step: str, kind: Literal["step", "gate_reply"], prompt: str, resume: str | None) -> AgentResult:
         remaining = settings.wall_cap_sec - (time.monotonic() - started)
-        result = call_agent(settings.command, prompt=prompt, cwd=workspace,
-                            transcript=transcripts / f"{len(run.calls) + 1:02d}.jsonl", model=settings.model,
-                            max_turns=settings.max_turns, timeout=max(remaining, 1.0), resume=resume,
-                            token=settings.token)
+        result = call_agent(
+            settings.command,
+            prompt=prompt,
+            cwd=workspace,
+            transcript=transcripts / f"{len(run.calls) + 1:02d}.jsonl",
+            model=settings.model,
+            max_turns=settings.max_turns,
+            timeout=max(remaining, 1.0),
+            resume=resume,
+            token=settings.token,
+        )
         run.usage.add(result.usage)
         run.model = run.model or result.model
         run.agent_version = run.agent_version or result.agent_version
-        run.calls.append(Call(
-            step=step, kind=kind, session_id=result.session_id, num_turns=result.num_turns,
-            duration_ms=result.duration_ms, is_error=result.is_error, subtype=result.subtype,
-            input_tokens=result.usage.input, cache_write_tokens=result.usage.cache_write,
-            cache_read_tokens=result.usage.cache_read, output_tokens=result.usage.output,
-            reported_cost_usd=result.reported_cost_usd, transcript=str(result.transcript)))
+        run.calls.append(
+            Call(
+                step=step,
+                kind=kind,
+                session_id=result.session_id,
+                num_turns=result.num_turns,
+                duration_ms=result.duration_ms,
+                is_error=result.is_error,
+                subtype=result.subtype,
+                input_tokens=result.usage.input,
+                cache_write_tokens=result.usage.cache_write,
+                cache_read_tokens=result.usage.cache_read,
+                output_tokens=result.usage.output,
+                reported_cost_usd=result.reported_cost_usd,
+                transcript=str(result.transcript),
+            )
+        )
         return result
 
     def stop_reason(result: AgentResult) -> tuple[Outcome, str] | None:
@@ -180,13 +214,18 @@ def execute(arm: Arm, task: Task, workspace: Path, transcripts: Path, settings: 
 
 
 def _runner_commit() -> str:
-    done = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=Path(__file__).resolve().parent,
-                          capture_output=True, text=True)
+    done = subprocess.run(
+        ["git", "rev-parse", "--short", "HEAD"],
+        cwd=Path(__file__).resolve().parent,
+        capture_output=True,
+        text=True,
+    )
     return done.stdout.strip() or "unknown"
 
 
-def run_once(arm_id: str, task_id: str, rep: int, settings: RunSettings, *, tasks_dir: Path,
-             results_dir: Path) -> RunRecord:
+def run_once(
+    arm_id: str, task_id: str, rep: int, settings: RunSettings, *, tasks_dir: Path, results_dir: Path
+) -> RunRecord:
     """Install, drive, score and record one run."""
     from sddbench.pilot.models import load_arm, load_task
     from sddbench.pilot.record import RunRecord, write_record
@@ -194,7 +233,7 @@ def run_once(arm_id: str, task_id: str, rep: int, settings: RunSettings, *, task
 
     arm = load_arm(settings.methods_dir, arm_id)
     task = load_task(tasks_dir, task_id)
-    started = datetime.now(timezone.utc)
+    started = datetime.now(UTC)
     run_id = f"{started:%Y%m%dT%H%M%SZ}-{arm_id}-{task_id}-r{rep}"
     run_dir = settings.work_root / run_id
     transcripts = run_dir / "transcripts"
@@ -213,16 +252,37 @@ def run_once(arm_id: str, task_id: str, rep: int, settings: RunSettings, *, task
         contaminated = is_contaminated(sorted(transcripts.glob("*.jsonl")), task)
     usage = execution.usage
     record = RunRecord(
-        run_id=run_id, arm=arm.id, arm_version=arm.version, task=task.id, rep=rep, outcome=execution.outcome,
-        message=execution.message, started_at=started.isoformat(), wall_seconds=round(execution.wall_seconds, 1),
-        model=execution.model or settings.model, agent_version=execution.agent_version,
-        runner_commit=_runner_commit(), gate_reply=GATE_REPLY, calls=execution.calls,
-        tokens={"input": usage.input, "cache_write": usage.cache_write, "cache_read": usage.cache_read,
-                "output": usage.output},
-        cost_usd=round(cost_usd(usage, settings.model), 4), turns=sum(c.num_turns for c in execution.calls),
-        interventions=execution.interventions, tests_passed=passed, tests_total=total,
-        partial_credit=round(passed / total, 4) if total else 0.0, resolved=total > 0 and passed == total,
-        contaminated=contaminated, workspace=str(workspace), transcripts_dir=str(transcripts))
+        run_id=run_id,
+        arm=arm.id,
+        arm_version=arm.version,
+        task=task.id,
+        rep=rep,
+        outcome=execution.outcome,
+        message=execution.message,
+        started_at=started.isoformat(),
+        wall_seconds=round(execution.wall_seconds, 1),
+        model=execution.model or settings.model,
+        agent_version=execution.agent_version,
+        runner_commit=_runner_commit(),
+        gate_reply=GATE_REPLY,
+        calls=execution.calls,
+        tokens={
+            "input": usage.input,
+            "cache_write": usage.cache_write,
+            "cache_read": usage.cache_read,
+            "output": usage.output,
+        },
+        cost_usd=round(cost_usd(usage, settings.model), 4),
+        turns=sum(c.num_turns for c in execution.calls),
+        interventions=execution.interventions,
+        tests_passed=passed,
+        tests_total=total,
+        partial_credit=round(passed / total, 4) if total else 0.0,
+        resolved=total > 0 and passed == total,
+        contaminated=contaminated,
+        workspace=str(workspace),
+        transcripts_dir=str(transcripts),
+    )
     write_record(record, results_dir)
     log.info("run %s: %s, %d/%d hidden tests", run_id, record.outcome, passed, total)
     return record

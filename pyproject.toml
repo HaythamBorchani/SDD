@@ -29,10 +29,16 @@ testpaths = ["tests"]
 [tool.ruff]
 line-length = 110
 target-version = "py311"
-extend-exclude = ["docs/methodologies/source", "examples"]
+extend-exclude = ["docs", "examples"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
+# Typer declares options as call defaults by design.
+ignore = ["B008"]
+
+[tool.ruff.lint.per-file-ignores]
+# A YAML fixture that holds one long shell line.
+"tests/test_instantiate.py" = ["E501"]
 
 [tool.mypy]
 python_version = "3.11"

@@ -39,8 +39,8 @@
 
 ## 8. Integration and wrap-up
 
-- [ ] 8.1 Run the full suite (`python -m pytest`), `ruff check`, `ruff format --check` and `mypy --strict src`; all clean
-- [ ] 8.2 Update `CHANGELOG.md` and mark roadmap row 2.1b `done`; verify `python docs/build_docs.py` builds the hub
+- [x] 8.1 Run the full suite (`python -m pytest`), `ruff check`, `ruff format --check` and `mypy --strict src`; all clean
+- [x] 8.2 Update `CHANGELOG.md` and mark roadmap row 2.1b `done`; verify `python docs/build_docs.py` builds the hub
 
 ## Workflow follow-up
 

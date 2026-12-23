@@ -51,4 +51,6 @@ def write_record(record: RunRecord, results_dir: Path) -> Path:
 
 def read_records(results_dir: Path) -> list[RunRecord]:
     folder = records_dir(results_dir)
-    return [RunRecord.model_validate_json(p.read_text(encoding="utf-8")) for p in sorted(folder.glob("*.json"))]
+    return [
+        RunRecord.model_validate_json(p.read_text(encoding="utf-8")) for p in sorted(folder.glob("*.json"))
+    ]

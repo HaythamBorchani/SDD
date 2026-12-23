@@ -33,8 +33,13 @@ class TestScore:
 
 
 def _pytest(args: list[str], cwd: Path, timeout: float) -> subprocess.CompletedProcess[str]:
-    return subprocess.run([sys.executable, "-m", "pytest", *args, "-p", "no:cacheprovider", "--rootdir", str(cwd)],
-                          cwd=cwd, capture_output=True, text=True, timeout=timeout)
+    return subprocess.run(
+        [sys.executable, "-m", "pytest", *args, "-p", "no:cacheprovider", "--rootdir", str(cwd)],
+        cwd=cwd,
+        capture_output=True,
+        text=True,
+        timeout=timeout,
+    )
 
 
 def _expected_total(task: Task, scratch: Path, timeout: float) -> int:
@@ -57,7 +62,9 @@ def score(workspace: Path, task: Task, score_dir: Path, timeout: float = 300.0) 
             ran += int(suite.get("tests", 0)) - int(suite.get("skipped", 0))
             failed += int(suite.get("failures", 0)) + int(suite.get("errors", 0))
     total = max(ran, _expected_total(task, score_dir.parent / f"{score_dir.name}-collect", timeout))
-    return TestScore(passed=max(ran - failed, 0), total=total, output_tail=(done.stdout + done.stderr)[-3000:])
+    return TestScore(
+        passed=max(ran - failed, 0), total=total, output_tail=(done.stdout + done.stderr)[-3000:]
+    )
 
 
 def _tool_inputs(transcript: Path) -> list[str]:

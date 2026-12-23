@@ -7,8 +7,19 @@ from collections import defaultdict
 
 from sddbench.pilot.record import RunRecord
 
-HEADER = ["Arm", "Task", "Scored runs", "Infra failures", "Partial credit", "Resolved", "Cost (US$)",
-          "Wall time (min)", "Turns", "Interventions", "Contaminated"]
+HEADER = [
+    "Arm",
+    "Task",
+    "Scored runs",
+    "Infra failures",
+    "Partial credit",
+    "Resolved",
+    "Cost (US$)",
+    "Wall time (min)",
+    "Turns",
+    "Interventions",
+    "Contaminated",
+]
 
 
 def _mean_sd(values: list[float], digits: int = 2) -> str:
@@ -25,24 +36,35 @@ def summarize(records: list[RunRecord]) -> list[list[str]]:
     rows = []
     for (arm, task), runs in sorted(groups.items()):
         scored = [r for r in runs if r.outcome != "infra_failure"]
-        rows.append([
-            arm, task, str(len(scored)), str(len(runs) - len(scored)),
-            _mean_sd([r.partial_credit for r in scored]),
-            f"{sum(r.resolved for r in scored)}/{len(scored)}",
-            _mean_sd([r.cost_usd for r in scored]),
-            _mean_sd([r.wall_seconds / 60 for r in scored], 1),
-            _mean_sd([float(r.turns) for r in scored], 1),
-            _mean_sd([float(r.interventions) for r in scored], 1),
-            str(sum(r.contaminated for r in scored)),
-        ])
+        rows.append(
+            [
+                arm,
+                task,
+                str(len(scored)),
+                str(len(runs) - len(scored)),
+                _mean_sd([r.partial_credit for r in scored]),
+                f"{sum(r.resolved for r in scored)}/{len(scored)}",
+                _mean_sd([r.cost_usd for r in scored]),
+                _mean_sd([r.wall_seconds / 60 for r in scored], 1),
+                _mean_sd([float(r.turns) for r in scored], 1),
+                _mean_sd([float(r.interventions) for r in scored], 1),
+                str(sum(r.contaminated for r in scored)),
+            ]
+        )
     return rows
 
 
 def render_markdown(records: list[RunRecord]) -> str:
     rows = summarize(records)
-    lines = ["# Pilot results", "",
-             "Smoke test on the owner's machine: one fixed gate reply, no stakeholder. Not evidence.", "",
-             "Mean ± standard deviation over scored runs. Infrastructure failures are counted, not scored.", "",
-             "| " + " | ".join(HEADER) + " |", "|" + "---|" * len(HEADER)]
+    lines = [
+        "# Pilot results",
+        "",
+        "Smoke test on the owner's machine: one fixed gate reply, no stakeholder. Not evidence.",
+        "",
+        "Mean ± standard deviation over scored runs. Infrastructure failures are counted, not scored.",
+        "",
+        "| " + " | ".join(HEADER) + " |",
+        "|" + "---|" * len(HEADER),
+    ]
     lines += ["| " + " | ".join(row) + " |" for row in rows]
     return "\n".join(lines) + "\n"

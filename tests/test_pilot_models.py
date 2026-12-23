@@ -2,8 +2,8 @@ import shutil
 from pathlib import Path
 
 import pytest
-
 from conftest import REPO
+
 from sddbench.pilot.errors import PilotError
 from sddbench.pilot.models import load_task
 

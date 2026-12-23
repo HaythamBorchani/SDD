@@ -2,11 +2,11 @@ import shutil
 from pathlib import Path
 
 import pytest
-
 from conftest import REPO, write
+
+from sddbench.pilot.agent import Usage
 from sddbench.pilot.models import load_arm, load_task
 from sddbench.pilot.prices import cost_usd, estimate_usd
-from sddbench.pilot.agent import Usage
 from sddbench.pilot.runner import GATE_REPLY, RunSettings, execute, prepare_workspace
 
 ARM_META = """
@@ -45,8 +45,14 @@ def task():
 @pytest.fixture
 def settings(fake_agent, methods: Path, tmp_path: Path) -> RunSettings:
     command, _, _ = fake_agent
-    return RunSettings(command=command, methods_dir=methods, work_root=tmp_path / "runs",
-                       model="claude-opus-5-5", cost_cap_usd=15.0, wall_cap_sec=600.0)
+    return RunSettings(
+        command=command,
+        methods_dir=methods,
+        work_root=tmp_path / "runs",
+        model="claude-opus-5-5",
+        cost_cap_usd=15.0,
+        wall_cap_sec=600.0,
+    )
 
 
 def run(arm, task, settings, tmp_path):
@@ -57,11 +63,14 @@ def run(arm, task, settings, tmp_path):
 
 def test_steps_run_in_order_with_new_and_continued_sessions(methods, task, settings, fake_agent, tmp_path):
     _, _, read_log = fake_agent
-    arm = arm_with(methods, """
+    arm = arm_with(
+        methods,
+        """
     - {name: One, prompt: "Plan {brief}"}
     - {name: Two, prompt: "Facts {facts}", session: continue}
     - {name: Three, prompt: "Build"}
-""")
+""",
+    )
     result = run(arm, task, settings, tmp_path)
     calls = read_log()
     assert [c["session"] for c in calls] == ["sess-1", "sess-1", "sess-3"]
@@ -72,10 +81,14 @@ def test_steps_run_in_order_with_new_and_continued_sessions(methods, task, setti
     assert [c.step for c in result.calls] == ["One", "Two", "Three"]
 
 
-def test_repeat_step_runs_its_maximum_when_the_pattern_never_matches(methods, task, settings, fake_agent, tmp_path):
+def test_repeat_step_runs_its_maximum_when_the_pattern_never_matches(
+    methods, task, settings, fake_agent, tmp_path
+):
     _, set_script, read_log = fake_agent
     set_script([{"result": "Still diverging."}])
-    arm = arm_with(methods, '    - {name: Loop, prompt: "Converge", repeat_until: "Converged", max_repeats: 3}\n')
+    arm = arm_with(
+        methods, '    - {name: Loop, prompt: "Converge", repeat_until: "Converged", max_repeats: 3}\n'
+    )
     result = run(arm, task, settings, tmp_path)
     assert len(read_log()) == 3
     assert result.outcome == "completed"
@@ -84,7 +97,9 @@ def test_repeat_step_runs_its_maximum_when_the_pattern_never_matches(methods, ta
 def test_repeat_step_stops_when_the_pattern_matches(methods, task, settings, fake_agent, tmp_path):
     _, set_script, read_log = fake_agent
     set_script([{"result": "Not yet."}, {"result": "Converged."}])
-    arm = arm_with(methods, '    - {name: Loop, prompt: "Converge", repeat_until: "Converged", max_repeats: 3}\n')
+    arm = arm_with(
+        methods, '    - {name: Loop, prompt: "Converge", repeat_until: "Converged", max_repeats: 3}\n'
+    )
     run(arm, task, settings, tmp_path)
     assert len(read_log()) == 2
 
@@ -112,7 +127,9 @@ def test_cost_cap_stops_further_steps(methods, task, settings, fake_agent, tmp_p
 
 def test_usage_limit_is_an_infrastructure_failure(methods, task, settings, fake_agent, tmp_path):
     _, set_script, _ = fake_agent
-    set_script([{"is_error": True, "subtype": "success", "result": "Claude AI usage limit reached|1767225600"}])
+    set_script(
+        [{"is_error": True, "subtype": "success", "result": "Claude AI usage limit reached|1767225600"}]
+    )
     arm = arm_with(methods, '    - {name: One, prompt: "A"}\n')
     assert run(arm, task, settings, tmp_path).outcome == "infra_failure"
 
@@ -151,4 +168,5 @@ def test_cost_uses_the_fixed_price_sheet():
 
 def test_estimate_is_higher_for_a_method_arm_than_for_the_baseline():
     assert estimate_usd("claude-opus-5-5", baseline=False) == pytest.approx(
-        1.4 * estimate_usd("claude-opus-5-5", baseline=True))
+        1.4 * estimate_usd("claude-opus-5-5", baseline=True)
+    )

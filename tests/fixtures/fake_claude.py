@@ -21,28 +21,63 @@ def main() -> int:
     turn = script[min(index, len(script) - 1)]
     session = argv[argv.index("--resume") + 1] if "--resume" in argv else f"sess-{index + 1}"
     with log.open("a", encoding="utf-8") as fh:
-        fh.write(json.dumps({
-            "argv": argv, "prompt": prompt, "cwd": os.getcwd(), "session": session,
-            "has_token": bool(os.environ.get("CLAUDE_CODE_OAUTH_TOKEN")),
-            "has_api_key": "ANTHROPIC_API_KEY" in os.environ,
-        }) + "\n")
+        fh.write(
+            json.dumps(
+                {
+                    "argv": argv,
+                    "prompt": prompt,
+                    "cwd": os.getcwd(),
+                    "session": session,
+                    "has_token": bool(os.environ.get("CLAUDE_CODE_OAUTH_TOKEN")),
+                    "has_api_key": "ANTHROPIC_API_KEY" in os.environ,
+                }
+            )
+            + "\n"
+        )
     for rel, text in turn.get("write", {}).items():
         target = Path(rel)
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(text, encoding="utf-8")
     model = argv[argv.index("--model") + 1] if "--model" in argv else "unknown"
-    events = [{"type": "system", "subtype": "init", "session_id": session, "model": model,
-               "claude_code_version": "0.0.0-fake", "cwd": os.getcwd()}]
+    events = [
+        {
+            "type": "system",
+            "subtype": "init",
+            "session_id": session,
+            "model": model,
+            "claude_code_version": "0.0.0-fake",
+            "cwd": os.getcwd(),
+        }
+    ]
     for use in turn.get("tool_uses", []):
-        events.append({"type": "assistant", "session_id": session,
-                       "message": {"content": [{"type": "tool_use", **use}]}})
-    events.append({
-        "type": "result", "subtype": turn.get("subtype", "success"), "is_error": turn.get("is_error", False),
-        "result": turn.get("result", "Done."), "session_id": session,
-        "num_turns": turn.get("num_turns", 2), "duration_ms": 1000, "total_cost_usd": 0.01,
-        "usage": turn.get("usage", {"input_tokens": 1000, "cache_creation_input_tokens": 2000,
-                                    "cache_read_input_tokens": 30000, "output_tokens": 500}),
-    })
+        events.append(
+            {
+                "type": "assistant",
+                "session_id": session,
+                "message": {"content": [{"type": "tool_use", **use}]},
+            }
+        )
+    events.append(
+        {
+            "type": "result",
+            "subtype": turn.get("subtype", "success"),
+            "is_error": turn.get("is_error", False),
+            "result": turn.get("result", "Done."),
+            "session_id": session,
+            "num_turns": turn.get("num_turns", 2),
+            "duration_ms": 1000,
+            "total_cost_usd": 0.01,
+            "usage": turn.get(
+                "usage",
+                {
+                    "input_tokens": 1000,
+                    "cache_creation_input_tokens": 2000,
+                    "cache_read_input_tokens": 30000,
+                    "output_tokens": 500,
+                },
+            ),
+        }
+    )
     for event in events:
         print(json.dumps(event), flush=True)
     return 1 if turn.get("is_error") else 0

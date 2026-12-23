@@ -17,8 +17,14 @@ def todo(tmp_path):
     def run(*args, today=TODAY):
         env = {**os.environ, "TODO_FILE": str(store), "TODO_TODAY": today}
         env["PYTHONPATH"] = str(PROJECT) + os.pathsep + env.get("PYTHONPATH", "")
-        return subprocess.run([sys.executable, "-m", "todo", *args], cwd=tmp_path, env=env,
-                              capture_output=True, text=True, timeout=30)
+        return subprocess.run(
+            [sys.executable, "-m", "todo", *args],
+            cwd=tmp_path,
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
 
     return run
 

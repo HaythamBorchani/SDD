@@ -26,8 +26,11 @@ class Task(BaseModel):
     @property
     def hidden_dirs(self) -> list[Path]:
         """Folders the agent must never see."""
-        return [p for p in (self.folder / "tests", self.folder / "solution", self.folder / "stakeholder")
-                if p.exists()]
+        return [
+            p
+            for p in (self.folder / "tests", self.folder / "solution", self.folder / "stakeholder")
+            if p.exists()
+        ]
 
 
 def load_task(tasks_dir: Path, task_id: str) -> Task:
@@ -72,10 +75,16 @@ def load_arm(methods_dir: Path, arm_id: str) -> Arm:
     meta = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
     headless = meta.get("headless")
     if not headless:
-        raise PilotError(f"arm '{arm_id}' has no headless steps in its meta.yaml, so it cannot run in the pilot")
+        raise PilotError(
+            f"arm '{arm_id}' has no headless steps in its meta.yaml, so it cannot run in the pilot"
+        )
     try:
-        arm = Arm(id=arm_id, version=str(meta.get("upstream", {}).get("version", "")),
-                  steps=headless.get("steps", []), baseline=bool(headless.get("baseline", False)))
+        arm = Arm(
+            id=arm_id,
+            version=str(meta.get("upstream", {}).get("version", "")),
+            steps=headless.get("steps", []),
+            baseline=bool(headless.get("baseline", False)),
+        )
     except ValidationError as exc:
         raise PilotError(f"arm '{arm_id}' has invalid headless steps: {exc}") from exc
     if arm.steps[0].session != "new":

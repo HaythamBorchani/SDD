@@ -8,8 +8,14 @@ from sddbench.pilot.agent import AgentStartError, call_agent
 def call(command, tmp_path: Path, **kwargs):
     work = tmp_path / "ws"
     work.mkdir(exist_ok=True)
-    options = {"prompt": "Build it.\nLine two.", "cwd": work, "transcript": tmp_path / "t" / "1.jsonl",
-               "model": "claude-opus-5-5", "max_turns": 50, "timeout": 60.0}
+    options = {
+        "prompt": "Build it.\nLine two.",
+        "cwd": work,
+        "transcript": tmp_path / "t" / "1.jsonl",
+        "model": "claude-opus-5-5",
+        "max_turns": 50,
+        "timeout": 60.0,
+    }
     options.update(kwargs)
     return call_agent(command, **options)
 
@@ -22,7 +28,7 @@ def test_agent_runs_headless_with_streamed_json_the_model_and_web_tools_denied(f
     assert argv[argv.index("--output-format") + 1] == "stream-json"
     assert argv[argv.index("--model") + 1] == "claude-opus-5-5"
     assert "--dangerously-skip-permissions" in argv
-    assert {"WebSearch", "WebFetch"} <= set(argv[argv.index("--disallowedTools") + 1:])
+    assert {"WebSearch", "WebFetch"} <= set(argv[argv.index("--disallowedTools") + 1 :])
     assert "--resume" not in argv
 
 
@@ -50,14 +56,29 @@ def test_token_is_passed_and_api_key_removed(fake_agent, tmp_path, monkeypatch) 
 
 def test_result_is_parsed_and_transcript_kept(fake_agent, tmp_path) -> None:
     command, set_script, _ = fake_agent
-    set_script([{"result": "All done.", "num_turns": 7,
-                 "usage": {"input_tokens": 10, "cache_creation_input_tokens": 20,
-                           "cache_read_input_tokens": 30, "output_tokens": 40}}])
+    set_script(
+        [
+            {
+                "result": "All done.",
+                "num_turns": 7,
+                "usage": {
+                    "input_tokens": 10,
+                    "cache_creation_input_tokens": 20,
+                    "cache_read_input_tokens": 30,
+                    "output_tokens": 40,
+                },
+            }
+        ]
+    )
     result = call(command, tmp_path)
     assert result.text == "All done."
     assert result.num_turns == 7
     assert (result.usage.input, result.usage.cache_write, result.usage.cache_read, result.usage.output) == (
-        10, 20, 30, 40)
+        10,
+        20,
+        30,
+        40,
+    )
     assert result.model == "claude-opus-5-5"
     assert result.agent_version == "0.0.0-fake"
     assert not result.is_error

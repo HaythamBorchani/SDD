@@ -81,8 +81,20 @@ def call_agent(
     token: str | None = None,
 ) -> AgentResult:
     """Run one `claude -p` call in `cwd`, keep its stream-json lines in `transcript`, and parse the result."""
-    argv = [*_resolve(command), "-p", "--output-format", "stream-json", "--verbose", "--model", model,
-            "--dangerously-skip-permissions", "--max-turns", str(max_turns), "--disallowedTools", *DENIED_TOOLS]
+    argv = [
+        *_resolve(command),
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--model",
+        model,
+        "--dangerously-skip-permissions",
+        "--max-turns",
+        str(max_turns),
+        "--disallowedTools",
+        *DENIED_TOOLS,
+    ]
     if resume:
         argv += ["--resume", resume]
     env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}
@@ -91,8 +103,17 @@ def call_agent(
     transcript.parent.mkdir(parents=True, exist_ok=True)
     log.info("agent call in %s (resume=%s)", cwd, resume)
     try:
-        done = subprocess.run(argv, input=prompt, cwd=cwd, env=env, capture_output=True, text=True,
-                              encoding="utf-8", errors="replace", timeout=timeout)
+        done = subprocess.run(
+            argv,
+            input=prompt,
+            cwd=cwd,
+            env=env,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=timeout,
+        )
         stdout, stderr = done.stdout, done.stderr
         timed_out = False
     except FileNotFoundError as exc:
@@ -102,9 +123,15 @@ def call_agent(
         stderr, timed_out = "", True
     transcript.write_text(stdout, encoding="utf-8")
 
-    result = AgentResult(session_id=resume or "", text="", is_error=True,
-                         subtype="timeout" if timed_out else "no_result", num_turns=0, duration_ms=0,
-                         transcript=transcript)
+    result = AgentResult(
+        session_id=resume or "",
+        text="",
+        is_error=True,
+        subtype="timeout" if timed_out else "no_result",
+        num_turns=0,
+        duration_ms=0,
+        transcript=transcript,
+    )
     for line in stdout.splitlines():
         try:
             event = json.loads(line)

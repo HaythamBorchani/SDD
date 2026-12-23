@@ -36,8 +36,12 @@ def price_for(model: str) -> Price:
 
 def cost_usd(usage: Usage, model: str) -> float:
     p = price_for(model)
-    return (usage.input * p.input + usage.output * p.output + usage.cache_read * p.cache_read
-            + usage.cache_write * p.cache_write) / 1_000_000
+    return (
+        usage.input * p.input
+        + usage.output * p.output
+        + usage.cache_read * p.cache_read
+        + usage.cache_write * p.cache_write
+    ) / 1_000_000
 
 
 def estimate_usd(model: str, *, baseline: bool) -> float:

@@ -11,13 +11,15 @@ import typer
 from sddbench.pilot.errors import PilotError
 
 app = typer.Typer(help="SDD Bench: benchmark spec-driven development methodologies.", no_args_is_help=True)
-pilot_app = typer.Typer(help="Docker-free pilot runs on this machine (a smoke test, not evidence).",
-                        no_args_is_help=True)
+pilot_app = typer.Typer(
+    help="Docker-free pilot runs on this machine (a smoke test, not evidence).", no_args_is_help=True
+)
 app.add_typer(pilot_app, name="pilot")
 
 RISK_WARNING = (
-    "Warning: the agent runs on this machine with permission prompts switched off. It works in a temp folder,\n"
-    "but nothing stops it from touching other files. Runs use your Claude Code plan's usage limits."
+    "Warning: the agent runs on this machine with permission prompts switched off.\n"
+    "It works in a temp folder, but nothing stops it from touching other files.\n"
+    "Runs use your Claude Code plan's usage limits."
 )
 
 
@@ -53,14 +55,21 @@ def pilot_run(
         _fail(str(exc))
         return
     typer.echo(f"Pilot: arm {arm} ({arm_model.version}), task {task}, {reps} run(s), model {model}")
-    typer.echo(f"Estimated token cost at API prices: about ${per_run:.2f} per run, ${per_run * reps:.2f} in all")
+    typer.echo(
+        f"Estimated token cost at API prices: about ${per_run:.2f} per run, ${per_run * reps:.2f} in all"
+    )
     if not live:
         typer.echo("Dry run: nothing was started. Add --live to run the agent.")
         return
     typer.echo(RISK_WARNING)
-    settings = RunSettings(command=[claude_bin], methods_dir=methods_dir, model=model,
-                           token=os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"), wall_cap_sec=wall_cap_min * 60,
-                           cost_cap_usd=cost_cap_usd)
+    settings = RunSettings(
+        command=[claude_bin],
+        methods_dir=methods_dir,
+        model=model,
+        token=os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"),
+        wall_cap_sec=wall_cap_min * 60,
+        cost_cap_usd=cost_cap_usd,
+    )
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     for rep in range(1, reps + 1):
         try:
@@ -68,10 +77,12 @@ def pilot_run(
         except PilotError as exc:
             _fail(str(exc))
             return
-        typer.echo(f"  run {rep}: {record.outcome}, {record.tests_passed}/{record.tests_total} hidden tests, "
-                   f"${record.cost_usd:.2f}, {record.wall_seconds / 60:.1f} min"
-                   + (" [CONTAMINATED]" if record.contaminated else "")
-                   + (f" ({record.message})" if record.message else ""))
+        typer.echo(
+            f"  run {rep}: {record.outcome}, {record.tests_passed}/{record.tests_total} hidden tests, "
+            f"${record.cost_usd:.2f}, {record.wall_seconds / 60:.1f} min"
+            + (" [CONTAMINATED]" if record.contaminated else "")
+            + (f" ({record.message})" if record.message else "")
+        )
 
 
 @pilot_app.command("report")

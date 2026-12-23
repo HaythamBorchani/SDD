@@ -21,6 +21,29 @@ directly under the date heading.
 -->
 
 
+## 2026-12-23 (local pilot runner)
+
+### Local pilot runner — `openspec/changes/archive/2026-12-23-add-local-pilot-runner/`
+
+- First harness code: the `sddbench` package with `sddbench pilot run` and `sddbench pilot report`. A run installs
+  Spec Kit, OpenSpec or the no-spec baseline into a fresh temp folder, drives its steps with `claude -p` on the
+  owner's subscription token (the API key is removed), answers any question with one fixed approval, scores the
+  result with hidden tests in a separate copy, and writes one JSON record. Without `--live` it only prints the plan
+  and an estimate.
+- The arms' headless steps live in their `meta.yaml` (new `headless` section), so adding an arm needs no code.
+- First pilot task, `tasks/todo-due-dates/`: a fixed CLI contract, 15 hidden black-box tests and a reference
+  solution they pass on.
+- Transcripts are scanned for any tool call naming the task folder; such runs are marked contaminated.
+- Owner guide: `docs/pilot.md` (setup, commands, safety, reading the report), linked from the hub.
+- 44 new tests on a fake Claude CLI; ruff and `mypy --strict` clean.
+
+**Deviations from spec:** none. While scoring an empty workspace, one hidden test turned out to pass with no code at
+all (a missing module also exits with code 1); it now checks that `add` works first.
+**Lessons → constitution:** prompts go to `claude -p` on standard input, because npm's Windows `.cmd` shim mangles
+multi-line arguments. Python 3.11 is accepted until `uv` provides 3.12.
+**Next:** the owner installs the Claude Code CLI and `uv`, runs `claude setup-token`, and launches the first runs
+(roadmap 2.0); the measured plan usage per run then sizes Stage 1.
+
 ## 2026-12-23 (first methods)
 
 - Picked the first two methods to benchmark: GitHub Spec Kit v1.5.0 and OpenSpec v2.3.0, against the no-spec
