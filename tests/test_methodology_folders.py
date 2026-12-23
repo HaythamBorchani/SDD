@@ -3,7 +3,6 @@ import re
 
 import pytest
 import yaml
-
 from conftest import METHODS, REPO
 
 SOURCES = REPO / "docs" / "methodologies" / "source"

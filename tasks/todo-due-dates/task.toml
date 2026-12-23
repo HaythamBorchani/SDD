@@ -1,0 +1,14 @@
+version = "1.0"
+
+[metadata]
+id = "todo-due-dates"
+kind = "greenfield"
+difficulty = "small"
+# Project facts every arm receives through its own channel (constitution, config, rules file).
+facts = "Python 3.12, standard library only, no third-party packages. Tests with pytest. The code lives in a package named todo at the repository root and runs as `python -m todo`."
+
+[agent]
+timeout_sec = 3600.0
+
+[verifier]
+timeout_sec = 300.0

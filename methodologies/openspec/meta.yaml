@@ -19,3 +19,11 @@ phases:
   - {name: Apply, prompt: "/openspec-apply-change <change-id>", gate: "Tests pass."}
   - {name: Archive, prompt: "/openspec-archive-change <change-id>", gate: "Deltas merged into openspec/specs/."}
 next: "Put your project facts in openspec/config.yaml (context:), then run /openspec-propose <what you want>."
+headless:
+  steps:
+    - name: Project context
+      prompt: "Add these project facts to the context field of openspec/config.yaml, and change nothing else: {facts}"
+    - {name: Propose, prompt: "/openspec-propose {brief}"}
+    - {name: Apply, prompt: "/openspec-apply-change"}
+    - name: Archive
+      prompt: "Archive the finished change with the OpenSpec CLI: openspec archive <change-id> --yes"

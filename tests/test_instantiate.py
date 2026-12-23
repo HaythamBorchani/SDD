@@ -1,7 +1,6 @@
 from pathlib import Path
 
 import pytest
-
 from conftest import git, write
 
 AUTHORED_META = """
@@ -127,7 +126,9 @@ def test_git_step_copies_listed_paths_from_pinned_ref_not_latest(inst, methods, 
     write(upstream / "skills" / "a" / "SKILL.md", "latest\n")
     git(upstream, "commit", "-q", "-am", "two")
 
-    write(methods / "fetch" / "meta.yaml", f"""
+    write(
+        methods / "fetch" / "meta.yaml",
+        f"""
         id: fetch
         name: Fetch method
         dossier: docs/methodologies/fetch.md
@@ -141,7 +142,8 @@ def test_git_step_copies_listed_paths_from_pinned_ref_not_latest(inst, methods, 
                 - {{from: skills/a/, to: "{{skills_dir}}/a/"}}
         phases: [{{name: Go, prompt: go, gate: ""}}]
         next: go
-        """)
+        """,
+    )
     write(methods / "fetch" / "PROMPTS.md", "# Fetch\n\n## Go\n")
     target = tmp_path / "t"
     assert run(inst, methods, "fetch", str(target)) == 0
@@ -150,7 +152,9 @@ def test_git_step_copies_listed_paths_from_pinned_ref_not_latest(inst, methods, 
 
 
 def test_run_step_executes_in_target_with_agent_placeholder(inst, methods, tmp_path):
-    write(methods / "runner" / "meta.yaml", """
+    write(
+        methods / "runner" / "meta.yaml",
+        """
         id: runner
         name: Runner
         dossier: docs/methodologies/runner.md
@@ -162,7 +166,8 @@ def test_run_step_executes_in_target_with_agent_placeholder(inst, methods, tmp_p
               env: {FLAG: "ok"}
         phases: [{name: Go, prompt: go, gate: ""}]
         next: go
-        """)
+        """,
+    )
     write(methods / "runner" / "PROMPTS.md", "# Runner\n\n## Go\n")
     target = tmp_path / "t"
     assert run(inst, methods, "runner", str(target), "--agent", "opencode") == 0

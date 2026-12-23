@@ -1,0 +1,46 @@
+[project]
+name = "sddbench"
+version = "0.1.0"
+description = "Spec-driven development methodologies as templates, and a harness that benchmarks them."
+requires-python = ">=3.11"
+dependencies = [
+    "typer>=0.9",
+    "pydantic>=2",
+    "pyyaml>=6",
+]
+
+[project.scripts]
+sddbench = "sddbench.cli:app"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff", "mypy", "types-PyYAML"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sddbench"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+extend-exclude = ["docs", "examples"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+# Typer declares options as call defaults by design.
+ignore = ["B008"]
+
+[tool.ruff.lint.per-file-ignores]
+# A YAML fixture that holds one long shell line.
+"tests/test_instantiate.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+mypy_path = "src"
