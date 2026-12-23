@@ -15,6 +15,8 @@ The protocol-grade benchmark comes with roadmap rows 2.1–2.7 ([evaluation prot
 3. **uv**, because Spec Kit's installer runs through `uvx`: https://docs.astral.sh/uv/getting-started/installation/
 4. **OpenSpec CLI** 2.3.0 (`npm install -g @fission-ai/openspec@2.3.0`). It is already installed on this machine.
 5. From the repository root: `uv sync`. Without uv, `python -m sddbench` works with `PYTHONPATH=src`.
+6. `uv run sddbench validate`: checks every methodology and task folder against its schema. Run it again after
+   editing a `meta.yaml` or a task; the pilot checks only the parts it reads.
 
 ## Commands
 

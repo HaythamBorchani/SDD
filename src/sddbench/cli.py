@@ -28,6 +28,27 @@ def _fail(message: str) -> None:
     raise typer.Exit(1)
 
 
+@app.command("validate")
+def validate(
+    methods_dir: Path = typer.Option(Path("methodologies"), help="Methodology folders."),
+    tasks_dir: Path = typer.Option(Path("tasks"), help="Task folders."),
+) -> None:
+    """Check every methodology and task folder against its schema."""
+    from sddbench.schemas import validate_all
+
+    results = validate_all(methods_dir, tasks_dir, root=methods_dir.resolve().parent)
+    for res in results:
+        typer.echo(f"{'FAIL ' if res.problems else 'ok  '}{res.kind} {res.name}")
+        for problem in res.problems:
+            typer.echo(f"       - {problem}")
+    failed = [r for r in results if r.problems]
+    if failed:
+        typer.echo(f"{len(failed)} of {len(results)} folders have problems.")
+        raise typer.Exit(1)
+    n_methods = sum(r.kind == "methodology" for r in results)
+    typer.echo(f"{n_methods} methodologies and {len(results) - n_methods} tasks are valid.")
+
+
 @pilot_app.command("run")
 def pilot_run(
     arm: str = typer.Option(..., help="Arm id: a methodology folder with headless steps."),

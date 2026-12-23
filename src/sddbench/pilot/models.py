@@ -4,12 +4,13 @@ from __future__ import annotations
 
 import tomllib
 from pathlib import Path
-from typing import Literal
 
 import yaml
 from pydantic import BaseModel, Field, ValidationError
 
 from sddbench.pilot.errors import PilotError
+from sddbench.schemas.methodology import Headless, HeadlessStep
+from sddbench.schemas.task import read_task_toml
 
 
 class Task(BaseModel):
@@ -41,24 +42,16 @@ def load_task(tasks_dir: Path, task_id: str) -> Task:
         if not (folder / name).exists():
             raise PilotError(f"task '{task_id}' has no {name}")
     try:
-        meta = tomllib.loads((folder / "task.toml").read_text(encoding="utf-8"))
-        return Task(
-            id=meta["metadata"]["id"],
-            folder=folder,
-            instruction=(folder / "instruction.md").read_text(encoding="utf-8"),
-            facts=meta["metadata"]["facts"],
-            agent_timeout_sec=meta.get("agent", {}).get("timeout_sec", 3600.0),
-        )
-    except (KeyError, tomllib.TOMLDecodeError, ValidationError) as exc:
+        meta = read_task_toml(folder)
+    except (tomllib.TOMLDecodeError, ValidationError) as exc:
         raise PilotError(f"task '{task_id}' has an invalid task.toml: {exc}") from exc
-
-
-class HeadlessStep(BaseModel):
-    name: str
-    prompt: str
-    session: Literal["new", "continue"] = "new"
-    repeat_until: str | None = None
-    max_repeats: int = Field(default=1, ge=1)
+    return Task(
+        id=meta.metadata.id,
+        folder=folder,
+        instruction=(folder / "instruction.md").read_text(encoding="utf-8"),
+        facts=meta.metadata.facts,
+        agent_timeout_sec=meta.agent.timeout_sec,
+    )
 
 
 class Arm(BaseModel):
@@ -73,23 +66,18 @@ def load_arm(methods_dir: Path, arm_id: str) -> Arm:
     if not path.is_file():
         raise PilotError(f"unknown arm '{arm_id}' (no {path})")
     meta = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-    headless = meta.get("headless")
-    if not headless:
+    if not meta.get("headless"):
         raise PilotError(
             f"arm '{arm_id}' has no headless steps in its meta.yaml, so it cannot run in the pilot"
         )
     try:
-        arm = Arm(
-            id=arm_id,
-            version=str(meta.get("upstream", {}).get("version", "")),
-            steps=headless.get("steps", []),
-            baseline=bool(headless.get("baseline", False)),
-        )
+        section = Headless.model_validate(meta["headless"])
     except ValidationError as exc:
+        if "first step" in str(exc):
+            raise PilotError(f"arm '{arm_id}': the first step must start a new session") from exc
         raise PilotError(f"arm '{arm_id}' has invalid headless steps: {exc}") from exc
-    if arm.steps[0].session != "new":
-        raise PilotError(f"arm '{arm_id}': the first step must start a new session")
-    return arm
+    version = str(meta.get("upstream", {}).get("version", ""))
+    return Arm(id=arm_id, version=version, baseline=section.baseline, steps=section.steps)
 
 
 def render(prompt: str, brief: str, facts: str) -> str:

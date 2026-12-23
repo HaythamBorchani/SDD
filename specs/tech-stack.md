@@ -59,6 +59,7 @@ SDD/
 │   └── stakeholder/       ← hidden detailed brief for the simulated stakeholder; never in the container
 ├── src/sddbench/          ← the harness package
 │   ├── cli.py             ← Typer entry point
+│   ├── schemas/           ← Pydantic schemas for methodology and task folders (`sddbench validate`)
 │   ├── harbor_agent.py    ← custom Harbor agent: installs the methodology template, starts the driver
 │   ├── driver/            ← runs a methodology's phases through the Claude Agent SDK, routes gates
 │   ├── stakeholder/       ← simulated human service (runs outside the container) answering from the hidden brief
@@ -93,6 +94,7 @@ SDD/
 - Errors: raise specific exceptions inside the package; the CLI turns them into one-line messages and a non-zero exit code.
 - Logging through the `logging` module; no `print` outside the CLI output layer.
 - No commented-out code, no debug prints (use the logger).
+- Shell scripts and Dockerfiles keep LF line endings (`.gitattributes`); they run in Linux containers.
 - **No spec references in code.** Code, comments, docstrings, test names, test markers/tags and log messages
   never mention requirement or check IDs (`R3`, `NF1`, `V07`…), spec folder paths or roadmap phases.
   Comments explain *why* in plain words. The link between specs and code lives in `openspec/`
