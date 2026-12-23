@@ -32,7 +32,7 @@ Claude Code plan and the owner launches each batch (decision 2026-12-11, agent b
 | Order | Feature                                                                                  | Status  | Change |
 |-------|------------------------------------------------------------------------------------------|---------|-------------|
 | 2.0   | **Owner action:** install the Claude Code CLI and `uv`, run `claude setup-token`, and install Docker Desktop (Linux containers) | current | — |
-| 2.1   | Project skeleton: uv package, CLI, schemas for methodology `meta.yaml` and Harbor tasks, `validate` command | planned | —           |
+| 2.1   | Project skeleton: uv package, CLI, schemas for methodology `meta.yaml` and Harbor tasks, `validate` command | done    | `add-validate-command` |
 | 2.1b  | Docker-free local pilot (accepted by the owner 2026-12-23): `sddbench pilot run/report`, each arm in a fresh temp folder, `claude -p` on the owner's token, hidden tests run afterwards; one task, no stakeholder. A smoke test, not evidence | done | `add-local-pilot-runner` |
 | 2.2   | Harness spikes (host stakeholder reachable from a custom Harbor agent; Spec Kit clarify questions through the driver), then the custom Harbor agent + methodology driver (`plan` backend first), budgets, fake agent, run records | planned | — |
 | 2.3   | Spec Kit, OpenSpec and the no-spec baseline baked into run images at their pins, following their dossiers | planned | —           |

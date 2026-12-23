@@ -21,6 +21,32 @@ directly under the date heading.
 -->
 
 
+## 2026-12-23 (validate command)
+
+### Folder schemas and `sddbench validate` — `openspec/changes/archive/2026-12-23-add-validate-command/`
+
+- `uv run sddbench validate` checks every methodology and task folder and prints one line per folder: ok, or each
+  problem. It exits non-zero when any folder is invalid. It never starts an agent or Docker.
+- Methodology `meta.yaml` files are checked against a strict schema. Unknown keys are errors. The checks cover the
+  id against the folder name, the dossier, copied template files, a prompt-sheet section for every phase, and
+  the headless steps (first step in a new session, repeat loops with an end text).
+- Task folders are checked against Harbor's layout: `task.toml` (id, project facts, positive timeouts; Harbor's
+  other settings are allowed), `instruction.md`, `environment/Dockerfile`, `tests/test.sh`, and gap-free
+  `steps/step-N/`.
+- The pilot task is now a complete Harbor task. It has a Python 3.12 + pytest Dockerfile and a verifier that
+  writes the hidden-test pass fraction as the reward (1 on the reference solution, 0 on an empty workspace).
+- The pilot reads headless steps and `task.toml` through the same schemas.
+- `.gitattributes` keeps LF line endings for shell scripts and Dockerfiles, which break in Linux containers
+  with CRLF.
+- 44 new tests; ruff and `mypy --strict` clean.
+
+**Deviations from spec:** none. The design first had the pilot parse the whole `meta.yaml` strictly. That would
+have rejected the minimal arm files in the existing pilot tests, so the pilot checks only the headless section,
+and the full check is left to `validate`.
+**Lessons → constitution:** `methodologies/instantiate.py` keeps its own lighter checks so it stays standalone.
+A test makes sure it rejects the same broken examples as the schema.
+**Next:** row 2.2 (Harbor spikes and the custom agent). The owner can run the pilot whenever the token is set.
+
 ## 2026-12-23 (local pilot runner)
 
 ### Local pilot runner — `openspec/changes/archive/2026-12-23-add-local-pilot-runner/`

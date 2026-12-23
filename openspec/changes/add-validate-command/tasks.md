@@ -31,9 +31,9 @@
 
 ## 4. Finish
 
-- [ ] 4.1 Run `python -m pytest`, `ruff check .`, `ruff format --check .`, `mypy --strict src` and `uv run sddbench
+- [x] 4.1 Run `python -m pytest`, `ruff check .`, `ruff format --check .`, `mypy --strict src` and `uv run sddbench
   validate`; all clean.
-- [ ] 4.2 Update `CHANGELOG.md`, mark roadmap row 2.1 done, mention `sddbench validate` in `docs/pilot.md` and the
+- [x] 4.2 Update `CHANGELOG.md`, mark roadmap row 2.1 done, mention `sddbench validate` in `docs/pilot.md` and the
   hub, and rebuild `docs/index.html`. Verify that the hub builds and links resolve.
 
 ## Workflow follow-up
