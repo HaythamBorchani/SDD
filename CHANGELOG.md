@@ -21,6 +21,18 @@ directly under the date heading.
 -->
 
 
+## 2026-12-23 (first methods)
+
+- Picked the first two methods to benchmark: GitHub Spec Kit v1.5.0 and OpenSpec v2.3.0, against the no-spec
+  baseline (`docs/decisions/2026-12-23-first-methods.md`). They are the widest heavy-vs-light contrast, both were
+  arms in the Uvik benchmark, and both install with their own pinned installers.
+- Replanned the roadmap: Phase 2 rows now name these arms and the 72-episode pilot on the owner's plan; row 2.0
+  lists the owner's installs (Claude Code CLI, `uv`, `claude setup-token`, Docker Desktop). A Docker-free local
+  pilot is proposed as row 2.1b for the owner to accept or drop. Phase 3 fixes the order of the other eight arms.
+
+**Lessons → constitution:** this repo is built with OpenSpec, a benchmarked arm; recorded as a threat with the
+protocol's mitigations.
+
 ## 2026-12-22 (protocol update)
 
 - Updated the evaluation protocol (`docs/protocol.md`) with the cost study's changes: the separate A/A stage is
