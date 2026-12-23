@@ -23,8 +23,8 @@
 
 ## 5. Runner, gates, caps and outcomes
 
-- [ ] 5.1 Write runner tests with the fake agent: steps in order with the right sessions; capped repeat loop; fixed gate reply sent and counted, at most twice per step; cost cap stops further steps; usage limit gives infrastructure failure; workspace holds the brief and installed arm but no hidden file. Confirm they fail
-- [ ] 5.2 Implement the workspace setup, step loop, gate replies, caps and outcome classes, plus the price sheet; verify the tests pass
+- [x] 5.1 Write runner tests with the fake agent: steps in order with the right sessions; capped repeat loop; fixed gate reply sent and counted, at most twice per step; cost cap stops further steps; usage limit gives infrastructure failure; workspace holds the brief and installed arm but no hidden file. Confirm they fail
+- [x] 5.2 Implement the workspace setup, step loop, gate replies, caps and outcome classes, plus the price sheet; verify the tests pass
 
 ## 6. Scoring, contamination and records
 
